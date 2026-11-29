@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { GENERIC_TERMS } from "../src/lib/search/dictionary";
 import { createSearchEngine } from "../src/lib/search/engine";
+import { hydrateSearchData } from "../src/lib/search/hydrate";
 import { prepareSearchData, type ShopLike } from "../src/lib/search/prepare";
 import type { SearchData } from "../src/lib/search/types";
 
@@ -112,6 +113,7 @@ const shops: ShopLike[] = [
 ];
 
 const data = prepareSearchData(shops);
+const prepared = hydrateSearchData(data);
 const engine = createSearchEngine(data);
 
 const search = (query: string) => engine.search(query);
@@ -152,9 +154,8 @@ function check(label: string, callback: () => void): void {
 }
 
 console.log("预处理");
-check("每条菜都有 id / norm / canon / 拼音", () => {
-  for (const dish of data.dishes) {
-    assert.ok(dish.id);
+check("每条菜都有 norm / canon / 拼音", () => {
+  for (const dish of prepared.dishes) {
     assert.ok(dish.norm);
     assert.ok(dish.canon);
     assert.ok(dish.py);
@@ -167,8 +168,16 @@ check("每条菜都有 id / norm / canon / 拼音", () => {
   }
 });
 
+check("索引不存 id / norm / canon，加载时再补", () => {
+  for (const dish of data.dishes) {
+    assert.ok(!("id" in dish));
+    assert.ok(!("norm" in dish));
+    assert.ok(!("canon" in dish));
+  }
+});
+
 check("拼音全拼与首字母正确", () => {
-  const gongbao = data.dishes.find((dish) => dish.name === "宫保鸡丁");
+  const gongbao = prepared.dishes.find((dish) => dish.name === "宫保鸡丁");
   assert.ok(gongbao);
   assert.equal(gongbao.py, "gongbaojiding");
   assert.equal(gongbao.ini, "gbjd");
@@ -336,7 +345,7 @@ check("汉字查询表包含多音字", () => {
 });
 
 check("拼音表覆盖菜单里出现的所有汉字", () => {
-  for (const dish of data.dishes) {
+  for (const dish of prepared.dishes) {
     for (const char of dish.norm) {
       if (/\p{Script=Han}/u.test(char)) {
         assert.ok(data.pinyinTable[char], `${dish.name} 缺 ${char}`);
@@ -438,7 +447,7 @@ check("泛词表里的每一个词都返回空", () => {
 
 check("每条菜用自己的名字都能精确搜到自己", () => {
   const generic = new Set(GENERIC_TERMS);
-  for (const dish of data.dishes) {
+  for (const dish of prepared.dishes) {
     if (generic.has(dish.norm)) continue;
     if ([...dish.name].length <= 2) continue;
     const found = groupFor(dish.name, dish.name);
@@ -448,7 +457,7 @@ check("每条菜用自己的名字都能精确搜到自己", () => {
 });
 
 check("每条菜用自己的全拼和首字母都能搜到自己", () => {
-  for (const dish of data.dishes) {
+  for (const dish of prepared.dishes) {
     if ([...dish.name].length <= 2) continue;
     assert.ok(hasDish(dish.py, dish.name), `${dish.name} / ${dish.py}`);
     assert.ok(hasDish(dish.ini, dish.name), `${dish.name} / ${dish.ini}`);
@@ -538,6 +547,7 @@ if (existsSync(builtPath)) {
     console.log("  · dist/search-index.json 还是旧格式，先跑 npm run build");
   } else {
     const real = createSearchEngine(built as SearchData);
+    const realDishes = hydrateSearchData(built as SearchData).dishes;
     const pinyinTable = built.pinyinTable ?? {};
 
     const realChecks: [string, string][] = [
@@ -727,7 +737,7 @@ if (existsSync(builtPath)) {
     const exactMisses: string[] = [];
     const pinyinMisses: string[] = [];
     const initialsMisses: string[] = [];
-    for (const dish of built.dishes) {
+    for (const dish of realDishes) {
       if ([...dish.name].length <= 2) continue;
       if (!genericNames.has(dish.norm) && !hasDish(dish.name, dish.name, real)) {
         exactMisses.push(dish.name);
@@ -743,14 +753,14 @@ if (existsSync(builtPath)) {
       `首字母自检失败：${initialsMisses.slice(0, 5).join("、")}`,
     );
 
-    for (const dish of built.dishes) {
+    for (const dish of realDishes) {
       for (const char of dish.norm) {
         if (/\p{Script=Han}/u.test(char)) {
           assert.ok(pinyinTable[char], `${dish.name} 的「${char}」不在拼音表`);
         }
       }
     }
-    console.log(`  ✓ 真实索引自检：${built.dishes.length} 条菜名 / 拼音 / 首字母 / 拼音表覆盖`);
+    console.log(`  ✓ 真实索引自检：${realDishes.length} 条菜名 / 拼音 / 首字母 / 拼音表覆盖`);
     passed += 1;
 
     const bench = [

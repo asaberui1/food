@@ -3,7 +3,7 @@ import { COMMON_HANZI, RARE_HANZI } from "./common-hanzi";
 import { PINYIN_OVERRIDES, SYNONYM_GROUPS } from "./dictionary";
 import { normalizeText } from "./normalize";
 import { aliasVariants, canonicalize } from "./synonyms";
-import type { PreparedDish, SearchData } from "./types";
+import type { PreparedDish, SearchData, SearchIndexDish } from "./types";
 
 /**
  * 构建期预处理（只跑一次，产物是 search-index.json）。
@@ -127,7 +127,6 @@ function buildPinyinTable(dishes: PreparedDish[]): Record<string, string[]> {
 
 export function prepareSearchData(shops: ShopLike[]): SearchData {
   const dishes: PreparedDish[] = [];
-  let counter = 0;
 
   shops.forEach((shop, shopIndex) => {
     for (const [groupIndex, group] of shop.data.menu.entries()) {
@@ -156,7 +155,6 @@ export function prepareSearchData(shops: ShopLike[]): SearchData {
         }
 
         dishes.push({
-          id: `${shop.id}:${counter}`,
           shop: shopIndex,
           name: item.name,
           price: item.price,
@@ -185,16 +183,18 @@ export function prepareSearchData(shops: ShopLike[]): SearchData {
           ingredients: [],
           popularity: 0,
         });
-
-        counter += 1;
       }
     }
   });
 
+  const indexedDishes: SearchIndexDish[] = dishes.map(
+    ({ norm: _norm, canon: _canon, ...dish }) => dish,
+  );
+
   return {
     version: 1,
     shops: shops.map((shop) => ({ id: shop.id, name: shop.data.name })),
-    dishes,
+    dishes: indexedDishes,
     pinyinTable: buildPinyinTable(dishes),
   };
 }

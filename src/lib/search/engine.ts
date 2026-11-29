@@ -7,6 +7,7 @@ import {
   vegetableCanonical,
   vegetablesIn,
 } from "./dictionary";
+import { hydrateSearchData } from "./hydrate";
 import { codePointLength, isPinyinQuery, normalizeText } from "./normalize";
 import { KNOWN_TERMS, canonicalize } from "./synonyms";
 import type { MatchRoute, PreparedDish, SearchData, SearchHit, SearchOutcome } from "./types";
@@ -87,7 +88,6 @@ const VEG_STAPLE = /(馄饨|水饺|饺子|小笼包|汤包|包子|包|饼|炒饭
 
 type ScoredHit = {
   dish: PreparedDish;
-  id: string;
   name: string;
   canon: string;
   norm: string;
@@ -480,7 +480,6 @@ function toScoredHit(
 ): ScoredHit {
   return {
     dish,
-    id: dish.id,
     name: dish.name,
     canon: dish.canon,
     norm: dish.norm,
@@ -611,10 +610,9 @@ const hits = visibleGroups.map(
   return hits;
 }
 
-export function createSearchEngine(data: SearchData): SearchEngine {
-  const shops = data.shops;
-  const dishes = data.dishes;
-  const pinyinTable = data.pinyinTable ?? {};
+export function createSearchEngine(index: SearchData): SearchEngine {
+  const { shops, dishes, pinyinTable: table } = hydrateSearchData(index);
+  const pinyinTable = table ?? {};
   const knownTermList = [...KNOWN_TERMS]
     .filter((term) => codePointLength(term) >= 2)
     .sort((a, b) => codePointLength(b) - codePointLength(a));

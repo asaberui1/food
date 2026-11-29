@@ -13,7 +13,6 @@ export type ShopRef = { id: string; name: string };
  * ingredients 与 popularity 是预留位：目前固定为空数组 / 0，排序里留了弱加权入口。
  */
 export type PreparedDish = {
-  id: string;
   /** 指向 SearchData.shops 的下标，避免每条菜重复存店名 */
   shop: number;
   name: string;
@@ -42,12 +41,20 @@ export type PreparedDish = {
   popularity: number;
 };
 
+/** 索引里不存 norm/canon：加载时从 name 现算，减少传输体积 */
+export type SearchIndexDish = Omit<PreparedDish, "norm" | "canon">;
+
 export type SearchData = {
   version: 1;
   shops: ShopRef[];
-  dishes: PreparedDish[];
+  dishes: SearchIndexDish[];
   /** 汉字 → 拼音（可能多音），用于把中文查询转成拼音后做同音/近音召回 */
   pinyinTable: Record<string, string[]>;
+};
+
+/** 浏览器加载索引后、建 Fuse 之前补回 norm/canon 的完整数据 */
+export type PreparedSearchData = Omit<SearchData, "dishes"> & {
+  dishes: PreparedDish[];
 };
 
 export type MatchRoute =
