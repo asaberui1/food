@@ -1,6 +1,8 @@
 ---
 name: 苏州藏书羊肉面馆
 added: "2026-11-18"
+updated: "2026-11-25"
+updateNote: "按反馈修订了部分菜品说明。"
 cuisine: 汤锅
 dining: both
 walkMinutes: 10

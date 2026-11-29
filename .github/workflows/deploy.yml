@@ -32,6 +32,11 @@ jobs:
           path: .
           node-version: 22
 
+      - name: Validate RSS
+        run: |
+          sudo apt-get update && sudo apt-get install -y libxml2-utils
+          xmllint --noout dist/rss.xml
+
       - name: Audit font coverage
         run: npm run test:fonts
 

@@ -85,8 +85,15 @@ const restaurants = defineCollection({
           tip: z.string().optional(),
         })
         .optional(),
-      /** 收录日期，用于 RSS 与排序 */
+      /** 收录日期，只用于记录最早收录时间 */
       added: z.string().optional(),
+      /** 最近一次内容更新日期，RSS 的 pubDate/排序用它 */
+      updated: z
+        .string()
+        .regex(/^\d{4}-\d{2}-\d{2}$/, "updated 要写成 YYYY-MM-DD")
+        .optional(),
+      /** RSS 里的「本次更新」一句话；没有就回退到 summary */
+      updateNote: z.string().optional(),
       tags: z.array(z.string()).default([]),
     }),
 });

@@ -1,6 +1,8 @@
 ---
 name: 胡记锅贴
 added: "2026-11-20"
+updated: "2026-11-25"
+updateNote: "按反馈修订了部分菜品说明。"
 cuisine: 面食
 dining: single
 walkMinutes: 11

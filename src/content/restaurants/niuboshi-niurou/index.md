@@ -1,6 +1,8 @@
 ---
 name: 牛博士牛肉汤馆
 added: "2026-11-18"
+updated: "2026-11-22"
+updateNote: "清理了小鲍鱼、熟牛肋骨等菜品的价格写法。"
 cuisine: 汤锅
 dining: both
 walkMinutes: 10

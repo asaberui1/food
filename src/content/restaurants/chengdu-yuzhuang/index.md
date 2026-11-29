@@ -1,6 +1,8 @@
 ---
 name: 成都鱼庄·石锅烤鱼·地道川菜
 added: "2026-11-23"
+updated: "2026-11-25"
+updateNote: "按反馈修订了新式小炒肉、玉米粑粑等菜品的说明。"
 cuisine: 川菜、本帮菜
 dining: group
 walkMinutes: 16

@@ -1,6 +1,8 @@
 ---
 name: 华泾家常菜
 added: "2026-11-17"
+updated: "2026-11-29"
+updateNote: "补了一张靠窗圆桌的环境照。"
 cuisine: 本帮菜
 dining: both
 walkMinutes: 18

@@ -1,6 +1,8 @@
 ---
 name: 好再来鲁菜馆
 added: "2026-11-25"
+updated: "2026-11-29"
+updateNote: "补了 10 道菜的照片和 8 人消费记录，新增绿豆芽炒馓子、青椒炒干鱼两道推荐菜。"
 cuisine: 鲁菜
 dining: group
 far: true

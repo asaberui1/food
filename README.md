@@ -153,6 +153,7 @@ node scripts/qr-code.mjs "<点餐页 URL>" src/content/restaurants/<slug>/order-
 - 首页文案：`src/pages/index.astro`
 - 字体：中文用思源宋体（Noto Serif SC），只打包站里用到的字。`npm run build` 会自动先跑 `scripts/font-subset.mjs` 重新生成子集（需要联网，失败则沿用旧字体）；`npm run test:fonts` 会离线核对 `styles-fonts.css` 是否覆盖站内所有字，构建的 postbuild 和 CI 都会跑
 - 分享卡：`npm run share` 会为每家店生成 `public/share/<slug>.jpg`（1080×1440，带二维码）。新增餐馆后跑一次。构建时用系统字体渲染，脚本会自动找 Noto Serif/Sans CJK SC；Arch 先装 `noto-fonts-cjk`，Debian/Ubuntu 装 `fonts-noto-cjk`，否则会直接报错而不是生成方块字。浏览器里的「自定义分享卡」用站内 webfont，不受系统字体影响
+- RSS：每家店的 `updated` 是最近一次内容更新日期，`updateNote` 写本次改了什么；feed 的 `pubDate` 和排序用 `updated`，没有时回退 `added`，description 没有 `updateNote` 时回退 `summary`
 - 统计：`src/config/site.ts` 里填 `analytics.goatcounter`（GoatCounter 的站点代码）即可启用，留空不加载
 - 颜色、字体、间距：`src/styles.css` 顶部的 CSS 变量
 

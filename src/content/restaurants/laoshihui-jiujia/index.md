@@ -1,6 +1,8 @@
 ---
 name: 佬食汇酒家
 added: "2026-11-23"
+updated: "2026-11-25"
+updateNote: "按反馈修订了部分菜品说明。"
 cuisine: 湘菜、徽菜、本帮菜
 dining: group
 walkMinutes: 17

@@ -1,6 +1,8 @@
 ---
 name: 南京汤包店
 added: "2026-11-19"
+updated: "2026-11-25"
+updateNote: "补了鲜肉小笼包、老鸭粉丝汤的份量和配料说明。"
 cuisine: 早餐
 dining: single
 walkMinutes: 17

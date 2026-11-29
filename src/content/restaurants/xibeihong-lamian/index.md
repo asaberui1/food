@@ -1,6 +1,8 @@
 ---
 name: 西北红拉面
 added: "2026-11-18"
+updated: "2026-11-25"
+updateNote: "按反馈修订了部分菜品说明。"
 cuisine: 面食
 dining: single
 walkMinutes: 20

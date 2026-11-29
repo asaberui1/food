@@ -1,6 +1,8 @@
 ---
 name: 牛麦香·红烧牛肉面
 added: "2026-11-19"
+updated: "2026-11-29"
+updateNote: "补了店招照片。"
 cuisine: 面食
 dining: both
 walkMinutes: 8

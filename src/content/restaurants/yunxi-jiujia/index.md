@@ -1,6 +1,8 @@
 ---
 name: 云西酒家
 added: "2026-11-17"
+updated: "2026-11-29"
+updateNote: "五香烤子鱼补进推荐菜，并补了烤子鱼、凤鲚等别名和菜品说明。"
 cuisine: 本帮菜
 dining: group
 walkMinutes: 15

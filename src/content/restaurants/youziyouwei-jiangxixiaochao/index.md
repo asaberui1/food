@@ -1,6 +1,8 @@
 ---
 name: 有滋有味·江西小炒
 added: "2026-11-18"
+updated: "2026-11-29"
+updateNote: "新增农家菜梗炒肉，补了肝腰合炒和菜梗炒肉的照片，并加了 3 人消费记录。"
 cuisine: 赣菜
 dining: both
 walkMinutes: 10
