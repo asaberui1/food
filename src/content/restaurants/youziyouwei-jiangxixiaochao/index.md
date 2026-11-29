@@ -38,6 +38,9 @@ bills:
   - people: 3
     dishes: [干锅井冈山豆皮, 香菇小青菜, 拆骨肉荷包蛋, 外婆菜回锅肉]
     total: 124
+  - people: 3
+    dishes: [肝腰合炒, 农家菜梗炒肉, 韭香田螺肉, 香菇小青菜]
+    total: 114
 order:
   url: https://api.mobile.meituan.com/qrcode/saasRebate/code/35503886756828
   qr: ./order-qr.png
@@ -85,6 +88,10 @@ menu:
       - { name: 蒜苔炒肉, price: ¥28 }
       - { name: 萍乡小炒肉, price: ¥32 }
       - { name: 农家小炒肉, price: ¥30 }
+      - name: 农家菜梗炒肉
+        price: ¥22
+        image: ./nongjia-caigeng-chaorou.webp
+        note: 菜梗切成段，和薄肉片一起大火快炒，菜梗脆但是完全不入味。
       - { name: 农家锅巴, price: ¥28 }
       - { name: 小酥肉, price: ¥32 }
       - { name: 糖醋里脊, price: ¥36 }
@@ -107,7 +114,10 @@ menu:
         price: ¥36
         note: 小鱼小虾连壳一起炸过再回锅炒，脆、香、辣。
       - { name: 爆炒腰花, price: ¥36 }
-      - { name: 肝腰合炒, price: ¥38 }
+      - name: 肝腰合炒
+        price: ¥38
+        image: ./ganyao-hechao.webp
+        note: 猪肝有点老，腰花比较嫩，酱香味，不辣。
       - name: 烟笋腊肉
         price: ¥38
         note: 烟笋干香，腊肉偏咸，配饭刚好。

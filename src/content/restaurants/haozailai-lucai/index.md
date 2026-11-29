@@ -24,10 +24,21 @@ dishes:
     price: ¥28
     note: 肉丝、葱丝、芫荽丝，加上花生米和干辣椒一起翻炒，卷煎饼或者当炒菜吃都很香。
     image: ./xiangla-rousi.webp
+  - name: 绿豆芽炒馓子
+    price: ¥15
+    note: 绿豆芽脆生，馓子酥软，出锅时浇了一圈醋，酸香开胃。
+    image: ./lvdouya-cha-sanzi.webp
+  - name: 青椒炒干鱼
+    price: ¥38
+    note: 小干鱼炸得干香，和青椒一起炒，鱼有嚼劲、越嚼越香，辣味主要来自青椒。
+    image: ./qingjiao-cha-ganyu.webp
 bills:
   - people: 3
     dishes: [香辣肉丝, 枣庄羊肉汤, 面条辣子鸡, 风味茄子]
     total: 185
+  - people: 8
+    dishes: [蒜泥鸡蛋, 姜汁藕片, 老家散养小公鸡（加饼）, 蒜泥肘子, 香辣肉丝, 风味茄子, 青椒炒干鱼, 绿豆芽炒馓子, 空心菜, 小葱跑蛋, 老式鸡蛋汤, 滕州菜煎饼（两个饼皮+鸡蛋）, 滕州菜煎饼（两个饼皮+鸡蛋）]
+    total: 493
 menu:
   - title: 凉菜
     items:
@@ -52,10 +63,16 @@ menu:
       - { name: 芹香花生米, price: ¥12 }
       - { name: 油炸花生米, price: ¥12 }
       - { name: 老醋花生米, price: ¥12 }
-      - { name: 蒜泥鸡蛋, price: ¥18 }
+      - name: 蒜泥鸡蛋
+        price: ¥18
+        image: ./suanni-jidan.webp
+        note: 鸡蛋煮熟切瓣，中间铺蒜泥酱汁，蒜味厚而不辣。
       - { name: 菠菜鸡蛋粉丝皮, price: ¥18 }
       - { name: 香辣猪手（1个）, price: ¥35 }
-      - { name: 姜汁藕片, price: ¥18 }
+      - name: 姜汁藕片
+        price: ¥18
+        image: ./jiangzhi-oupan.webp
+        note: 藕片切得薄，焯水后过凉，入口脆；姜汁味不冲，红椒碎主要提色，适合先开胃。
       - { name: 黄瓜海蜇, price: ¥30 }
       - { name: 五香酱牛肉, price: ¥48 }
       - { name: 皮蛋豆腐, price: ¥16 }
@@ -65,9 +82,15 @@ menu:
       - name: 老家散养小公鸡
         price: ¥148
         note: 枣庄炒鸡，酱香浓郁，胶质感十足。
-      - { name: 老家散养小公鸡（加饼）, price: ¥158 }
+      - name: 老家散养小公鸡（加饼）
+        price: ¥158
+        image: ./laojia-xiaogongji-jiabing.webp
+        note: 枣庄炒鸡，酱香浓郁，胶质感十足，锅边一圈饼蘸汤吃。
       - { name: 煎饼卷大葱, price: ¥38 }
-      - { name: 蒜泥肘子, price: ¥78 }
+      - name: 蒜泥肘子
+        price: ¥78
+        image: ./suanni-zhouzi.webp
+        note: 卤过的肘子切块，瘦肉比较柴、不太入味，但蒜泥酱汁铺得厚，调味中规中矩。
       - { name: 铁锅炖大鹅, price: ¥168 }
       - { name: 老公鸡（1只）, price: ¥288 }
       - { name: 小鸡扛枪, price: ¥288 }
@@ -110,7 +133,10 @@ menu:
       - { name: 山楂板栗红烧肉, price: ¥68 }
       - { name: 白灼大虾, price: ¥58 }
       - { name: 豆芽粉丝, price: ¥23 }
-      - { name: 青椒炒干鱼, price: ¥38 }
+      - name: 青椒炒干鱼
+        price: ¥38
+        image: ./qingjiao-cha-ganyu.webp
+        note: 小干鱼炸得干香，和青椒一起炒，鱼有嚼劲、越嚼越香，辣味主要来自青椒。
       - { name: 韭菜炒干虾, price: ¥48 }
       - { name: 青椒炒干虾, price: ¥48 }
       - { name: 石锅驴板肠, price: ¥98 }
@@ -189,7 +215,10 @@ menu:
       - { name: 干锅花菜, price: ¥28 }
   - title: 小炒
     items:
-      - { name: 绿豆芽炒馓子, price: ¥15 }
+      - name: 绿豆芽炒馓子
+        price: ¥15
+        image: ./lvdouya-cha-sanzi.webp
+        note: 绿豆芽脆生，馓子酥软，出锅时浇了一圈醋，酸香开胃。
       - { name: 醋溜白菜, price: ¥15 }
       - { name: 粉丝包菜, price: ¥15 }
       - { name: 青椒干丝, price: ¥18 }
@@ -198,7 +227,10 @@ menu:
       - { name: 炒油麦菜, price: ¥18 }
       - { name: 蒜泥菠菜, price: ¥18 }
       - { name: 韭菜炒蛋, price: ¥18 }
-      - { name: 空心菜, price: ¥18 }
+      - name: 空心菜
+        price: ¥18
+        image: ./kongxincai.webp
+        note: 空心菜梗叶一起炒，梗还脆，蒜味足，油不大。
       - { name: 蒜泥生菜, price: ¥18 }
       - { name: 蚝油生菜, price: ¥18 }
       - { name: 西红柿炒鸡蛋, price: ¥18 }
@@ -225,7 +257,10 @@ menu:
       - { name: 小炒鸡胗, price: ¥38 }
       - { name: 爆炒花甲, price: ¥38 }
       - { name: 小炒肉, price: ¥28 }
-      - { name: 小葱跑蛋, price: ¥18 }
+      - name: 小葱跑蛋
+        price: ¥18
+        image: ./xiaocong-paodan.webp
+        note: 鸡蛋摊得薄，小葱放得足，边缘焦香，中间还软。
       - { name: 酸辣土豆丝, price: ¥15 }
       - { name: 蚝油土豆片, price: ¥15 }
       - { name: 山药木耳, price: ¥26 }
@@ -234,7 +269,10 @@ menu:
       - { name: 罗丝椒炒蛋, price: ¥26 }
   - title: 汤类
     items:
-      - { name: 老式鸡蛋汤, price: ¥28 }
+      - name: 老式鸡蛋汤
+        price: ¥28
+        image: ./laoshi-jidan-tang.webp
+        note: 汤体勾了薄芡，蛋花打得很散，里面有青菜、番茄和木耳，口味清淡，适合配一桌咸辣菜。
       - { name: 酒酿圆子, price: ¥20 }
       - { name: 玉米羹, price: ¥20 }
       - { name: 西湖牛肉羹, price: ¥28 }
@@ -254,7 +292,10 @@ menu:
       - { name: 山东手工水饺（韭菜鸡蛋馅、素三鲜馅）（22只）, price: ¥20 }
       - { name: 清汤面, price: ¥15 }
       - { name: 蛋炒饭, price: ¥15 }
-      - { name: 滕州菜煎饼（两个饼皮+鸡蛋）, price: ¥12 }
+      - name: 滕州菜煎饼（两个饼皮+鸡蛋）
+        price: ¥12
+        image: ./tengzhou-caijianbing.webp
+        note: 饼皮烙得焦脆，里面是蔬菜丝和粉条，切成长条方便分食，趁热吃最脆。
       - { name: 刚贴, price: ¥2 }
       - { name: 米饭, price: ¥2/5 }
       - { name: 玉米烙, price: ¥28 }

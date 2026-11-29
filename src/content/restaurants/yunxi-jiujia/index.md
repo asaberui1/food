@@ -31,6 +31,10 @@ dishes:
     price: ¥68
     note: 猪大肠处理得很干净，烧得软糯、酱香十足，再铺在酒香草头上面，相得益彰。
     image: ./caotou-quanzi.webp
+  - name: 五香烤子鱼
+    price: ¥32
+    note: 上海叫烤子鱼，实际是凤尾鱼（凤鲚）；炸酥后浸五香酱汁，甜咸口，小骨头也能嚼。
+    image: ./wuxiang-kaoziyu.webp
 bills:
   - people: 2
     dishes: [椒盐排条, 白切草鸡, 酒香草头]
@@ -69,7 +73,7 @@ menu:
       - name: 五香烤子鱼
         price: ¥32
         image: ./wuxiang-kaoziyu.webp
-        note: 小条子鱼炸酥后浸五香酱汁，甜咸口，小骨头也能嚼。
+        note: 上海叫烤子鱼，实际是凤尾鱼（凤鲚）；炸酥后浸五香酱汁，甜咸口，小骨头也能嚼。
       - { name: 肴蹄, price: ¥28 }
       - { name: 盐水小豌豆, price: ¥18 }
       - name: 香菜拌素鸡

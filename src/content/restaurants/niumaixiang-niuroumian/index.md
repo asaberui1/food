@@ -6,6 +6,7 @@ dining: both
 walkMinutes: 8
 address: 业祥路 46 号
 summary: 上海黄汤底的牛肉面，兼做家常小炒；一个人一碗面，几个人也能凑一桌。
+cover: ./door.webp
 bills:
   - people: 4
     dishes: [大盘鸡（送面一份）, 孜然羊肉, 大蒜炒羊杂, 炒青菜]

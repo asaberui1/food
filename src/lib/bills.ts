@@ -16,6 +16,9 @@ const OVERRIDES: Record<string, "pot" | "soup" | "meat" | "veg"> = {
   糟香门腔: "meat", // 门腔是猪舌
   草头圈子: "meat", // 圈子是猪大肠
   小炒马桥干: "veg", // 马桥干是豆腐干
+  蒜泥鸡蛋: "veg", // 名字带「鸡」，主料是鸡蛋
+  蒜泥肘子: "meat", // 「肘」不在通用荤菜关键字里
+  "滕州菜煎饼（两个饼皮+鸡蛋）": "veg", // 名字带「鸡」，主料是煎饼和鸡蛋
 };
 
 const NUMERALS = [
@@ -66,6 +69,15 @@ export function billComposition(bill: Bill): string {
   if (counts.veg) parts.push(`${numeral(counts.veg)}素`);
   if (counts.soup) parts.push(`${numeral(counts.soup)}汤`);
   return parts.join("") || "—";
+}
+
+/** 账单里同名的菜可能点了多份，展示时合并成「菜名 ×2」 */
+export function billDishList(bill: Bill): string {
+  const counts = new Map<string, number>();
+  for (const dish of bill.dishes) counts.set(dish, (counts.get(dish) ?? 0) + 1);
+  return [...counts]
+    .map(([dish, count]) => (count > 1 ? `${dish} ×${count}` : dish))
+    .join("、");
 }
 
 export function billPerPerson(bill: Bill): number {

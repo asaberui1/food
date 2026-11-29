@@ -10,6 +10,8 @@ cover: ./door.webp
 gallery:
   - src: ./room.webp
     alt: 店堂内景：白瓷砖墙、几张圆桌和方桌，墙上挂着菜单灯箱
+  - src: ./room-round.webp
+    alt: 靠窗的圆桌，粉色桌布上铺着一次性塑料膜，中间是玻璃转盘
 dishes:
   - name: 川香牛肚
     price: ¥35

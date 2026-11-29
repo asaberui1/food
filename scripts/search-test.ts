@@ -39,6 +39,7 @@ const shops: ShopLike[] = [
             { name: "龙头鱼", price: "¥48" },
             { name: "红烧鳊鱼", price: "¥38" },
             { name: "清蒸鲳鱼", price: "¥58" },
+            { name: "五香烤子鱼", price: "¥32" },
             { name: "小炒肉", price: "¥26" },
             { name: "白切草鸡", price: "¥52" },
             { name: "土豆", price: "¥8" },
@@ -219,6 +220,11 @@ check("鱼类各地叫法互搜", () => {
   assert.equal(hit("豆腐鱼", "龙头鱼")?.score, 100);
   assert.equal(hit("扁鱼", "红烧鳊鱼")?.score, 80);
   assert.equal(hit("昌鱼", "清蒸鲳鱼")?.score, 80);
+  for (const query of ["烤子鱼", "烤籽鱼", "凤鲚", "凤尾鲚", "子鲚", "黄鲚", "籽鱼"]) {
+    const found = hit(query, "五香烤子鱼");
+    assert.ok(found, query);
+    assert.ok(found.score >= 80, `${query} 只有 ${found.score} 分`);
+  }
 });
 
 check("输入「盖浇饭」不返回一堆 xxx 盖浇饭", () => {
@@ -556,6 +562,7 @@ if (existsSync(builtPath)) {
       ["松子", "桂鱼（清蒸、红烧，松子、茄汁加 8 元）"],
       ["清蒸鳜鱼", "桂鱼（清蒸、红烧，松子、茄汁加 8 元）"],
       ["白斩鸡", "白切草鸡"],
+      ["烤子鱼", "五香烤子鱼"],
       ["盖浇饭", "回锅肉盖浇饭"],
     ];
 
