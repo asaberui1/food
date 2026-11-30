@@ -17,6 +17,14 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # 默认保持 GitHub 主站；要切 Cloudflare 主站，在仓库 Variables 里设置
+      # SITE_URL / SHARE_SITE_URL / PUBLIC_NOINDEX
+      SITE_URL: ${{ vars.SITE_URL || 'https://asaberui1.github.io' }}
+      BASE_PATH: ${{ vars.BASE_PATH || '/food' }}
+      SHARE_SITE_URL: ${{ vars.SHARE_SITE_URL || 'https://asaberui1.github.io/food' }}
+      PUBLIC_NOINDEX: ${{ vars.PUBLIC_NOINDEX || '0' }}
+      DEPLOY_TARGET: github
     steps:
       - name: Checkout
         uses: actions/checkout@v7

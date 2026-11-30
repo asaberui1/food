@@ -190,6 +190,7 @@ npm run build
 - Cloudflare 构建会额外写入 `dist/_headers`；GitHub 构建不会
 - 搜索索引会在构建后生成 `dist/search-index/<hash>.json` 并改写 HTML
 - Cloudflare 构建默认用 `wrangler.jsonc` 的 `assets.directory=./dist`；Pages 则直接填输出目录 `dist`
+- GitHub Actions 已接仓库 Variables：`SITE_URL`、`BASE_PATH`、`SHARE_SITE_URL`、`PUBLIC_NOINDEX`；默认值为 GitHub 主站
 
 ## 目录结构
 
