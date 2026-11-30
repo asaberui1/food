@@ -16,6 +16,7 @@ import {
 import Icon from "../../components/Icon.astro";
 import Lightbox from "../../components/Lightbox.astro";
 import ShareStudio from "../../components/ShareStudio.astro";
+import { canonicalPath } from "../../lib/canonical";
 import ShopToc from "../../components/ShopToc.astro";
 
 export async function getStaticPaths() {
@@ -146,7 +147,7 @@ const distanceText = walkMinutes
     : "待补充";
 
 const siteUrl = Astro.site ?? new URL("http://localhost:4321");
-const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const pageUrl = new URL(canonicalPath(Astro.url.pathname), siteUrl).href;
 
 const structuredData = {
   "@context": "https://schema.org",

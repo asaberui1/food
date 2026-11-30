@@ -18,10 +18,10 @@ export async function GET(context: { site: URL }) {
   return rss({
     title: siteConfig.name,
     description: siteConfig.description,
-    site: new URL(import.meta.env.BASE_URL, context.site),
+    site: new URL(siteConfig.canonicalBase, context.site),
     items: shops.map((shop) => {
       const link = new URL(
-        `${import.meta.env.BASE_URL}restaurants/${shop.id}/`,
+        `${siteConfig.canonicalBase}restaurants/${shop.id}/`,
         context.site,
       ).toString();
       const date = shop.data.updated ?? shop.data.added;

@@ -166,31 +166,38 @@ node scripts/qr-code.mjs "<点餐页 URL>" src/content/restaurants/<slug>/order-
 
 ### GitHub + Cloudflare 双部署
 
-同一份源码可以分别构建到 GitHub Pages 和 Cloudflare。默认不设环境变量时保持 GitHub Pages 行为；Cloudflare 用环境变量切换：
+默认 GitHub 是主站，不设环境变量即可。Cloudflare 作为备份时，Worker assets 在根路径，canonical 仍指回 GitHub 的 `/food/`：
 
 ```bash
-# Cloudflare 主站，路径保持 /food/ 以避免 canonical 路径错位
-SITE_URL=https://你的域名 \
-BASE_PATH=/food \
-SHARE_SITE_URL=https://你的域名/food \
-DEPLOY_TARGET=cloudflare \
-npm run build
-```
-
-```bash
-# GitHub fallback：canonical 指向 Cloudflare，分享卡/二维码仍用 GitHub
-SITE_URL=https://你的域名 \
-BASE_PATH=/food \
+# Cloudflare 备份（Worker 根路径）
+SITE_URL=https://asaberui1.github.io \
+BASE_PATH=/ \
+PUBLIC_CANONICAL_BASE=/food/ \
 SHARE_SITE_URL=https://asaberui1.github.io/food \
-DEPLOY_TARGET=github \
+DEPLOY_TARGET=cloudflare \
 PUBLIC_NOINDEX=1 \
 npm run build
 ```
 
-- Cloudflare 构建会额外写入 `dist/_headers`；GitHub 构建不会
+GitHub 主站默认值：
+
+```text
+SITE_URL=https://asaberui1.github.io
+BASE_PATH=/food
+PUBLIC_CANONICAL_BASE=/food/
+SHARE_SITE_URL=https://asaberui1.github.io/food
+DEPLOY_TARGET=github
+PUBLIC_NOINDEX=0
+```
+
+- `SITE_URL` 是 canonical/RSS/sitemap 的 origin
+- `BASE_PATH` 是当前部署的实际路径
+- `PUBLIC_CANONICAL_BASE` 是 canonical 路径；Cloudflare 根路径备份时仍填 `/food/`
+- `SHARE_SITE_URL` 控制分享卡二维码
+- `DEPLOY_TARGET=cloudflare` 会写入 `dist/_headers`；GitHub 不生成
 - 搜索索引会在构建后生成 `dist/search-index/<hash>.json` 并改写 HTML
-- Cloudflare 构建默认用 `wrangler.jsonc` 的 `assets.directory=./dist`；Pages 则直接填输出目录 `dist`
-- GitHub Actions 已接仓库 Variables：`SITE_URL`、`BASE_PATH`、`SHARE_SITE_URL`、`PUBLIC_NOINDEX`；默认值为 GitHub 主站
+- Cloudflare 构建用 `wrangler.jsonc` 的 `assets.directory=./dist`；Pages 直接填输出目录 `dist`
+- GitHub Actions 已接仓库 Variables：`SITE_URL`、`BASE_PATH`、`SHARE_SITE_URL`、`PUBLIC_NOINDEX`；`PUBLIC_CANONICAL_BASE` 默认跟随当前 base
 
 ## 目录结构
 

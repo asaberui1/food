@@ -1,6 +1,8 @@
+import { siteConfig } from "../config/site";
+
 export function GET({ site }: { site?: URL }) {
   const origin = site ?? new URL("http://localhost:4321");
-  const base = import.meta.env.BASE_URL;
+  const base = siteConfig.canonicalBase;
   const sitemap = new URL(`${base}sitemap-index.xml`, origin);
 
   return new Response(`User-agent: *\nAllow: /\n\nSitemap: ${sitemap.href}\n`, {

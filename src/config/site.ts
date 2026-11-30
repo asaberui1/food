@@ -1,3 +1,6 @@
+const currentBase = import.meta.env.BASE_URL;
+const canonicalBase = (import.meta.env.PUBLIC_CANONICAL_BASE || currentBase).replace(/\/?$/, "/");
+
 export const siteConfig = {
   name: "创智食单",
   title: "创智食单 · 上海创智学院周边餐馆指南",
@@ -5,6 +8,8 @@ export const siteConfig = {
     "上海创智学院周边的餐馆指南：一家一家吃过去，记下环境、菜单、人均和值得点的那一道菜。",
   locale: "zh_CN",
   defaultImage: "/og.jpg",
+  /** canonical 路径：Cloudflare 备份在根路径时仍指向 GitHub 的 /food/ */
+  canonicalBase,
   /** GitHub fallback 构建时设 PUBLIC_NOINDEX=1，避免和 Cloudflare 主站争收录 */
   noindex: import.meta.env.PUBLIC_NOINDEX === "1",
   nav: [

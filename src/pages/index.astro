@@ -29,7 +29,7 @@ const structuredData = {
   "@type": "WebSite",
   name: siteConfig.name,
   description: siteConfig.description,
-  url: new URL(import.meta.env.BASE_URL, Astro.site ?? new URL("http://localhost:4321")).href,
+  url: new URL(siteConfig.canonicalBase, Astro.site ?? new URL("http://localhost:4321")).href,
   inLanguage: "zh-CN",
 };
 ---
