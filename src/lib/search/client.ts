@@ -14,6 +14,9 @@ import type { SearchData, SearchHit, SearchOutcome } from "./types";
 
 const DEBOUNCE_MS = 150;
 
+type SearchTiming = { phase: string; ms: number };
+type TimingSink = (phase: string, ms: number) => void;
+
 function idle(): Promise<void> {
   return new Promise((resolve) => {
     if (typeof window.requestIdleCallback === "function") {
@@ -24,11 +27,19 @@ function idle(): Promise<void> {
   });
 }
 
-async function fetchIndex(url: string): Promise<SearchData> {
+async function fetchIndex(url: string, onTiming?: TimingSink): Promise<SearchData> {
+  const fetchStarted = performance.now();
   const response = await fetch(url, { headers: { accept: "application/json" } });
+  onTiming?.("index:fetch", performance.now() - fetchStarted);
   if (!response.ok) throw new Error(`search index ${response.status}`);
 
-  const data = (await response.json()) as SearchData;
+  const bodyStarted = performance.now();
+  const body = await response.text();
+  onTiming?.("index:body", performance.now() - bodyStarted);
+
+  const parseStarted = performance.now();
+  const data = JSON.parse(body) as SearchData;
+  onTiming?.("index:parse", performance.now() - parseStarted);
   if (!data || data.version !== 1 || !Array.isArray(data.shops) || !Array.isArray(data.dishes)) {
     throw new Error("search index is malformed");
   }
@@ -197,6 +208,19 @@ export function mountSearch(): void {
   let ticket = 0;
   let currentHits: SearchHit[] = [];
   let visibleCount = 0;
+  let lastInputAt = 0;
+
+  const debugSearch = new URLSearchParams(window.location.search).has("debug-search");
+  const searchTimings: SearchTiming[] = [];
+  const recordTiming: TimingSink = (phase, ms) => {
+    if (!debugSearch) return;
+    const timing = { phase, ms: Math.round(ms * 10) / 10 };
+    searchTimings.push(timing);
+    console.info(`[search] ${phase}: ${timing.ms.toFixed(1)}ms`);
+  };
+  if (debugSearch) {
+    (window as Window & { __searchPerf?: SearchTiming[] }).__searchPerf = searchTimings;
+  }
 
   const resetDialogHeight = (): void => {
     if (!inner) return;
@@ -230,10 +254,20 @@ export function mountSearch(): void {
   const ensureEngine = (): Promise<SearchEngine> => {
     if (!enginePromise) {
       enginePromise = (async () => {
-        const data = await fetchIndex(indexUrl);
+        const data = await fetchIndex(indexUrl, recordTiming);
+
+        const idleStarted = performance.now();
         await idle();
+        recordTiming("engine:idle", performance.now() - idleStarted);
+
+        const importStarted = performance.now();
         const { createSearchEngine } = await import("./engine");
+        recordTiming("engine:import", performance.now() - importStarted);
+
+        const buildStarted = performance.now();
         const engine = createSearchEngine(data);
+        recordTiming("engine:build", performance.now() - buildStarted);
+
         ready = true;
         if (!input.value.trim()) status.textContent = "";
         return engine;
@@ -315,6 +349,8 @@ export function mountSearch(): void {
     const raw = input.value;
     const query = normalizeText(raw);
     const current = ++ticket;
+    const searchStarted = performance.now();
+    if (lastInputAt) recordTiming("input:to-search", searchStarted - lastInputAt);
 
     if (!query) {
       results.replaceChildren();
@@ -333,9 +369,16 @@ export function mountSearch(): void {
     try {
       const engine = await ensureEngine();
       if (current !== ticket) return;
+
+      const queryStarted = performance.now();
       const outcome = engine.search(raw);
+      recordTiming("search:query", performance.now() - queryStarted);
       if (current !== ticket) return;
+
+      const renderStarted = performance.now();
       render(outcome, raw);
+      recordTiming("search:render", performance.now() - renderStarted);
+      if (lastInputAt) recordTiming("input:to-render", performance.now() - lastInputAt);
     } catch {
       if (current === ticket) {
         results.replaceChildren();
@@ -347,6 +390,7 @@ export function mountSearch(): void {
   };
 
   const schedule = (): void => {
+    lastInputAt = performance.now();
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
       void runSearch();
@@ -354,6 +398,7 @@ export function mountSearch(): void {
   };
 
   const open = (trigger?: Element | null): void => {
+    const openStarted = performance.now();
     opener =
       trigger instanceof HTMLElement
         ? trigger
@@ -382,6 +427,7 @@ export function mountSearch(): void {
     status.textContent = ready ? "" : "正在载入菜单…";
 
     window.setTimeout(() => input.focus({ preventScroll: true }), 30);
+    recordTiming("search:open", performance.now() - openStarted);
     void ensureEngine().catch(() => {});
   };
 

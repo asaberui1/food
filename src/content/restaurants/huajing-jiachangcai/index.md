@@ -259,7 +259,10 @@ menu:
       - { name: 辣子鸡丁饭, price: ¥16 }
       - { name: 酱爆猪肝饭, price: ¥16 }
       - { name: 麻辣豆腐饭, price: ¥15 }
-      - { name: 蚝油牛肉饭, price: ¥16 }
+      - name: 蚝油牛肉饭
+        price: ¥16
+        image: ./haoyou-niurou-fan.webp
+        note: 牛肉片切得薄，和青椒一起用蚝油汁炒，酱汁偏浓，拌饭刚好。
       - { name: 鱼香茄子饭, price: ¥16 }
       - { name: 酱炒三丝饭, price: ¥16 }
       - { name: 洋葱肉丝饭, price: ¥16 }
