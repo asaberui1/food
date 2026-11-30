@@ -145,7 +145,7 @@ const distanceText = walkMinutes
     ? "步行 20 分钟以外"
     : "待补充";
 
-const siteUrl = Astro.site ?? new URL("https://asaberui1.github.io");
+const siteUrl = Astro.site ?? new URL("http://localhost:4321");
 const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
 
 const structuredData = {

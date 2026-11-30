@@ -1,5 +1,5 @@
 /**
- * GitHub Pages 项目站点部署在 /food/ 下，站内绝对链接必须带上前缀。
+ * 站点可能部署在 /food/ 子路径下，站内绝对链接必须带上前缀。
  * BASE_URL 由 astro.config.mjs 的 `base` 注入，本地开发时为 "/"。
  */
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");

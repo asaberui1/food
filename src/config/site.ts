@@ -5,6 +5,8 @@ export const siteConfig = {
     "上海创智学院周边的餐馆指南：一家一家吃过去，记下环境、菜单、人均和值得点的那一道菜。",
   locale: "zh_CN",
   defaultImage: "/og.jpg",
+  /** GitHub fallback 构建时设 PUBLIC_NOINDEX=1，避免和 Cloudflare 主站争收录 */
+  noindex: import.meta.env.PUBLIC_NOINDEX === "1",
   nav: [
     { label: "首页", href: "/" },
     { label: "全部餐馆", href: "/restaurants/" },

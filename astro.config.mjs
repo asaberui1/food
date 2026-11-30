@@ -16,11 +16,15 @@ for (const dir of readdirSync(contentDir)) {
   if (matched[1] > latestAdded) latestAdded = matched[1];
 }
 
-// 站点地址：https://asaberui1.github.io/food/
-// 若改仓库名，只需同步修改 base。
+// 主站地址与部署路径由构建环境变量控制：
+// SITE_URL 是 canonical/RSS/sitemap 的 origin，BASE_PATH 是站内路径。
+// 默认保持 GitHub Pages：https://asaberui1.github.io/food/
+const site = (process.env.SITE_URL ?? "https://asaberui1.github.io").replace(/\/$/, "");
+const base = process.env.BASE_PATH ?? "/food";
+
 export default defineConfig({
-  site: "https://asaberui1.github.io",
-  base: "/food",
+  site,
+  base,
   trailingSlash: "always",
   integrations: [
     sitemap({

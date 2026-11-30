@@ -164,6 +164,33 @@ node scripts/qr-code.mjs "<点餐页 URL>" src/content/restaurants/<slug>/order-
 
 仓库的 Pages 设置需为 **Source: GitHub Actions**。
 
+### GitHub + Cloudflare 双部署
+
+同一份源码可以分别构建到 GitHub Pages 和 Cloudflare。默认不设环境变量时保持 GitHub Pages 行为；Cloudflare 用环境变量切换：
+
+```bash
+# Cloudflare 主站，路径保持 /food/ 以避免 canonical 路径错位
+SITE_URL=https://你的域名 \
+BASE_PATH=/food \
+SHARE_SITE_URL=https://你的域名/food \
+DEPLOY_TARGET=cloudflare \
+npm run build
+```
+
+```bash
+# GitHub fallback：canonical 指向 Cloudflare，分享卡/二维码仍用 GitHub
+SITE_URL=https://你的域名 \
+BASE_PATH=/food \
+SHARE_SITE_URL=https://asaberui1.github.io/food \
+DEPLOY_TARGET=github \
+PUBLIC_NOINDEX=1 \
+npm run build
+```
+
+- Cloudflare 构建会额外写入 `dist/_headers`；GitHub 构建不会
+- 搜索索引会在构建后生成 `dist/search-index/<hash>.json` 并改写 HTML
+- Cloudflare 构建默认用 `wrangler.jsonc` 的 `assets.directory=./dist`；Pages 则直接填输出目录 `dist`
+
 ## 目录结构
 
 ```

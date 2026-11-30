@@ -33,6 +33,7 @@ const pageTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.
 
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
+{siteConfig.noindex && <meta name="robots" content="noindex" />}
 <link rel="canonical" href={canonical.href} />
 <meta property="og:locale" content={siteConfig.locale} />
 <meta property="og:type" content={type} />

@@ -13,7 +13,10 @@ import QRCode from "qrcode";
 const CONTENT = "src/content/restaurants";
 const OUT = "public/share";
 const QR_OUT = "public/qr";
-const SITE = "https://asaberui1.github.io/food";
+const SITE_ORIGIN = (process.env.SITE_URL ?? "https://asaberui1.github.io").replace(/\/$/, "");
+const BASE_PATH = (process.env.BASE_PATH ?? "/food").replace(/\/?$/, "/");
+// 分享卡/二维码跟随当前部署域名；canonical 可以指向另一个主站。
+const SITE = (process.env.SHARE_SITE_URL ?? `${SITE_ORIGIN}${BASE_PATH}`).replace(/\/$/, "");
 
 const W = 1080;
 const H = 1440;
