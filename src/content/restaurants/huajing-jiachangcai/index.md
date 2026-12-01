@@ -1,8 +1,8 @@
 ---
 name: 华泾家常菜
 added: "2026-11-17"
-updated: "2026-11-29"
-updateNote: "补了一张靠窗圆桌的环境照。"
+updated: "2026-12-01"
+updateNote: "补了五道菜的照片、鱼类和特色小炒两页菜单，新增一次四人消费记录。"
 cuisine: 本帮菜
 dining: both
 walkMinutes: 18
@@ -23,18 +23,18 @@ dishes:
     price: ¥28
     note: 排骨外层裹糊炸制，撒了椒盐。
     image: ./paitiao.webp
-  - name: 双椒金针菇
-    price: ¥22
-    note: 清炒金针菇为主，勾了薄芡，两种辣椒起点缀作用，也不算辣。
-    image: ./shuangjiao-jinzhengu.webp
+  - name: 爆炒猪耳
+    price: ¥28
+    note: 猪耳切薄片，带软骨，和青椒、红椒、蒜末一起爆炒，胶质部分炒得透亮。口感是猪耳软糯、软骨脆，甜辣口，很下饭。
+    image: ./baochao-zhuer.webp
   - name: 辣酱三丁
     price: ¥26
     note: 豆干丁、鸡胗丁和鸡肉丁三丁，酱香口味。
     image: ./lajiang-sanding.webp
-  - name: 爆炒猪耳饭
-    price: ¥18
-    note: 猪耳肉软糯、软骨脆，甜辣口很下饭。
-    image: ./baochao-zhuer-fan.webp
+  - name: 川味香肠
+    price: ¥28
+    note: 名字叫川味香肠，实际用的是广味香肠，配菜是青椒段和芹菜；咸香为主，不辣。
+    image: ./chuanwei-xiangchang.webp
 bills:
   - people: 4
     dishes: [川香牛肚, 辣酱三丁, 椒盐排条, 孜然牛肉, 山药木耳, 双椒金针菇]
@@ -42,6 +42,9 @@ bills:
   - people: 5
     dishes: [椒盐排条, 双椒金针菇, 啤酒牛蛙煲, 爆炒牛肉, 酒香草头, 回锅肉片, 青椒鸡心]
     total: 193
+  - people: 4
+    dishes: [麻辣牛肉丝, 酒香草头, 辣子鸡丁, 川味香肠, 爆炒猪耳, 椒盐排条]
+    total: 160
 menu:
   - title: 汤类
     items:
@@ -100,10 +103,43 @@ menu:
       - { name: 鲫鱼豆腐煲, price: ¥26 }
       - { name: 羊肉煲, price: ¥68 }
       - { name: 咸肉百叶煲, price: ¥30 }
+  - title: 鱼类
+    note: 鳝背、桂鱼、河鳗等标时价的按当天价格。
+    items:
+      - { name: 酸菜鲈鱼, price: ¥48 }
+      - { name: 酸菜黑鱼, price: ¥48 }
+      - { name: 酸菜鱼, price: ¥28 }
+      - { name: 水煮鱼片, price: ¥28 }
+      - { name: 怀包鲫鱼, price: ¥26 }
+      - { name: 松子鲈鱼, price: ¥62 }
+      - { name: 干烧鳊鱼, price: ¥28 }
+      - { name: 红烧肚裆, price: ¥28 }
+      - { name: 干煎带鱼, price: ¥28 }
+      - { name: 糟溜鱼片, price: ¥25 }
+      - { name: 葱烤鲫鱼, price: ¥26 }
+      - { name: 剁椒鱼头, price: ¥42 }
+      - { name: 酸菜桂鱼, price: 时价 }
+      - { name: 清蒸桂鱼, price: 时价 }
+      - { name: 红烧鲳鱼, price: 时价 }
+      - { name: 宫爆鳝背, price: 时价 }
+      - { name: 生炒鳝背, price: 时价 }
+      - { name: 椒盐鳝背, price: 时价 }
+      - { name: 红烧鳝背, price: 时价 }
+      - { name: 雪菜丁鱼, price: 时价 }
+      - { name: 椒盐鱼条, price: ¥30 }
+      - { name: 雪菜目鱼, price: ¥42 }
+      - { name: 雪菜鱿鱼, price: ¥40 }
+      - { name: 葱油蛤蜊, price: ¥22 }
+      - { name: 蒜油蛏子, price: ¥32 }
+      - { name: 香油鳝丝, price: 时价 }
+      - { name: 红烧河鳗, price: 时价 }
   - title: 鸡类 · 蛋类
     items:
       - { name: 辣仔鸡, price: ¥30 }
-      - { name: 辣子鸡丁, price: ¥24 }
+      - name: 辣子鸡丁
+        price: ¥24
+        image: ./lazi-jiding.webp
+        note: 鸡丁切不规则的中块，和青椒、红椒、蒜末一起炒；名字叫辣子鸡丁，实际不辣，更像青椒鸡丁。
       - { name: 宫爆鸡丁, price: ¥24 }
       - { name: 毛豆鸡肫, price: ¥30 }
       - { name: 小鸡炖蘑菇, price: ¥34 }
@@ -168,7 +204,10 @@ menu:
       - { name: 酱爆猪肝, price: ¥24 }
       - { name: 水煮肉片, price: ¥32 }
       - { name: 蚝油牛肉, price: ¥25 }
-      - { name: 麻辣牛肉丝, price: ¥26 }
+      - name: 麻辣牛肉丝
+        price: ¥26
+        image: ./mala-niurou-si.webp
+        note: 牛肉丝切得不算细，裹着一层薄芡，和黑木耳、姜丝一起炒；看着红，实际不辣。
       - { name: 三鲜锅巴, price: ¥28 }
       - { name: 锅包肉, price: ¥32 }
       - { name: 菠菜猪肝, price: ¥24 }
@@ -181,7 +220,9 @@ menu:
   - title: 经典菜品
     items:
       - { name: 台湾千页豆腐, price: ¥24 }
-      - { name: 爆炒猪耳, price: ¥28 }
+      - name: 爆炒猪耳
+        price: ¥28
+        note: 猪耳切薄片，带软骨，和青椒、红椒、蒜末一起爆炒，胶质部分炒得透亮。口感是猪耳软糯、软骨脆，甜辣口，很下饭。
       - { name: 台湾无骨鸡条, price: ¥28 }
       - { name: 豆芽肉丝, price: ¥22 }
       - { name: 川味鸡杂, price: ¥24 }
@@ -202,7 +243,49 @@ menu:
       - name: 山药木耳
         price: ¥20
         note: 清炒勾薄芡，山药糯、木耳爽。
-      - { name: 川味香肠, price: ¥28 }
+      - name: 川味香肠
+        price: ¥28
+        note: 名字叫川味香肠，实际用的是广味香肠，配菜是青椒段和芹菜；咸香为主，不辣。
+  - title: 特色小炒
+    items:
+      - { name: 脆皮豆腐, price: ¥20 }
+      - { name: 香辣豆腐, price: ¥20 }
+      - { name: 什锦炒素, price: ¥20 }
+      - { name: 刀豆土豆, price: ¥20 }
+      - { name: 油焖茭白, price: ¥22 }
+      - { name: 三丁毛豆, price: ¥20 }
+      - { name: 蚝油双菇, price: ¥25 }
+      - { name: 青椒毛豆, price: ¥20 }
+      - { name: 鱼香茄子, price: ¥20 }
+      - { name: 油焖冬笋, price: ¥26 }
+      - { name: 虾米冬瓜, price: ¥20 }
+      - { name: 花菜肉皮, price: ¥24 }
+      - { name: 虎皮辣椒, price: ¥20 }
+      - { name: 香菇青菜, price: ¥16 }
+      - { name: 清炒菜结, price: ¥16 }
+      - { name: 香菇面筋青菜, price: ¥20 }
+      - name: 酒香草头
+        price: ¥18
+        image: ./jiuxiang-caotou.webp
+        note: 草头有点老，但味道还是在线的；18 元一盘，在附近算是性价比最高。
+      - { name: 清炒豆苗, price: ¥18 }
+      - { name: 青椒土豆丝, price: ¥15 }
+      - { name: 大蒜干丝, price: ¥16 }
+      - { name: 蒜泥生菜, price: ¥15 }
+      - { name: 麻婆豆腐, price: ¥18 }
+      - { name: 红烧土豆, price: ¥20 }
+      - { name: 清炒丝瓜, price: ¥18 }
+      - { name: 炒菠菜, price: ¥16 }
+      - { name: 炒青菜, price: ¥15 }
+      - { name: 蚝油生菜, price: ¥16 }
+      - { name: 清炒米苋, price: ¥16 }
+      - { name: 清炒蚕豆, price: ¥24 }
+      - { name: 炒三丝, price: ¥22 }
+      - { name: 芹菜干丝, price: ¥18 }
+      - { name: 香菜粉皮, price: ¥18 }
+      - { name: 咸菜粉皮, price: ¥16 }
+      - { name: 干煸刀豆, price: ¥24 }
+      - { name: 蒜泥豇豆, price: ¥20 }
   - title: 铁板类
     items:
       - { name: 铁板牛肉, price: ¥28 }
@@ -227,6 +310,7 @@ menu:
       - { name: 山城毛血旺, price: ¥42 }
       - name: 双椒金针菇
         price: ¥22
+        image: ./shuangjiao-jinzhengu.webp
         note: 清炒金针菇为主，勾了薄芡，两种辣椒起点缀作用，也不算辣。
       - { name: 农家咸老鹅, price: ¥36 }
       - { name: 川味口条, price: ¥32 }
@@ -239,6 +323,7 @@ menu:
       - { name: 红烧鸡块饭, price: ¥18 }
       - name: 爆炒猪耳饭
         price: ¥18
+        image: ./baochao-zhuer-fan.webp
         note: 猪耳肉软糯、软骨脆，甜辣口很下饭。
       - { name: 青椒肚片饭, price: ¥19 }
       - { name: 红烧大肠饭, price: ¥18 }
