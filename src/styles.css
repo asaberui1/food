@@ -3124,6 +3124,15 @@ body:has(.map-dialog[open]) {
   cursor: pointer;
 }
 
+.menu-item__name-trigger {
+  align-items: center;
+  line-height: 1.5rem;
+}
+
+.menu-item__name-trigger .menu-item__name {
+  line-height: inherit;
+}
+
 .menu-item__photo-trigger {
   align-self: center;
   align-items: center;

@@ -82,6 +82,7 @@ menu:
     items:
       - name: 牛肉炒面/刀削
         price: ¥23/26
+        image: ./chaodaoxiao.webp
         note: 刀削厚实，酱色重，配一碗汤。
       - { name: 牛杂炒面/刀削, price: ¥23/26 }
       - { name: 红烧牛肉炒面, price: ¥30 }
