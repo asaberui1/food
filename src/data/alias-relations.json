@@ -685,6 +685,92 @@
       "note": "人工确认的同菜异名/地域叫法/错别字"
     },
     {
+      "canonical": "全色血汤",
+      "members": [
+        "鸡鸭血汤"
+      ],
+      "kind": "exact",
+      "confidence": 1,
+      "note": "人工确认：全色血汤就是配料更全的鸡鸭血汤"
+    },
+    {
+      "canonical": "鸡肫",
+      "members": [
+        "鸡胗",
+        "郡肝",
+        "砂囊"
+      ],
+      "kind": "exact",
+      "confidence": 1,
+      "note": "人工确认：鸡肫、鸡胗、郡肝、砂囊指同一种食材"
+    },
+    {
+      "canonical": "红烧甩水",
+      "members": [
+        "红烧划水",
+        "红烧豁水"
+      ],
+      "kind": "exact",
+      "confidence": 1,
+      "note": "人工确认：甩水、划水、豁水都是鱼尾"
+    },
+    {
+      "canonical": "红烧肚裆",
+      "members": [
+        "红烧肚档"
+      ],
+      "kind": "exact",
+      "confidence": 1,
+      "note": "人工确认：肚裆和肚档是不同写法"
+    },
+    {
+      "canonical": "糟熘",
+      "members": [
+        "糟溜"
+      ],
+      "kind": "exact",
+      "confidence": 1,
+      "note": "人工确认：熘和溜是同一种做法写法"
+    },
+    {
+      "canonical": "白丝鱼",
+      "members": [
+        "白鱼",
+        "翘嘴鲌",
+        "翘嘴白鱼"
+      ],
+      "kind": "exact",
+      "confidence": 1,
+      "note": "人工确认：白丝鱼即翘嘴鲌，菜单上也叫白鱼"
+    },
+    {
+      "canonical": "小黄鱼",
+      "members": [
+        "小黄花鱼"
+      ],
+      "kind": "exact",
+      "confidence": 1,
+      "note": "人工确认：小黄鱼就是小黄花鱼"
+    },
+    {
+      "canonical": "虎皮青椒",
+      "members": [
+        "虎皮辣椒"
+      ],
+      "kind": "exact",
+      "confidence": 1,
+      "note": "人工确认：虎皮青椒和虎皮辣椒是同一道菜"
+    },
+    {
+      "canonical": "刀豆土豆",
+      "members": [
+        "土豆刀豆"
+      ],
+      "kind": "exact",
+      "confidence": 1,
+      "note": "人工确认：同一道菜，菜名顺序不同"
+    },
+    {
       "canonical": "小笼包",
       "members": [
         "小笼馒头",
@@ -1912,6 +1998,38 @@
       ],
       "confidence": 0.86,
       "note": "按馅料名称召回山东手工水饺"
+    },
+    {
+      "from": "鸡骨酱面",
+      "targets": [
+        "鸡骨酱干拌面"
+      ],
+      "confidence": 0.7,
+      "note": "同一种鸡骨酱浇头，汤面和干拌两种吃法"
+    },
+    {
+      "from": "酒酿芝麻小圆子",
+      "targets": [
+        "酒酿小圆子"
+      ],
+      "confidence": 0.8,
+      "note": "芝麻小圆子是酒酿小圆子的加料版本"
+    },
+    {
+      "from": "香菇菜心",
+      "targets": [
+        "香菇青菜"
+      ],
+      "confidence": 0.8,
+      "note": "菜心和青菜不是同一种菜，但两道菜很接近，按近似召回"
+    },
+    {
+      "from": "香菇青菜",
+      "targets": [
+        "香菇菜心"
+      ],
+      "confidence": 0.8,
+      "note": "菜心和青菜不是同一种菜，但两道菜很接近，按近似召回"
     }
   ]
 }

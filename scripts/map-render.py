@@ -51,7 +51,8 @@ SHOPS = [
     ("laoshihui-jiujia", "佬食汇酒家", 31.1288965, 121.4497716, "华发路", "s"),
     ("niumaixiang-niuroumian", "牛麦香·红烧牛肉面", 31.127449, 121.430825, "业祥路", "n"),
     ("youziyouwei-jiangxixiaochao", "有滋有味·江西小炒", 31.126606, 121.429570, "业祥路", "s"),
-    ("xibeihong-lamian", "西北红拉面", 31.137956, 121.437454, "罗香路", "s"),
+    ("xibeihong-lamian", "西北红拉面", 31.137865, 121.437678, "罗香路", "s"),
+    ("xiaominhang-jizhou", "小闵行鸡粥店", 31.137682, 121.436937, "罗香路", "s"),
     # 景联路绿亮园区，超出步行 20 分钟范围；用蓝色图钉区分
     ("haozailai-lucai", "好再来鲁菜馆", 31.102325, 121.444316, "景联路", "s"),
 ]
@@ -336,6 +337,7 @@ for name in LABEL_ROADS:
         S.append(f'<text x="{cx:.0f}" y="{cy:.0f}" font-size="14.5" fill="#8f7c66" text-anchor="middle" '
                  f'dominant-baseline="middle" transform="rotate({ang:.1f} {cx:.0f} {cy:.0f})" '
                  f'letter-spacing="2.5" opacity="0.85">{name}</text>')
+S.append("</g>")
 
 S.append(f'<rect width="{W:.0f}" height="{H:.0f}" fill="url(#map-vignette)" pointer-events="none"/>')
 
