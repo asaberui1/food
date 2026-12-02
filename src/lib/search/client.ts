@@ -1,5 +1,6 @@
 import type { SearchEngine } from "./engine";
 import { normalizeText } from "./normalize";
+import { searchIndexUrl } from "./config";
 import type { SearchData, SearchHit, SearchOutcome } from "./types";
 
 /**
@@ -16,16 +17,6 @@ const DEBOUNCE_MS = 150;
 
 type SearchTiming = { phase: string; ms: number };
 type TimingSink = (phase: string, ms: number) => void;
-
-function idle(): Promise<void> {
-  return new Promise((resolve) => {
-    if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(() => resolve(), { timeout: 400 });
-    } else {
-      window.setTimeout(resolve, 0);
-    }
-  });
-}
 
 async function fetchIndex(url: string, onTiming?: TimingSink): Promise<SearchData> {
   const fetchStarted = performance.now();
@@ -183,7 +174,7 @@ export function mountSearch(): void {
   dialog.dataset.mounted = "1";
 
   const base = dialog.dataset.base || "/";
-  const indexUrl = dialog.dataset.indexUrl || `${base}search-index.json?v=11`;
+  const indexUrl = dialog.dataset.indexUrl || searchIndexUrl(base);
 
   const input = dialog.querySelector<HTMLInputElement>("[data-search]");
   const results = dialog.querySelector<HTMLUListElement>("[data-results]");
@@ -254,14 +245,13 @@ export function mountSearch(): void {
   const ensureEngine = (): Promise<SearchEngine> => {
     if (!enginePromise) {
       enginePromise = (async () => {
+        // 索引请求和引擎模块并行加载，避免等索引回来后才开始下载搜索代码。
+        const engineImport = import("./engine");
+        engineImport.catch(() => {});
         const data = await fetchIndex(indexUrl, recordTiming);
 
-        const idleStarted = performance.now();
-        await idle();
-        recordTiming("engine:idle", performance.now() - idleStarted);
-
         const importStarted = performance.now();
-        const { createSearchEngine } = await import("./engine");
+        const { createSearchEngine } = await engineImport;
         recordTiming("engine:import", performance.now() - importStarted);
 
         const buildStarted = performance.now();

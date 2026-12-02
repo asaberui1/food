@@ -32,7 +32,7 @@ async function walk(dir) {
 }
 await walk(DIST);
 
-const needle = /search-index\.json\?v=11/g;
+const needle = /search-index\.json(?:\?v=[^"']*)?/g;
 let changed = 0;
 for (const file of htmlFiles) {
   const text = await readFile(file, "utf8");

@@ -120,11 +120,24 @@ const {
       )
     }
     <script is:inline>
+      // 站点已不再使用 Service Worker。这里清理旧版注册和它留下的静态资源缓存。
       if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          const base = document.querySelector('meta[name="site-base"]')?.content || "/";
-          navigator.serviceWorker.register(`${base}sw.js`, { scope: base }).catch(() => {});
-        });
+        navigator.serviceWorker
+          .getRegistrations()
+          .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+          .catch(() => {});
+        if ("caches" in window) {
+          caches
+            .keys()
+            .then((keys) =>
+              Promise.all(
+                keys
+                  .filter((key) => key.startsWith("shidan-assets-"))
+                  .map((key) => caches.delete(key)),
+              ),
+            )
+            .catch(() => {});
+        }
       }
     </script>
   </body>
