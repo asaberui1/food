@@ -16,24 +16,14 @@ gallery:
     alt: 靠窗的圆桌，粉色桌布上铺着一次性塑料膜，中间是玻璃转盘
 dishes:
   - name: 川香牛肚
-    price: ¥35
-    note: 牛肚切条，和青尖椒、干辣椒一起爆炒。
     image: ./niudu.webp
   - name: 椒盐排条
-    price: ¥28
-    note: 排骨外层裹糊炸制，撒了椒盐。
     image: ./paitiao.webp
   - name: 爆炒猪耳
-    price: ¥28
-    note: 猪耳切薄片，带软骨，和青椒、红椒、蒜末一起爆炒，胶质部分炒得透亮。口感是猪耳软糯、软骨脆，甜辣口，很下饭。
     image: ./baochao-zhuer.webp
   - name: 辣酱三丁
-    price: ¥26
-    note: 豆干丁、鸡胗丁和鸡肉丁三丁，酱香口味。
     image: ./lajiang-sanding.webp
   - name: 川味香肠
-    price: ¥28
-    note: 名字叫川味香肠，实际用的是广味香肠，配菜是青椒段和芹菜；咸香为主，不辣。
     image: ./chuanwei-xiangchang.webp
 bills:
   - people: 4
@@ -242,6 +232,7 @@ menu:
       - { name: 农家咸鸭, price: ¥32 }
       - name: 山药木耳
         price: ¥20
+        image: ./shanyao-muer.webp
         note: 清炒勾薄芡，山药糯、木耳爽。
       - name: 川味香肠
         price: ¥28

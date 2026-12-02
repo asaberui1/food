@@ -14,12 +14,9 @@ gallery:
     alt: 店堂，白色墙面、木桌和橙色皮凳，靠窗能看到街边行道树
 dishes:
   - name: 胡记锅贴
-    price: ¥8/两
-    note: 一两四只，分生煎和锅贴两种做法；想少来点可以 2 元一个散买。
+    menuName: 胡记锅贴（锅贴）
     image: ./guotie.webp
   - name: 招牌老鸭粉丝汤
-    price: ¥16
-    note: 鸭胗肠、粉丝、油豆腐都有，唯独没有青菜。
 menu:
   - title: 老鸭粉丝汤
     note: 店里叫「十大老鸭粉丝汤」，一碗一个口味。

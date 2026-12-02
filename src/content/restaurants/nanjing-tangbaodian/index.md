@@ -14,12 +14,8 @@ gallery:
     alt: 店堂内景：白瓷砖墙、两张不锈钢面桌配红色塑料凳，尽头是通向后厨的玻璃门
 dishes:
   - name: 鲜肉小笼包
-    price: ¥8
-    note: 一笼 8 个；卖到后面只剩几个，就按 1 元 1 个散卖。
     image: ./xiaolongbao.webp
   - name: 老鸭粉丝汤
-    price: ¥12
-    note: 鸭胗、鸭血加粉丝、油豆腐、干丝和蔬菜，荤素都有；默认调味偏咸，可以让老板少放盐。
     image: ./duck-soup.webp
 menu:
   - title: 包子 / 点心

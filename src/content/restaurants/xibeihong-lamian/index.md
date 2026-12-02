@@ -17,16 +17,11 @@ gallery:
     alt: 店堂内景：白色瓷砖墙、木桌配蓝色卡座，饭点坐得满满当当
 dishes:
   - name: 红烧牛肉面
-    price: ¥23/25
-    note: 上海黄汤底，咖喱味不冲、很调和；红烧牛肉份量足、炖得软烂，点单时可以说面要粗还是细。
     image: ./beef-noodle.webp
   - name: 牛肉炒刀削
-    price: ¥23/26
-    note: 刀削厚实，酱色重，配一碗汤。
+    menuName: 牛肉炒面/刀削
     image: ./chaodaoxiao.webp
   - name: 牛肉炒饭
-    price: ¥23
-    note: 铁锅现炒，粒粒分明，配一碗汤。
     image: ./chaofan.webp
 menu:
   - title: 本店特色

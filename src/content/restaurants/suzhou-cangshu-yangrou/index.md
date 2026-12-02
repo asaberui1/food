@@ -17,12 +17,8 @@ gallery:
     alt: 店里另一侧：木桌中间嵌着电磁炉，配白色木椅，墙上是旧海报
 dishes:
   - name: 白烧羊肉锅仔（小）
-    price: ¥108
-    note: 清汤锅，羊肉切厚片铺满一层，配料有娃娃菜、粉丝、豆腐泡。
     image: ./guozi-xiao.webp
   - name: 大蒜炒羊肉
-    price: ¥45
-    note: 羊肉片和蒜苗一起爆炒，酱香味为主，带一点干辣椒的辛香。
     image: ./dasuan-yangrou.webp
 bills:
   - people: 3

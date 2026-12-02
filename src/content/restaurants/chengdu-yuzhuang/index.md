@@ -16,20 +16,13 @@ gallery:
     alt: 二楼包间：一张铺白桌布的大圆桌，配玻璃转盘和米色椅套
 dishes:
   - name: 烤黑鱼（双椒）
-    price: ¥99
-    note: 双椒味，鱼现杀现烤，配菜单点。
+    menuName: 烤黑鱼（香辣、双椒、麻辣、酸菜、蒜香、番茄）
     image: ./kao-heiyu-shuangjiao.webp
   - name: 仔姜小炒鸡
-    price: ¥53
-    note: 仔姜和青椒爆炒，姜味冲，鸡肉嫩。
     image: ./zai-jiang-xiaochaoji.webp
   - name: 新式小炒肉
-    price: ¥42
-    note: 青椒、白木耳和五花肉生爆，微辣、下饭。
     image: ./xinshi-xiaochaorou.webp
   - name: 玉米粑粑
-    price: ¥15
-    note: 玉米面做的，裹着玉米叶上锅蒸熟，里面有整粒的玉米，口感甜润。
     image: ./yumi-baba.webp
 bills:
   - people: 4

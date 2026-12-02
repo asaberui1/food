@@ -46,8 +46,8 @@ gallery:
     alt: 包厢门口，浅蓝墙面配深色木门
 
 dishes:
+  # 价格和说明从菜单里的同名菜读取；只有名字对不上时才写 menuName
   - name: 椒盐排条
-    note: 现炸的排条裹一层薄糊，和洋葱丝、芹菜段一起上桌。
     image: ./paigu.webp
 
 bills:
@@ -93,8 +93,8 @@ order:
 | `summary` | 是 | 一句话推荐 |
 | `cover` | 否 | 封面图；不填则用店名占位块 |
 | `gallery` | 否 | 环境照数组，每项 `src` + `alt` |
-| `dishes` | 否 | 推荐菜数组，`name` 必填，`price`、`note`、`image` 可选 |
-| `menu` | 否 | 菜单分组，`title` + `items[]`（`name`、`price` 必填；`note` 会显示为菜名后的说明按钮，`image` 会显示为照片按钮） |
+| `dishes` | 否 | 推荐菜数组，`name`、`image` 必填；价格和说明默认取菜单同名菜的 `price`/`note`。菜单名不一致时用 `menuName` 指向菜单条目；`price`/`note` 只在确实要覆盖菜单文案时才写 |
+| `menu` | 否 | 菜单分组，`title` + `items[]`（`name`、`price` 必填；`note` 会显示为菜名后的说明按钮，`image` 会显示为照片按钮）。菜单是推荐菜价格/说明的唯一数据源 |
 | `bills` | 否 | 消费记录，可多条：`date`（2026-11-18）、`people`（人数）、`dishes`（菜名）、`total`（总价）；人均由它动态算出，不手写 |
 | `added` | 否 | 收录日期，用于 RSS 排序 |
 | `order` | 否 | 扫码点餐：`url`、`qr`（二维码图片）、`note`、`tip`（小提示） |
@@ -136,9 +136,12 @@ order:
 
    ```bash
    npm run audit:shops -- <slug>
+   npm run audit:content
+   npm run audit:bills
+   npm run test:prices
    ```
 
-   审计会打印每道菜被谁压在后面、哪些两字菜名会被现有规则隐藏、同名菜是否重复。警告不一定错，但要逐条确认；地图、价格、自搜索失败会直接报错。
+   审计会打印每道菜被谁压在后面、哪些两字菜名会被现有规则隐藏、同名菜是否重复。警告不一定错，但要逐条确认；地图、价格、自搜索、推荐菜/菜单映射、账单荤素分类失败都会直接报错。
 
 ### 把点餐链接做成二维码
 

@@ -16,20 +16,12 @@ gallery:
     alt: 靠里的长桌和墙面装饰，右侧有楼梯和饮料柜
 dishes:
   - name: 鸡四分之一腿
-    price: ¥31
-    note: 白斩鸡斩块装盘，上面撒香菜，皮黄肉白；蘸料的香油味比较重，不是纯酱油风味。
     image: ./jisi-fenzhiyi-tui.webp
   - name: 香菇菜心
-    price: ¥16
-    note: 香菇和菜心一起炒，放了鸡油，盘底留了一点汤汁。
     image: ./xianggu-caixin.webp
   - name: 鸡汁拌面
-    price: ¥8
-    note: 细面拌上鸡汁和葱油，上面撒炼过油的葱段。
     image: ./jizhi-banmian.webp
   - name: 鸡粥
-    price: ¥4
-    note: 粥底熬得比较稠，里面能看到细碎的鸡肉，表面淋一点酱油，拌匀了吃。
     image: ./jizhou.webp
 bills:
   - people: 2

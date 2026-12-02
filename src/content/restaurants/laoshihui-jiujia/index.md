@@ -16,15 +16,9 @@ gallery:
     alt: 二楼包间门口：浅色木饰面、深色木门，里面一张圆桌，桌上摆着啤酒
 dishes:
   - name: 黄山臭鳜鱼
-    price: ¥118
-    note: 徽州做法，闻着臭、吃着香，蒜瓣肉紧实。
   - name: 牛三鲜
-    price: ¥69
-    note: 牛肚、牛肠、牛筋一锅炖，越煮越入味。
     image: ./niu-sanxian.webp
   - name: 干锅鱼籽鱼鳔
-    price: ¥58
-    note: 鱼籽和鱼鳔一起干锅烧，鱼鳔胶质重，吃不出鱼腥味。
     image: ./ganguo-yuzi-yupiao.webp
 bills:
   - people: 7
@@ -78,7 +72,7 @@ menu:
       - { name: 雪花牛肉粒, price: ¥48 }
       - { name: 油爆河虾, price: ¥38 }
       - { name: 蒜香排骨, price: ¥58 }
-      - name: 黄山臭桂鱼
+      - name: 黄山臭鳜鱼
         price: ¥118
         note: 徽州做法，闻着臭、吃着香，蒜瓣肉紧实。
       - { name: 响油鳝丝, price: ¥48 }

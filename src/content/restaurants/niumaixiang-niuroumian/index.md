@@ -15,14 +15,9 @@ bills:
     total: 223
 dishes:
   - name: 孜然羊肉
-    price: ¥58
-    note: 孜然味重、油大，羊肉切薄片爆炒，适合下饭。
   - name: 牛肉烩面
-    price: ¥16/18
-    note: 汤里没有那口黄汤，胡椒味重，配白切牛肉和宽面片；小碗的量一个人刚好。
+    menuName: 牛肉/牛杂烩面
   - name: 炒青菜
-    price: ¥16
-    note: 最朴素的一道，滋味足，点了一桌小炒时用来解腻。
 menu:
   - title: 骨汤牛肉面
     items:

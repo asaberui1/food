@@ -30,11 +30,12 @@
     "test:fonts": "node scripts/font-audit.mjs",
     "audit:shops": "tsx scripts/audit-shops.ts",
     "geo": "node scripts/baidu-to-wgs.mjs",
-    "postbuild": "npm run audit:aliases && npm run test:search && npm run audit:shops && npm run audit:bills && npm run test:prices && npm run test:fonts && node scripts/hash-search-index.mjs && node scripts/cloudflare-headers.mjs",
+    "postbuild": "npm run audit:aliases && npm run test:search && npm run audit:content && npm run audit:shops && npm run audit:bills && npm run test:prices && npm run test:fonts && node scripts/hash-search-index.mjs && node scripts/cloudflare-headers.mjs",
     "audit:aliases": "tsx scripts/audit-aliases.ts",
     "build:cf": "DEPLOY_TARGET=cloudflare npm run build",
     "test:prices": "tsx scripts/price-test.ts",
     "audit:bills": "tsx scripts/audit-bills.ts",
+    "audit:content": "tsx scripts/audit-content.ts",
     "logo": "node scripts/logo-variants.mjs"
   },
   "dependencies": {

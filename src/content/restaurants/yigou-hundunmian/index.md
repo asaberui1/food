@@ -14,12 +14,8 @@ gallery:
     alt: 店堂内景：白色瓷砖墙、木质桌椅，饭点坐满了人，尽头是点餐和取餐的柜台
 dishes:
   - name: 豌杂面
-    price: ¥18
-    note: 重庆做法，豌豆酥脆、杂酱咸香，拌开再吃。
     image: ./wanzamian.webp
   - name: 尖椒香干回锅肉盖饭
-    price: ¥20
-    note: 现炒的盖浇饭，尖椒、香干和肉片一起爆炒，很下饭。
     image: ./huiguorou-gaifan.webp
 order:
   url: https://zzgfs.leshuazf.com/zzg-mini-order/code-restaurant.html?qrCodeNo=3520492341479868416

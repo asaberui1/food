@@ -18,15 +18,10 @@ order:
   tip: 黄焖鸡米饭、小笼包现做要等十分钟左右，可以在路上先下单，到店跟老板说一声「提前点过了」。
 dishes:
   - name: 黄焖鸡米饭
-    price: ¥20
-    note: 拿黄豆酱焖出来的，咸鲜微辣，可以拌饭也可以喝汤。
     image: ./huangmenji.webp
   - name: 豆腐小笼包
-    price: ¥10
-    note: 嵊州做法，皮薄，馅是豆腐配一点肉末，特色鲜明。
   - name: 招牌牛肉炒米粉
-    price: ¥25
-    note: 选米粉就是嵊州榨面，炒得香，但吃到后面可能有点返油。
+    menuName: 招牌牛肉炒米粉（榨面）/面/河粉
 menu:
   - title: 包子类
     items:

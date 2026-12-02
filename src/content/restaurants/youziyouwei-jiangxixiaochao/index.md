@@ -14,24 +14,15 @@ gallery:
     alt: 店堂内景：木色墙面、浅木桌凳，左侧墙上是整面价目表
 dishes:
   - name: 赣味香辣小鱼虾
-    price: ¥36
-    note: 小鱼小虾连壳一起炸过再回锅炒，脆、香、辣。
+    menuName: 小鱼虾 / 赣味香辣小鱼虾
     image: ./xiaoyuxia.webp
   - name: 农家一碗香
-    price: ¥36
-    note: 默认放三个鸡蛋，可以让厨师再加一个，不加钱。
     image: ./yiwanxiang.webp
   - name: 韭香田螺肉
-    price: ¥32
-    note: 韭菜配田螺肉，滋味很足。
     image: ./tianluo.webp
   - name: 香辣猪头肉
-    price: ¥36
-    note: 猪头肉切薄片，辣椒和蒜苗给得足。
     image: ./zhutou.webp
   - name: 烟笋腊肉
-    price: ¥38
-    note: 烟笋干香，腊肉偏咸，配饭刚好。
     image: ./yansun.webp
 bills:
   - people: 5

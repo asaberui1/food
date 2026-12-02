@@ -16,23 +16,13 @@ gallery:
     alt: 店堂里的木桌和橙色皮椅，墙上有「山东人在上海打卡」木牌
 dishes:
   - name: 风味茄子
-    price: ¥28
-    note: 酸甜酥脆，趁热吃最好，放凉以后表面会变硬。
     image: ./fengwei-qiezi.webp
   - name: 老家散养小公鸡
-    price: ¥148
-    note: 枣庄炒鸡，酱香浓郁，胶质感十足。
   - name: 香辣肉丝
-    price: ¥28
-    note: 肉丝、葱丝、芫荽丝，加上花生米和干辣椒一起翻炒，卷煎饼或者当炒菜吃都很香。
     image: ./xiangla-rousi.webp
   - name: 绿豆芽炒馓子
-    price: ¥15
-    note: 绿豆芽脆生，馓子酥软，出锅时浇了一圈醋，酸香开胃。
     image: ./lvdouya-cha-sanzi.webp
   - name: 青椒炒干鱼
-    price: ¥38
-    note: 小干鱼炸得干香，和青椒一起炒，鱼有嚼劲、越嚼越香，辣味主要来自青椒。
     image: ./qingjiao-cha-ganyu.webp
 bills:
   - people: 3
