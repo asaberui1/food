@@ -181,9 +181,16 @@ async function buildCard(dir) {
 
   // 推荐菜前三
   const dishesBlock = md.match(/^dishes:\n([\s\S]*?)^[a-z]/m);
-  const dishes = dishesBlock
-    ? [...dishesBlock[1].matchAll(/^\s+- name:\s*(.+)$/gm)].map((m) => m[1].trim()).slice(0, 3)
-    : [];
+  const dishes = [];
+  if (dishesBlock) {
+    for (const block of dishesBlock[1].split(/(?=^\s+- name:)/m)) {
+      const name = block.match(/^\s+- name:\s*(.+)$/m)?.[1]?.trim();
+      if (!name) continue;
+      const menuName = block.match(/^\s+menuName:\s*(.+)$/m)?.[1]?.trim();
+      dishes.push({ name, menuName });
+      if (dishes.length === 3) break;
+    }
+  }
 
   const url = `${SITE}/restaurants/${dir}/`;
   const prices = parsePrices(md);
@@ -220,9 +227,10 @@ async function buildCard(dir) {
   <text x="88" y="1164" font-family="${escapeXml(SHARE_FONTS.sans)}" font-size="32" fill="rgba(240,231,216,0.76)">${escapeXml(address)}</text>
   ${dishes
     .map((dish, index) => {
-      const price = dishPrice(prices, dish);
+      const dishName = dish.name;
+      const price = dishPrice(prices, dish.menuName || dishName);
       const y = 1226 + index * 54;
-      const units = [...dish].reduce(
+      const units = [...dishName].reduce(
         (sum, char) => sum + (/[\u3000-\u9fff\uff00-\uffef]/.test(char) ? 1 : 0.58),
         0,
       );
@@ -238,7 +246,7 @@ async function buildCard(dir) {
       const priceText = price
         ? `${dots}<text x="700" y="${y}" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="31" fill="rgba(236,226,206,0.94)">${escapeXml(price)}</text>`
         : "";
-      return `<text x="88" y="${y}" font-family="${escapeXml(SHARE_FONTS.serif)}" font-size="34" fill="rgba(236,226,206,0.94)">· ${escapeXml(dish)}</text>${priceText}`;
+      return `<text x="88" y="${y}" font-family="${escapeXml(SHARE_FONTS.serif)}" font-size="34" fill="rgba(236,226,206,0.94)">· ${escapeXml(dishName)}</text>${priceText}`;
     })
     .join("")}
 

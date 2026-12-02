@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import { searchIndexUrl } from "../lib/search/config";
 
 type Props = {
@@ -29,10 +30,7 @@ const {
         <h2 id="search-title" class="search-dialog__title">搜菜名</h2>
         <details class="search-help">
           <summary class="search-help__btn" aria-label="搜菜名支持哪些写法">
-            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6.4 6.4a3.5 3.5 0 0 1 6.8 1.2c0 2.1-3.2 2.8-3.2 4.7v1.1"></path>
-              <rect x="8.8" y="15.4" width="2.4" height="2.4" fill="currentColor" stroke="none"></rect>
-            </svg>
+            <Icon name="help" size={19} />
           </summary>
           <div class="search-help__pop">
             <p class="search-help__title">搜菜名支持</p>

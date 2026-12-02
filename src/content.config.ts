@@ -36,6 +36,12 @@ const restaurants = defineCollection({
         .array(
           z.object({
             name: z.string(),
+            /** 菜单项名称和推荐菜名不一致时，指向菜单里的对应条目 */
+            menuName: z.string().optional(),
+            /**
+             * 价格和说明默认从菜单项取；只有确实需要覆盖菜单文案时才写。
+             * 菜单是唯一数据源，避免同一道菜改两处。
+             */
             price: z.string().optional(),
             note: z.string().optional(),
             image: image().optional(),

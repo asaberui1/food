@@ -42,7 +42,7 @@ const shops = (await getCollection("restaurants"))
     <section class="section section--tight">
       <div class="container">
         <div class="shop-grid shop-grid--list">
-          {shops.map((shop) => <ShopCard shop={shop} />)}
+          {shops.map((shop, index) => <ShopCard shop={shop} headingLevel={2} priority={index === 0} />)}
         </div>
       </div>
     </section>

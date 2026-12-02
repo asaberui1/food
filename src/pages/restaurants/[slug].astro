@@ -17,6 +17,7 @@ import Icon from "../../components/Icon.astro";
 import Lightbox from "../../components/Lightbox.astro";
 import ShareStudio from "../../components/ShareStudio.astro";
 import { canonicalPath } from "../../lib/canonical";
+import { priceNumbers } from "../../lib/prices";
 import ShopToc from "../../components/ShopToc.astro";
 
 export async function getStaticPaths() {
@@ -55,8 +56,26 @@ const galleryLarge = await Promise.all(
     full: (await getImage({ src: photo.src, width: 1600, quality: 82, format: "webp" })).src,
   })),
 );
+// 菜单是推荐菜价格和说明的唯一来源；推荐菜只保留自己的照片和可选的覆盖字段。
+// 菜单名和推荐菜名不一致时，用 menuName 显式指到菜单项，构建期解析不到就报错。
+const menuByName = new Map(menu.flatMap((group) => group.items).map((item) => [item.name, item] as const));
+const resolveDish = (dish: (typeof dishes)[number]) => {
+  const entry = [dish.menuName, dish.name]
+    .filter(Boolean)
+    .map((candidate) => menuByName.get(candidate as string))
+    .find(Boolean);
+  if (!entry && (!dish.price || !dish.note)) {
+    throw new Error(`推荐菜「${dish.name}」在菜单里找不到对应条目，请补 menuName 或 price/note`);
+  }
+  return {
+    ...dish,
+    price: dish.price ?? entry?.price,
+    note: dish.note ?? entry?.note,
+  };
+};
+const resolvedDishes = dishes.map(resolveDish);
 const dishesLarge = await Promise.all(
-  dishes.map(async (dish) =>
+  resolvedDishes.map(async (dish) =>
     dish.image
       ? {
           ...dish,
@@ -118,15 +137,6 @@ const sections = [
 const step = (label: string) =>
   String(sections.findIndex((section) => section.label === label) + 1).padStart(2, "0");
 
-// 价格可能是「¥98–208」或「¥18/小份」这类写法，取区间两端
-// 价格按「/」分段，跳过 500克 这类单位，只留真正的价格
-const priceNumbers = (price: string) =>
-  price.split("/").flatMap((part) => {
-    if (/(克|kg|ml|升)/i.test(part)) return [];
-    return [...part.matchAll(/\d+(?:\.\d+)?/g)]
-      .map((match) => Number(match[0]))
-      .filter((value) => Number.isFinite(value) && value > 0);
-  });
 const menuGroups = menuLarge.map((group, groupIndex) => {
   const firsts: number[] = [];
   const lasts: number[] = [];
@@ -304,7 +314,16 @@ const structuredData = {
                     <div class="gallery__track" data-gallery-track>
                       {galleryLarge.map((photo) => (
                         <figure class="gallery__item" data-gallery-slide>
-                          <a class="lightbox-link" href={photo.full} target="_blank" rel="noopener">
+                          <a
+                            class="lightbox-link"
+                            href={photo.full}
+                            target="_blank"
+                            rel="noopener"
+                            data-lightbox
+                            data-full={photo.full}
+                            data-alt={photo.alt}
+                            aria-haspopup="dialog"
+                          >
                             <Picture
                               formats={["avif", "webp"]}
                               fallbackFormat="webp"
@@ -314,8 +333,6 @@ const structuredData = {
                               sizes="(min-width: 900px) 50vw, 100vw"
                               loading="lazy"
                               decoding="async"
-                              data-lightbox
-                              data-full={photo.full}
                             />
                           </a>
                         </figure>
@@ -351,7 +368,16 @@ const structuredData = {
                 <div class="gallery gallery--single">
                   {galleryLarge.map((photo) => (
                     <figure class="gallery__item">
-                      <a class="lightbox-link" href={photo.full} target="_blank" rel="noopener">
+                      <a
+                        class="lightbox-link"
+                        href={photo.full}
+                        target="_blank"
+                        rel="noopener"
+                        data-lightbox
+                        data-full={photo.full}
+                        data-alt={photo.alt}
+                        aria-haspopup="dialog"
+                      >
                         <Picture
                           formats={["avif", "webp"]}
                           fallbackFormat="webp"
@@ -361,8 +387,6 @@ const structuredData = {
                           sizes="(min-width: 900px) 50vw, 100vw"
                           loading="lazy"
                           decoding="async"
-                          data-lightbox
-                          data-full={photo.full}
                         />
                       </a>
                     </figure>
@@ -393,7 +417,16 @@ const structuredData = {
                     </div>
                     {dish.image && (
                       <div class="dish__media">
-                        <a class="lightbox-link" href={dish.full} target="_blank" rel="noopener">
+                        <a
+                          class="lightbox-link"
+                          href={dish.full}
+                          target="_blank"
+                          rel="noopener"
+                          data-lightbox
+                          data-full={dish.full}
+                          data-alt={dish.name}
+                          aria-haspopup="dialog"
+                        >
                         <Picture
           formats={["avif", "webp"]}
           fallbackFormat="webp"
@@ -403,8 +436,6 @@ const structuredData = {
                           sizes="120px"
                           loading="lazy"
                           decoding="async"
-                          data-lightbox
-                          data-full={dish.full}
                         />
                         </a>
                       </div>
@@ -588,6 +619,10 @@ const structuredData = {
               href={`${import.meta.env.BASE_URL}share/${shop.id}.jpg`}
               target="_blank"
               rel="noopener"
+              data-lightbox
+              data-full={`${import.meta.env.BASE_URL}share/${shop.id}.jpg`}
+              data-alt={`${name} 的默认分享卡`}
+              aria-haspopup="dialog"
             >
             <img
               class="share-card__image"
@@ -596,7 +631,6 @@ const structuredData = {
               width="1080"
               height="1350"
               loading="lazy"
-              data-lightbox
             />
             </a>
             <div class="share-card__tools">
@@ -610,6 +644,11 @@ const structuredData = {
                     title: group.title,
                     items: group.items.map((item) => ({ name: item.name, price: item.price })),
                   }))}
+                  menuNames={Object.fromEntries(
+                    resolvedDishes
+                      .filter((dish) => dish.menuName)
+                      .map((dish) => [dish.name, dish.menuName as string]),
+                  )}
                   qr={`${import.meta.env.BASE_URL}qr/${shop.id}.png`}
                 />
               )}

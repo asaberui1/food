@@ -2,7 +2,7 @@
 /** 点击任意带 data-lightbox 的图片即可放大查看 */
 ---
 
-<dialog class="lightbox" data-lightbox-dialog>
+<dialog class="lightbox" data-lightbox-dialog aria-label="查看大图">
   <button type="button" class="lightbox__close" data-lightbox-close aria-label="关闭大图">关闭</button>
   <img data-lightbox-img alt="" />
   <p class="lightbox__status" data-lightbox-status hidden>正在加载大图…</p>
@@ -38,18 +38,22 @@
       else dialog.setAttribute("open", "");
     };
 
-    // 触发大图的可能是图片，也可能是菜单里的一行菜名（没有缩略图）
+    // 触发大图的可能是包住图片的 <a>，也可能是菜单里的一行菜名/照片按钮。
+    // 把监听放在 <a> 上，键盘 Enter 触发的才是这个 click，而不是新开标签页。
     document.querySelectorAll("[data-lightbox]").forEach((trigger) => {
       trigger.addEventListener("click", (event) => {
-        // 外面那层是 <a>，有 JS 时别让它跳走
+        // 保留 Cmd/Ctrl/Shift 点击“在新标签页打开原图”的习惯
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        const isImg = trigger instanceof HTMLImageElement;
-        const thumb = isImg ? trigger.currentSrc || trigger.src : trigger.dataset.thumb || "";
-        const full = trigger.dataset.full || (isImg ? largestSource(trigger) : "");
+
+        const img = trigger instanceof HTMLImageElement ? trigger : trigger.querySelector("img");
+        const thumb = trigger.dataset.thumb || (img ? img.currentSrc || img.src : "");
+        const full = trigger.dataset.full || (img ? largestSource(img) : "") || thumb;
+        if (!full) return;
 
         // 先用缩略图顶上，避免黑屏；大图在后台加载完再替换
         image.src = thumb || full;
-        image.alt = trigger.dataset.alt || (isImg ? trigger.alt : "") || "";
+        image.alt = trigger.dataset.alt || (img ? img.alt : "") || "";
         image.classList.add("is-loading");
         openDialog();
 

@@ -1,0 +1,39 @@
+---
+/**
+ * 页面上的店标。页面只显示 44–176px，用 96/192/384px 的 AVIF/WebP 响应图；
+ * 不支持 AVIF/WebP 的老浏览器回退到 192px PNG。
+ * PNG 原尺寸图仍保留给 manifest 和 apple-touch-icon。
+ */
+type Props = {
+  class?: string;
+  sizes?: string;
+  width: number;
+  height: number;
+  loading?: "eager" | "lazy";
+};
+
+const {
+  class: className,
+  sizes = "44px",
+  width,
+  height,
+  loading = "eager",
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const variants = [96, 192, 384];
+const srcset = (format: string) =>
+  variants.map((size) => `${base}logo-${size}.${format} ${size}w`).join(", ");
+---
+
+<picture class:list={["logo", className]}>
+  <source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
+  <source type="image/webp" srcset={srcset("webp")} sizes={sizes} />
+  <img
+    src={`${base}logo-192.png`}
+    alt=""
+    width={width}
+    height={height}
+    loading={loading}
+    decoding="async"
+  />
+</picture>

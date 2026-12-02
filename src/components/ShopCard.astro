@@ -7,9 +7,13 @@ import { priceLabel } from "../lib/bills";
 type Props = {
   shop: CollectionEntry<"restaurants">;
   large?: boolean;
+  /** 列表页/标签页用 h2，首页放在 h2 区块里用 h3 */
+  headingLevel?: 2 | 3;
+  /** 首屏第一张图：跳过懒加载，提前以高优先级请求 */
+  priority?: boolean;
 };
 
-const { shop, large = false } = Astro.props;
+const { shop, large = false, headingLevel = 3, priority = false } = Astro.props;
 const { name, cuisine, walkMinutes, far, summary, cover, dining } = shop.data;
 
 const diningLabel = { group: "多人聚餐", single: "单人餐", both: "聚餐 / 单人餐" }[dining];
@@ -34,8 +38,9 @@ const meta = [priceText, walkText].filter(Boolean);
           alt={`${name} 的店内照片`}
           widths={large ? [640, 960, 1440] : [400, 640, 900]}
           sizes={large ? "(min-width: 900px) 60vw, 100vw" : "(min-width: 900px) 33vw, 100vw"}
-          loading="lazy"
-          decoding="async"
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
+          priority={priority}
         />
       ) : (
         <span class="shop-card__blank">
@@ -48,7 +53,7 @@ const meta = [priceText, walkText].filter(Boolean);
   </div>
   <div class="shop-card__body">
     <p class="label-eyebrow">{cuisine} · {diningLabel}</p>
-    <h3 class="shop-card__name">{name}</h3>
+    {headingLevel === 2 ? <h2 class="shop-card__name">{name}</h2> : <h3 class="shop-card__name">{name}</h3>}
     <p class="shop-card__summary">{summary}</p>
     {
       meta.length > 0 && (

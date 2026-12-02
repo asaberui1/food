@@ -8,6 +8,8 @@ type MenuGroup = { title: string; items: { name: string; price: string }[] };
 type Props = {
   shop: any;
   menu: MenuGroup[];
+  /** 推荐菜名 → 菜单项名，名字不一致时用来找价格 */
+  menuNames?: Record<string, string>;
   qr: string;
   /** 触发按钮的样式与文字，默认是页面上的主按钮 */
   triggerClass?: string;
@@ -18,6 +20,7 @@ type Props = {
 const {
   shop,
   menu,
+  menuNames = {},
   qr,
   triggerClass = "button-link",
   triggerLabel = "自定义分享卡",
@@ -36,6 +39,7 @@ const payload = {
   cover: coverUrl,
   qr,
   dishes: defaultDishes,
+  menuNames,
   menu,
 };
 ---
@@ -50,7 +54,7 @@ const payload = {
   <Icon name={triggerIcon} size={15} /> {triggerLabel}
 </a>
 
-<dialog class="studio" data-studio tabindex="-1">
+<dialog class="studio" data-studio tabindex="-1" aria-label="自定义分享卡">
   <div class="studio__card">
     <canvas class="studio__canvas" width="1080" height="1440" data-studio-canvas></canvas>
 
@@ -130,18 +134,26 @@ const payload = {
     let coverReady = false;
     const qr = new Image();
     let qrReady = false;
-    if (data.cover) {
-      cover.onload = () => {
-        coverReady = true;
+    let assetsRequested = false;
+
+    // 封面和二维码只在第一次打开弹窗时才下载，避免每个访客都为没人点的
+    // 分享卡预先付 600KB 左右的流量。
+    const loadAssets = () => {
+      if (assetsRequested) return;
+      assetsRequested = true;
+      if (data.cover) {
+        cover.onload = () => {
+          coverReady = true;
+          draw();
+        };
+        cover.src = data.cover;
+      }
+      qr.onload = () => {
+        qrReady = true;
         draw();
       };
-      cover.src = data.cover;
-    }
-    qr.onload = () => {
-      qrReady = true;
-      draw();
+      qr.src = data.qr;
     };
-    qr.src = data.qr;
 
     const fitted = (text, maxWidth) => {
       if (ctx.measureText(text).width <= maxWidth) return text;
@@ -238,11 +250,12 @@ const payload = {
     };
 
     const findPrice = (name) => {
+      const menuName = data.menuNames?.[name] ?? name;
       for (const group of data.menu || []) {
-        const hit = group.items.find((item) => item.name === name);
+        const hit = group.items.find((item) => item.name === menuName);
         if (hit) return hit.price;
       }
-      const base = name.replace(/（.*$/, "");
+      const base = menuName.replace(/（.*$/, "");
       const bases = [base, base.replaceAll("鳜", "桂"), base.replaceAll("桂", "鳜")];
       for (const group of data.menu || []) {
         const hit = group.items.find((item) => bases.some((candidate) => item.name.startsWith(candidate)));
@@ -587,6 +600,7 @@ const payload = {
       zoomButton.title = "缩放：100%";
 
       renderSlots();
+      loadAssets();
       dialog.showModal();
       dialog.focus();
       syncScale();
