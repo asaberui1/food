@@ -99,12 +99,15 @@ const payload = {
     <button type="button" class="button-link button-link--outline" data-studio-edit hidden>重新调整</button>
     <details class="studio__help">
       <summary class="studio__help-btn" aria-label="分享卡操作说明">
-        <Icon name="info" size={16} />
+        <Icon name="info" size={22} />
       </summary>
       <div class="studio__help-pop">
-        <p><strong>拖动</strong>：只拖店招标题以上区域，调整底图位置。</p>
-        <p><strong>铅笔</strong>：更换当前菜品；<strong>×</strong>：移除菜品。</p>
-        <p>空槽位只能从第一行开始补；生成后可以下载或重新调整。</p>
+        <p>拖动或缩放卡片上部可调整底图位置；</p>
+        <p>
+          点击 <span class="studio__help-icon"><Icon name="pencil" size={15} /></span>
+          或 <span class="studio__help-icon"><Icon name="close" size={15} /></span>
+          按钮可更换或移除当前菜品。
+        </p>
       </div>
     </details>
     <button type="button" class="studio__close" data-studio-close>关闭</button>

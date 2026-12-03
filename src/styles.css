@@ -2316,12 +2316,12 @@ body:has(.shop-toc) .site-footer{
   width: 1.55rem;
   height: 1.55rem;
   padding: 0;
-  border: 1.5px solid rgb(251 240 220 / 0.5);
-  border-radius: 999px;
+  border: 0;
+  background: transparent;
   color: var(--muted-foreground);
   cursor: pointer;
   list-style: none;
-  transition: color 160ms ease, border-color 160ms ease;
+  transition: color 160ms ease;
 }
 
 .studio__help-btn::-webkit-details-marker {
@@ -2330,14 +2330,21 @@ body:has(.shop-toc) .site-footer{
 
 .studio__help-btn:hover,
 .studio__help[open] .studio__help-btn {
-  border-color: var(--ember);
+  color: var(--ember);
+}
+
+.studio__help-icon {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.18em;
   color: var(--ember);
 }
 
 .studio__help-pop {
   position: absolute;
-  left: 0;
+  left: 50%;
   bottom: calc(100% + 0.55rem);
+  transform: translateX(-50%);
   z-index: 20;
   width: min(20rem, calc(100vw - 2rem));
   padding: 0.75rem 0.9rem;
