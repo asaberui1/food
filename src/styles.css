@@ -2203,6 +2203,24 @@ body:has(.shop-toc) .site-footer{
   cursor: pointer;
 }
 
+.studio__slot-remove {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: max(22px, calc(var(--s) * 28px));
+  height: max(26px, calc(var(--s) * 30px));
+  margin-left: calc(var(--s) * -4px);
+  border: 0;
+  background: transparent;
+  color: rgb(240 231 216 / 0.6);
+  cursor: pointer;
+}
+
+.studio__slot-remove:hover,
+.studio__slot-remove:focus-visible {
+  color: var(--focus);
+}
+
 .studio__result {
   position: absolute;
   inset: 0;

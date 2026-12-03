@@ -649,7 +649,7 @@ const structuredData = {
                       .filter((dish) => dish.menuName)
                       .map((dish) => [dish.name, dish.menuName as string]),
                   )}
-                  qr={`${import.meta.env.BASE_URL}qr/${shop.id}.png`}
+                  qrUrl={pageUrl}
                 />
               )}
               <a

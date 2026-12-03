@@ -4,7 +4,7 @@
  * 需要本地有中文字体；脚本会自动选已安装的 Noto Serif/Sans CJK SC。
  * Arch 先装 noto-fonts-cjk，Debian/Ubuntu 装 fonts-noto-cjk。
  */
-import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
+import { readdir, readFile, mkdir } from "node:fs/promises";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import sharp from "sharp";
@@ -12,7 +12,6 @@ import QRCode from "qrcode";
 
 const CONTENT = "src/content/restaurants";
 const OUT = "public/share";
-const QR_OUT = "public/qr";
 const SITE_ORIGIN = (process.env.SITE_URL ?? "https://asaberui1.github.io").replace(/\/$/, "");
 const BASE_PATH = (process.env.BASE_PATH ?? "/food").replace(/\/?$/, "/");
 // 分享卡/二维码跟随当前部署域名；canonical 可以指向另一个主站。
@@ -195,8 +194,6 @@ async function buildCard(dir) {
   const url = `${SITE}/restaurants/${dir}/`;
   const prices = parsePrices(md);
   const qr = await qrWithSeal(url, QR_SIZE);
-  await mkdir(QR_OUT, { recursive: true });
-  await writeFile(join(QR_OUT, `${dir}.png`), await qrWithSeal(url, 600));
 
   let background = sharp({ create: { width: W, height: H, channels: 3, background: "#17130f" } });
   let hasCover = true;
