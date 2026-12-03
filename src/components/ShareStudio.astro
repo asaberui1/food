@@ -75,6 +75,8 @@ const payload = {
   <div class="studio__card">
     <canvas class="studio__canvas" width="1080" height="1440" data-studio-canvas></canvas>
 
+    <p class="studio__loading" data-studio-loading role="status" hidden>正在加载底图…</p>
+
     <!-- 只有店招标题以上区域可以拖动底图，避免在二维码/菜品框上误拖 -->
     <div class="studio__drag-zone" data-studio-drag aria-hidden="true"></div>
 
@@ -99,15 +101,11 @@ const payload = {
     <button type="button" class="button-link button-link--outline" data-studio-edit hidden>重新调整</button>
     <details class="studio__help">
       <summary class="studio__help-btn" aria-label="分享卡操作说明">
-        <Icon name="info" size={22} />
+        <Icon name="info" size={28} />
       </summary>
       <div class="studio__help-pop">
         <p>拖动或缩放卡片上部可调整底图位置；</p>
-        <p>
-          点击 <span class="studio__help-icon"><Icon name="pencil" size={15} /></span>
-          或 <span class="studio__help-icon"><Icon name="close" size={15} /></span>
-          按钮可更换或移除当前菜品。
-        </p>
+        <p>点击<span class="studio__help-icon"><Icon name="pencil" size={15} /></span>或<span class="studio__help-icon"><Icon name="close" size={15} /></span>按钮可更换或移除当前菜品。</p>
       </div>
     </details>
     <button type="button" class="studio__close" data-studio-close>关闭</button>
@@ -159,8 +157,8 @@ const payload = {
     let zoom = 1;
     const ZOOMS = [1, 1.25, 1.5];
     let zoomIndex = 0;
-    // 固定 3 个槽位；移除只置空，不把后面的菜往前挤
-    let selected = Array.from({ length: MAX }, (_, index) => data.dishes[index] ?? null);
+    // 菜品始终紧凑排列；删掉前面的菜后，后面的自动往前补
+    let selected = [...data.dishes];
     let showDishes = false;
 
     const cover = new Image();
@@ -177,6 +175,8 @@ const payload = {
       button.disabled = waiting;
       button.setAttribute("aria-busy", String(waiting));
       button.title = waiting ? "底图加载中…" : "";
+      const loading = dialog.querySelector("[data-studio-loading]");
+      if (loading) loading.hidden = !waiting;
     };
 
     // 封面和中心 logo 只在第一次打开弹窗时才下载；二维码矩阵已经在
@@ -353,7 +353,7 @@ const payload = {
 
     const renderSlots = () => {
       slotsRoot.replaceChildren();
-      const firstEmpty = selected.findIndex((name) => !name);
+      const firstEmpty = selected.length;
       for (let index = 0; index < MAX; index += 1) {
         const name = selected[index];
         const canAdd = index === firstEmpty;
@@ -387,7 +387,7 @@ const payload = {
             '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>';
           remove.addEventListener("click", (event) => {
             event.stopPropagation();
-            selected[index] = null;
+            selected.splice(index, 1);
             renderSlots();
             draw();
           });
@@ -495,7 +495,7 @@ const payload = {
             const current = selected[slotIndex];
             const currentMenuName = current ? (data.menuNames?.[current] ?? current) : "";
             if (currentMenuName === item.name) {
-              selected[slotIndex] = null;
+              selected.splice(slotIndex, 1);
               closePicker();
               renderSlots();
               draw();
@@ -522,7 +522,7 @@ const payload = {
     };
 
     const openPicker = (slotIndex) => {
-      const firstEmpty = selected.findIndex((name) => !name);
+      const firstEmpty = selected.length;
       if (!selected[slotIndex] && slotIndex !== firstEmpty) return;
       picker.hidden = false;
       picker.dataset.slot = String(slotIndex);
@@ -695,9 +695,21 @@ const payload = {
       if (event.target === dialog) dialog.close();
     });
 
+    const help = dialog.querySelector(".studio__help");
+    if (help) {
+      dialog.addEventListener("click", (event) => {
+        if (!help.open) return;
+        if (help.contains(event.target)) return;
+        help.open = false;
+      });
+      dialog.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && help.open) help.open = false;
+      });
+    }
+
     const open = async () => {
       // 每次打开都从默认推荐菜开始，不沿用上一次的自定义
-      selected = Array.from({ length: MAX }, (_, index) => data.dishes[index] ?? null);
+      selected = [...data.dishes];
       showDishes = false;
       picker.hidden = true;
       result.hidden = true;
