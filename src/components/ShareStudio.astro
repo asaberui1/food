@@ -28,7 +28,12 @@ const {
 } = Astro.props;
 const { name, cuisine, address, cover, dishes } = shop.data;
 
-const coverUrl = cover ? (await getImage({ src: cover, width: 1400, quality: 88, format: "webp" })).src : null;
+// 按画幅取目标高度：保证画布 1080×1440 在 1× 缩放下不被拉伸，
+// 横图不会只按 1400 宽生成后再被放大到 1440 高。
+const coverHeight = cover ? Math.max(1440, Math.round((1080 * cover.height) / cover.width)) : 0;
+const coverUrl = cover
+  ? (await getImage({ src: cover, height: coverHeight, quality: 74, format: "webp" })).src
+  : null;
 const defaultDishes = (dishes ?? []).slice(0, 3).map((dish: any) => dish.name);
 
 const payload = {
