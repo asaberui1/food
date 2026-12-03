@@ -97,7 +97,16 @@ const payload = {
     <button type="button" class="button-link" data-studio-generate>生成分享卡</button>
     <a class="button-link" data-studio-download download hidden>下载</a>
     <button type="button" class="button-link button-link--outline" data-studio-edit hidden>重新调整</button>
-    <span class="studio__hint" data-studio-hint>拖动挪底图，铅笔换菜，× 移除</span>
+    <details class="studio__help">
+      <summary class="studio__help-btn" aria-label="分享卡操作说明">
+        <Icon name="info" size={16} />
+      </summary>
+      <div class="studio__help-pop">
+        <p><strong>拖动</strong>：只拖店招标题以上区域，调整底图位置。</p>
+        <p><strong>铅笔</strong>：更换当前菜品；<strong>×</strong>：移除菜品。</p>
+        <p>空槽位只能从第一行开始补；生成后可以下载或重新调整。</p>
+      </div>
+    </details>
     <button type="button" class="studio__close" data-studio-close>关闭</button>
   </div>
 
@@ -147,7 +156,8 @@ const payload = {
     let zoom = 1;
     const ZOOMS = [1, 1.25, 1.5];
     let zoomIndex = 0;
-    let selected = [...data.dishes];
+    // 固定 3 个槽位；移除只置空，不把后面的菜往前挤
+    let selected = Array.from({ length: MAX }, (_, index) => data.dishes[index] ?? null);
     let showDishes = false;
 
     const cover = new Image();
@@ -155,6 +165,16 @@ const payload = {
     const logo = new Image();
     let logoReady = false;
     let assetsRequested = false;
+
+    // 底图没加载完时不允许生成，否则会得到一张纯深色背景的无意义卡片
+    const syncGenerateState = () => {
+      const button = dialog.querySelector("[data-studio-generate]");
+      if (!button) return;
+      const waiting = Boolean(data.cover) && !coverReady;
+      button.disabled = waiting;
+      button.setAttribute("aria-busy", String(waiting));
+      button.title = waiting ? "底图加载中…" : "";
+    };
 
     // 封面和中心 logo 只在第一次打开弹窗时才下载；二维码矩阵已经在
     // 页面 JSON 里，直接画格点，不需要额外请求。
@@ -164,6 +184,7 @@ const payload = {
       if (data.cover) {
         cover.onload = () => {
           coverReady = true;
+          syncGenerateState();
           draw();
         };
         cover.src = data.cover;
@@ -225,7 +246,7 @@ const payload = {
       ctx.fillText(fitted(data.address, 640), 88, 1164);
 
       if (showDishes) {
-        selected.slice(0, MAX).forEach((dish, index) => {
+        selected.filter((name) => Boolean(name)).forEach((dish, index) => {
           const price = findPrice(dish);
           const y = 1226 + index * 54;
           ctx.fillStyle = "rgba(236,226,206,0.94)";
@@ -329,8 +350,10 @@ const payload = {
 
     const renderSlots = () => {
       slotsRoot.replaceChildren();
+      const firstEmpty = selected.findIndex((name) => !name);
       for (let index = 0; index < MAX; index += 1) {
         const name = selected[index];
+        const canAdd = index === firstEmpty;
         const slot = document.createElement("div");
         slot.className = "studio__slot";
 
@@ -342,9 +365,13 @@ const payload = {
         const tool = document.createElement("button");
         tool.type = "button";
         tool.className = "studio__slot-tool";
-        tool.setAttribute("aria-label", name ? "更换这道菜" : "选择一道菜");
+        tool.disabled = !name && !canAdd;
+        tool.setAttribute(
+          "aria-label",
+          name ? "更换这道菜" : canAdd ? "选择一道菜" : "请先填前面的空位",
+        );
         tool.innerHTML = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13.2 3.6 3.2 3.2L7.2 16 3 17l1-4.2z"/><path d="m11.7 5.1 3.2 3.2"/></svg>';
-        tool.addEventListener("click", () => openPicker(index));
+        if (name || canAdd) tool.addEventListener("click", () => openPicker(index));
         slot.append(tool);
 
         if (name) {
@@ -357,14 +384,17 @@ const payload = {
             '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>';
           remove.addEventListener("click", (event) => {
             event.stopPropagation();
-            selected = selected.filter((_, selectedIndex) => selectedIndex !== index);
+            selected[index] = null;
             renderSlots();
             draw();
           });
           slot.append(remove);
         }
 
-        if (!name) slot.classList.add("is-empty");
+        if (!name) {
+          slot.classList.add("is-empty");
+          if (!canAdd) slot.classList.add("is-locked");
+        }
         slotsRoot.append(slot);
       }
     };
@@ -449,7 +479,7 @@ const payload = {
           button.className = "studio__pick";
           // 推荐菜名可能和菜单名不同（如「烤黑鱼（双椒）」对「烤黑鱼（香辣、双椒…）」）
           const selectedIndex = selected.findIndex(
-            (name) => (data.menuNames?.[name] ?? name) === item.name,
+            (name) => name !== null && (data.menuNames?.[name] ?? name) === item.name,
           );
           if (selectedIndex >= 0) button.classList.add("is-on");
           if (selectedIndex >= 0 && selectedIndex !== slotIndex) {
@@ -462,15 +492,13 @@ const payload = {
             const current = selected[slotIndex];
             const currentMenuName = current ? (data.menuNames?.[current] ?? current) : "";
             if (currentMenuName === item.name) {
-              selected = selected.filter((_, selectedIndex) => selectedIndex !== slotIndex);
+              selected[slotIndex] = null;
               closePicker();
               renderSlots();
               draw();
               return;
             }
-            if (!selected[slotIndex] && selected.length >= MAX) return;
             selected[slotIndex] = item.name;
-            selected = selected.filter(Boolean).slice(0, MAX);
             closePicker();
             renderSlots();
             draw();
@@ -491,6 +519,8 @@ const payload = {
     };
 
     const openPicker = (slotIndex) => {
+      const firstEmpty = selected.findIndex((name) => !name);
+      if (!selected[slotIndex] && slotIndex !== firstEmpty) return;
       picker.hidden = false;
       picker.dataset.slot = String(slotIndex);
       if (pickerSearch) pickerSearch.value = "";
@@ -630,9 +660,9 @@ const payload = {
     // 生成
     const generate = dialog.querySelector("[data-studio-generate]");
     const edit = dialog.querySelector("[data-studio-edit]");
-    const hint = dialog.querySelector("[data-studio-hint]");
 
     generate.addEventListener("click", () => {
+      if (generate.disabled) return;
       showDishes = true;
       draw();
       const url = canvas.toDataURL("image/jpeg", 0.92);
@@ -643,7 +673,6 @@ const payload = {
       generate.hidden = true;
       edit.hidden = false;
       download.hidden = false;
-      if (hint) hint.hidden = true;
       showDishes = false;
     });
 
@@ -653,7 +682,6 @@ const payload = {
       generate.hidden = false;
       edit.hidden = true;
       download.hidden = true;
-      if (hint) hint.hidden = false;
       draw();
     });
 
@@ -666,7 +694,7 @@ const payload = {
 
     const open = async () => {
       // 每次打开都从默认推荐菜开始，不沿用上一次的自定义
-      selected = [...data.dishes];
+      selected = Array.from({ length: MAX }, (_, index) => data.dishes[index] ?? null);
       showDishes = false;
       picker.hidden = true;
       result.hidden = true;
@@ -683,13 +711,14 @@ const payload = {
 
       renderSlots();
       loadAssets();
+      syncGenerateState();
       dialog.showModal();
       dialog.focus();
       syncScale();
       draw();
 
       // 字体按需加载，首帧可能还没到位，加载完再画一次
-      const sample = [data.name, data.cuisine, data.address, "创智食单", ...selected].join("");
+      const sample = [data.name, data.cuisine, data.address, "创智食单", ...selected.filter(Boolean)].join("");
       try {
         await Promise.all([
           document.fonts.load('500 84px "Noto Serif SC"', sample),
