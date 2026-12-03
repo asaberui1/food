@@ -1,30 +1,16 @@
 import type { CollectionEntry } from "astro:content";
+import dishKinds from "../data/bill-dish-kinds.json";
 
 export type Bill = CollectionEntry<"restaurants">["data"]["bills"][number];
 
-const POT = /(锅仔|锅底|锅（)/;
-const SOUP = /(汤|羹)/;
-const MEAT =
-  /(肉|鸡|鸭|鹅|牛|羊|猪|鱼|虾|蟹|肚|肠|排|丸|蛙|螺|肝|腰|肫|鳝|蹄|骨|筋|舌|血|翅|脑|吊龙|蜇|蛤|蚬|蛏|蚝|牡蛎|鱿|墨鱼|章鱼|海参|鲍|贝)/;
-const VEG = /(菜|豆腐|豆皮|山药|木耳|茄|土豆|黄瓜|韭|萝卜|藕|笋|菌|菇|玉米|花菜|白菜|菠菜|豆芽|干丝|面筋|皮蛋|花生|色拉|草头|豆苗|蛋)/;
-const STAPLE = /(春卷|圆子|米饭|粥|面条|拌面|馄饨|饺子|馒头|饼|粑粑|糕)/;
+export type DishKind = "pot" | "soup" | "meat" | "veg" | "staple" | "other";
 
-// 个别菜名按关键字判断会出错，单独指定
-const OVERRIDES: Record<string, "pot" | "soup" | "meat" | "veg" | "staple"> = {
-  辣酱三丁: "meat",
-  爆炒猪耳: "meat", // 「耳」不在通用荤菜关键字里
-  农家一碗香: "meat",
-  八宝辣酱: "meat", // 八样料里有鸡丁、鸭胗丁、虾仁丁
-  香菜拌素鸡: "veg", // 名字带「鸡」，其实是素鸡
-  糟香门腔: "meat", // 门腔是猪舌
-  草头圈子: "meat", // 圈子是猪大肠
-  小炒马桥干: "veg", // 马桥干是豆腐干
-  蒜泥鸡蛋: "veg", // 名字带「鸡」，主料是鸡蛋
-  蒜泥肘子: "meat", // 「肘」不在通用荤菜关键字里
-  "滕州菜煎饼（两个饼皮+鸡蛋）": "veg", // 名字带「鸡」，主料是煎饼和鸡蛋
-  "春卷（10个）": "staple",
-  "酒酿芝麻小圆子": "staple",
-};
+/**
+ * 账单菜名 → 分类，显式维护在 src/data/bill-dish-kinds.json。
+ * 不靠关键字猜：像「面条辣子鸡」「鸡汁拌面」这种名字里既有主食词又有荤菜词，
+ * 正则一定会误判；新增账单菜名时补一行分类即可，audit:bills 会检查漏项。
+ */
+const KINDS = dishKinds as Record<string, DishKind>;
 
 const NUMERALS = [
   "零",
@@ -54,15 +40,8 @@ function numeral(count: number): string {
   return NUMERALS[count] ?? String(count);
 }
 
-export function kindOf(dish: string): "pot" | "soup" | "meat" | "veg" | "staple" | "other" {
-  if (OVERRIDES[dish]) return OVERRIDES[dish];
-  if (POT.test(dish)) return "pot";
-  if (SOUP.test(dish)) return "soup";
-  // 粥/面/饭先算主食，再看浇头里的“鸡/牛肉”，否则鸡粥、鸡汁拌面会被算成荤菜
-  if (STAPLE.test(dish)) return "staple";
-  if (MEAT.test(dish)) return "meat";
-  if (VEG.test(dish)) return "veg";
-  return "other";
+export function kindOf(dish: string): DishKind {
+  return KINDS[dish] ?? "other";
 }
 
 /** 把一次消费的菜名归成「几锅几荤几素几汤几主食」 */

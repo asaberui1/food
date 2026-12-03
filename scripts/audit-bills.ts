@@ -10,7 +10,6 @@ import { parse as parseYaml } from "yaml";
 import { billComposition, kindOf } from "../src/lib/bills";
 
 const dir = "src/content/restaurants";
-const SEAFOOD = /(蜇|蛤|蚬|蛏|蚝|牡蛎|鱿|墨鱼|章鱼|海参|鲍|贝|虾|蟹|鱼|螺)/;
 const errors: string[] = [];
 const rows: string[] = [];
 
@@ -28,9 +27,8 @@ for (const slug of readdirSync(dir)) {
   for (const bill of data.bills ?? []) {
     for (const dish of bill.dishes ?? []) {
       const kind = kindOf(dish);
-      if (kind === "other") errors.push(`${slug} p${bill.people}：「${dish}」无法归类，请补关键词或 OVERRIDES`);
-      if (kind === "veg" && SEAFOOD.test(dish)) {
-        errors.push(`${slug} p${bill.people}：「${dish}」被算成素菜，但看起来是海鲜`);
+      if (kind === "other") {
+        errors.push(`${slug} p${bill.people}：「${dish}」没有分类，请补 src/data/bill-dish-kinds.json`);
       }
     }
     rows.push(`${slug} p${bill.people}：${billComposition(bill)}`);
