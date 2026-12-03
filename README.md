@@ -27,7 +27,7 @@ npm run preview
 ## 新增一家餐馆
 
 1. 新建目录 `src/content/restaurants/<slug>/`，`slug` 用英文小写短横线（例如 `yunxi-jiujia`），它会成为详情页地址 `/restaurants/yunxi-jiujia/`。
-2. 把照片放进这个目录：封面竖图横图都行，环境照 1–3 张，手机原图即可（构建时自动压缩转 webp）。
+2. 把照片放进这个目录：封面竖图横图都行，环境照 1–3 张，手机原图即可（构建时自动生成 AVIF/WebP 响应图）。
 3. 新建 `index.md`：
 
 ```md
@@ -51,13 +51,11 @@ dishes:
     image: ./paigu.webp
 
 bills:
-  - date: 2026-11-18
-    people: 2
+  - people: 2
     dishes: [椒盐排条, 白斩草鸡, 酒香草头]
     total: 93
 
-tags: [多人聚餐, 本帮菜]
-featured: true
+tags: [本帮菜]
 ---
 
 正文写备注，支持 Markdown，会显示在详情页的「备注」区块。
@@ -93,20 +91,18 @@ order:
 | `summary` | 是 | 一句话推荐 |
 | `cover` | 否 | 封面图；不填则用店名占位块 |
 | `gallery` | 否 | 环境照数组，每项 `src` + `alt` |
-| `dishes` | 否 | 推荐菜数组，`name` 必填、`image` 可选；价格和说明默认取菜单同名菜的 `price`/`note`。菜单名不一致时用 `menuName` 指向菜单条目；`price`/`note` 只在确实要覆盖菜单文案时才写 |
+| `dishes` | 否 | 推荐菜数组，`name` 必填、`image` 可选；价格和说明只从菜单同名菜读取。菜单名不一致时用 `menuName` 指向菜单条目 |
 | `menu` | 否 | 菜单分组，`title` + `items[]`（`name`、`price` 必填；`note` 会显示为菜名后的说明按钮，`image` 会显示为照片按钮）。菜单是推荐菜价格/说明的唯一数据源 |
-| `bills` | 否 | 消费记录，可多条：`date`（2026-11-18）、`people`（人数）、`dishes`（菜名）、`total`（总价）；人均由它动态算出，不手写 |
+| `bills` | 否 | 消费记录，可多条：`people`（人数）、`dishes`（菜名）、`total`（总价）；人均由它动态算出，不手写 |
 | `added` | 否 | 收录日期，用于 RSS 排序 |
 | `order` | 否 | 扫码点餐：`url`、`qr`（二维码图片）、`note`、`tip`（小提示） |
 | `tags` | 否 | 自定义标签；筛选用的标签 = 品类 + 自定义标签 + 就餐方式 |
-| `featured` | 否 | 是否进首页「最近吃过」（需要至少两家才会出现该区块） |
-| `sample` | 否 | 示例条目会打上「示例」角标 |
 
 4. 删掉不需要的示例目录。
 
 ### 新增餐馆的收尾检查（CI 强制）
 
-新店写完后按这三步过一遍，`npm run build` 的 `postbuild` 会自动跑地图、价格和搜索自检；任何一项失败都会阻断部署。
+新店写完后按这三步过一遍，`npm run build` 的 `postbuild` 会自动跑地图、推荐菜/菜单、账单、价格和搜索自检；任何一项失败都会阻断部署。
 
 1. **地图坐标**：从百度地图 POI 拿到 BD09MC 的 `x`、`y`，用现有算法换算成 WGS84：
 
@@ -122,7 +118,7 @@ order:
 
    同时会更新 `src/assets/map/pins.json` 和 `public/map/neighbourhood.svg`。坐标不要手填到 `pins.json`，重跑脚本会覆盖。
 
-2. **菜单价格格式**：菜单和推荐菜的 `price`，除称重菜外只允许：
+2. **菜单价格格式**：菜单的 `price`，除称重菜外只允许：
 
    - `¥18`
    - `¥18/20`、`¥108/148/188`（小份/大份、多个规格）

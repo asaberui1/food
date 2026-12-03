@@ -7,7 +7,7 @@ const SOUP = /(汤|羹)/;
 const MEAT =
   /(肉|鸡|鸭|鹅|牛|羊|猪|鱼|虾|蟹|肚|肠|排|丸|蛙|螺|肝|腰|肫|鳝|蹄|骨|筋|舌|血|翅|脑|吊龙|蜇|蛤|蚬|蛏|蚝|牡蛎|鱿|墨鱼|章鱼|海参|鲍|贝)/;
 const VEG = /(菜|豆腐|豆皮|山药|木耳|茄|土豆|黄瓜|韭|萝卜|藕|笋|菌|菇|玉米|花菜|白菜|菠菜|豆芽|干丝|面筋|皮蛋|花生|色拉|草头|豆苗|蛋)/;
-const STAPLE = /(春卷|圆子|米饭|粥|面条|馄饨|饺子|馒头|饼|粑粑|糕)/;
+const STAPLE = /(春卷|圆子|米饭|粥|面条|拌面|馄饨|饺子|馒头|饼|粑粑|糕)/;
 
 // 个别菜名按关键字判断会出错，单独指定
 const OVERRIDES: Record<string, "pot" | "soup" | "meat" | "veg" | "staple"> = {
@@ -58,9 +58,10 @@ export function kindOf(dish: string): "pot" | "soup" | "meat" | "veg" | "staple"
   if (OVERRIDES[dish]) return OVERRIDES[dish];
   if (POT.test(dish)) return "pot";
   if (SOUP.test(dish)) return "soup";
+  // 粥/面/饭先算主食，再看浇头里的“鸡/牛肉”，否则鸡粥、鸡汁拌面会被算成荤菜
+  if (STAPLE.test(dish)) return "staple";
   if (MEAT.test(dish)) return "meat";
   if (VEG.test(dish)) return "veg";
-  if (STAPLE.test(dish)) return "staple";
   return "other";
 }
 

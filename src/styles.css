@@ -3479,6 +3479,12 @@ body:has(.map-dialog[open]) {
   opacity: 0.9;
 }
 
+.menu-item.has-photo .menu-item__note:hover,
+.menu-item.has-photo .menu-item__note:focus-visible {
+  color: var(--focus);
+  opacity: 1;
+}
+
 .menu-note a,
 .dish__note a {
   color: var(--ember);

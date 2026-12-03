@@ -56,21 +56,21 @@ const galleryLarge = await Promise.all(
     full: (await getImage({ src: photo.src, width: 1600, quality: 82, format: "webp" })).src,
   })),
 );
-// 菜单是推荐菜价格和说明的唯一来源；推荐菜只保留自己的照片和可选的覆盖字段。
-// 菜单名和推荐菜名不一致时，用 menuName 显式指到菜单项，构建期解析不到就报错。
+// 菜单是推荐菜价格和说明的唯一来源。菜单名和推荐菜名不一致时，用 menuName
+// 显式指到菜单项；解析不到直接让构建失败，避免推荐菜和菜单各写一份。
 const menuByName = new Map(menu.flatMap((group) => group.items).map((item) => [item.name, item] as const));
 const resolveDish = (dish: (typeof dishes)[number]) => {
   const entry = [dish.menuName, dish.name]
     .filter(Boolean)
     .map((candidate) => menuByName.get(candidate as string))
     .find(Boolean);
-  if (!entry && (!dish.price || !dish.note)) {
-    throw new Error(`推荐菜「${dish.name}」在菜单里找不到对应条目，请补 menuName 或 price/note`);
+  if (!entry) {
+    throw new Error(`推荐菜「${dish.name}」在菜单里找不到对应条目，请补 menuName`);
   }
   return {
     ...dish,
-    price: dish.price ?? entry?.price,
-    note: dish.note ?? entry?.note,
+    price: entry.price,
+    note: entry.note,
   };
 };
 const resolvedDishes = dishes.map(resolveDish);
@@ -629,7 +629,7 @@ const structuredData = {
               src={`${import.meta.env.BASE_URL}share/${shop.id}.jpg`}
               alt={`${name} 的默认分享卡`}
               width="1080"
-              height="1350"
+              height="1440"
               loading="lazy"
             />
             </a>

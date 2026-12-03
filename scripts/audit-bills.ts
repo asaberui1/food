@@ -37,10 +37,16 @@ for (const slug of readdirSync(dir)) {
   }
 }
 
-const expected = "十四荤三素一汤两主食/点心";
-const yunxi = rows.find((row) => row.startsWith("yunxi-jiujia p10："));
-if (yunxi !== `yunxi-jiujia p10：${expected}`) {
-  errors.push(`云西 10 人账单期望「${expected}」，实际「${yunxi ?? "没有找到"}」`);
+const expectedRows: [string, string][] = [
+  ["yunxi-jiujia p10", "十四荤三素一汤两主食/点心"],
+  // 鸡汁拌面和两份鸡粥都是主食，不能被「鸡」判成荤菜
+  ["xiaominhang-jizhou p2", "一荤一素三主食/点心"],
+];
+for (const [prefix, expected] of expectedRows) {
+  const row = rows.find((line) => line.startsWith(`${prefix}：`));
+  if (row !== `${prefix}：${expected}`) {
+    errors.push(`${prefix} 期望「${expected}」，实际「${row ?? "没有找到"}」`);
+  }
 }
 
 if (errors.length) {
