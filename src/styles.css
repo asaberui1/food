@@ -3171,9 +3171,15 @@ body:has(.map-dialog[open]) {
 }
 
 .menu-item__name-trigger:hover .menu-item__name.is-photo,
-.menu-item__photo-trigger:hover {
+.menu-item__photo-trigger:hover,
+.menu-item__photo-trigger:focus-visible {
   color: var(--focus);
   opacity: 1;
+}
+
+.menu-item__photo-trigger:hover .menu-item__photo,
+.menu-item__photo-trigger:focus-visible .menu-item__photo {
+  color: var(--focus);
 }
 
 .menu-item__note {
