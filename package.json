@@ -19,7 +19,7 @@
   ],
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/font-subset.mjs && node scripts/share-cards.mjs && astro build",
+    "build": "node scripts/clean-dist.mjs && node scripts/font-subset.mjs && node scripts/share-cards.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "og": "node scripts/og.mjs",
@@ -37,7 +37,8 @@
     "audit:bills": "tsx scripts/audit-bills.ts",
     "audit:content": "tsx scripts/audit-content.ts",
     "logo": "node scripts/logo-variants.mjs",
-    "prune:dist": "node scripts/prune-dist.mjs"
+    "prune:dist": "node scripts/prune-dist.mjs",
+    "clean:dist": "node scripts/clean-dist.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
@@ -53,7 +54,8 @@
     "qrcode": "^1.5.4",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "yaml": "^2.9.0"
+    "yaml": "^2.9.0",
+    "parse5": "^7.3.0"
   },
   "overrides": {
     "yaml": "^2.9.0"

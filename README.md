@@ -17,6 +17,8 @@ npm run preview
 
 > Node 需要 22.12 以上。
 
+> 本地验证请用 `npm run build`。直接跑 `npx astro build` 不会执行 postbuild 里的搜索/店铺/账单审计和资产清理，不能代表可以部署。
+
 ## 两种记录方式
 
 | `dining` | 适用 | 页面表现 |
