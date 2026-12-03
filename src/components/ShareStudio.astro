@@ -75,6 +75,9 @@ const payload = {
   <div class="studio__card">
     <canvas class="studio__canvas" width="1080" height="1440" data-studio-canvas></canvas>
 
+    <!-- 只有店招标题以上区域可以拖动底图，避免在二维码/菜品框上误拖 -->
+    <div class="studio__drag-zone" data-studio-drag aria-hidden="true"></div>
+
     <div class="studio__dpad" aria-label="调整底图位置">
       <button type="button" data-dir="up" aria-label="向上"><Icon name="chevron" size={16} /></button>
       <button type="button" data-dir="left" aria-label="向左"><Icon name="chevron" size={16} /></button>
@@ -530,10 +533,10 @@ const payload = {
       return { w: cover.width * scale, h: cover.height * scale };
     };
 
-    card.addEventListener("pointerdown", (event) => {
-      if (event.target.closest("button")) return;
+    const dragZone = dialog.querySelector("[data-studio-drag]");
+    dragZone?.addEventListener("pointerdown", (event) => {
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      card.setPointerCapture(event.pointerId);
+      dragZone.setPointerCapture(event.pointerId);
       if (pointers.size === 2) {
         const [a, b] = [...pointers.values()];
         pinchStart = Math.hypot(a.x - b.x, a.y - b.y);
@@ -547,7 +550,7 @@ const payload = {
       card.classList.add("is-dragging");
     });
 
-    card.addEventListener("pointermove", (event) => {
+    dragZone?.addEventListener("pointermove", (event) => {
       if (!pointers.has(event.pointerId)) return;
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
 
@@ -587,8 +590,8 @@ const payload = {
       }
       if (card.hasPointerCapture(event.pointerId)) card.releasePointerCapture(event.pointerId);
     };
-    card.addEventListener("pointerup", endPointer);
-    card.addEventListener("pointercancel", endPointer);
+    dragZone?.addEventListener("pointerup", endPointer);
+    dragZone?.addEventListener("pointercancel", endPointer);
 
     const applyZoom = () => {
       zoom = ZOOMS[zoomIndex];
