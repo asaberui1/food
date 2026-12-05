@@ -1,8 +1,8 @@
 ---
 name: 云西酒家
 added: "2026-11-17"
-updated: "2026-11-29"
-updateNote: "五香烤子鱼补进推荐菜，并补了烤子鱼、凤鲚等别名和菜品说明。"
+updated: "2026-12-05"
+updateNote: "补了 5 人一桌的消费记录和五道菜照片。"
 cuisine: 本帮菜
 dining: group
 walkMinutes: 15
@@ -17,16 +17,16 @@ gallery:
   - src: ./room-private.webp
     alt: 包厢里的圆桌，橙色皮椅、大理石转盘和环形吊灯
 dishes:
-  - name: 自制特色基围虾
-    image: ./jixiaxia.webp
   - name: 椒盐排条
     image: ./paigu.webp
-  - name: 八宝辣酱
-    image: ./babao-lajiang.webp
+  - name: 臭桂鱼
+    image: ./chou-guiyu.webp
   - name: 草头圈子
     image: ./caotou-quanzi.webp
   - name: 五香烤子鱼
     image: ./wuxiang-kaoziyu.webp
+  - name: 自制特色基围虾
+    image: ./jixiaxia.webp
 bills:
   - people: 2
     dishes: [椒盐排条, 白切草鸡, 酒香草头]
@@ -40,6 +40,9 @@ bills:
   - people: 10
     dishes: [无为卤鹅, 葱油海蜇头, 五香烤子鱼, 糟香门腔, 时蔬色拉, 香菜拌素鸡, 松子桂鱼, 酱油大头虾, 椒盐咸蹄, 葱姜花蛤, 草头圈子, 响油鳝丝, 八宝辣酱, 辣香子鸡, 酒香豆苗, 紫菜蛋汤, 春卷（10个）, 孜然牛肉, 咸肉炖老豆腐, 酒酿芝麻小圆子]
     total: 860
+  - people: 5
+    dishes: [臭桂鱼, 炒时件, 辣子鸡丁, 酸辣汤, 酒香草头, 白切草鸡, 五香烤子鱼, 香菜拌素鸡, 椒盐咸蹄, 椒盐排条]
+    total: 410
 menu:
   - title: 冷菜
     items:
@@ -122,7 +125,10 @@ menu:
         price: ¥38
         note: 虾先炸过，趁热放进调好的酱汁里，靠热胀冷缩把味吸进去，所以外面挂着汁、里面也有味。
       - { name: 农家锅巴, price: ¥38 }
-      - { name: 臭桂鱼, price: ¥98 }
+      - name: 臭桂鱼
+        price: ¥98
+        image: ./chou-guiyu.webp
+        note: 徽州臭鳜鱼做法，蒜瓣肉紧实，但闻着并不臭、酱香浓郁；要吃臭鳜鱼的话，这家性价比是附近最高的。
       - { name: 芹菜炒小鲍鱼, price: ¥78 }
       - { name: 丁汤脆三丝, price: ¥58 }
       - { name: 红烧肉, price: ¥48 }
@@ -181,14 +187,21 @@ menu:
         note: 八样料：鸡丁、鸭胗丁、虾仁丁、豌豆、胡萝卜丁、豆腐丁、高笋丁、花生米，调味很有特色。
       - { name: 酱爆腰花, price: ¥48 }
       - { name: 三林肉皮, price: ¥48 }
-      - { name: 辣子鸡丁, price: ¥28 }
+      - name: 辣子鸡丁
+        price: ¥28
+        image: ./lazi-jiding.webp
+        note: 鸡丁和青椒、豆腐丁一起炒，甜香微辣、酱汁厚重。
       - { name: 糖醋排条, price: ¥32 }
       - name: 椒盐排条
         price: ¥30
+        image: ./paigu.webp
         note: 排条裹一层薄糊现炸，和洋葱丝、甜椒段等配菜一起上桌。
       - { name: 椒盐猪爪, price: ¥58 }
       - { name: 三洋锅巴, price: ¥26 }
-      - { name: 炒时件, price: ¥28 }
+      - name: 炒时件
+        price: ¥28
+        image: ./chao-shijian.webp
+        note: 鸡杂（时件）和青椒、笋片一起炒，口感脆嫩，没有明显脏器味，笋片稍微有点清苦。
       - name: 手撕包菜
         price: ¥25
         image: ./shousi-baocai.webp
@@ -259,14 +272,20 @@ menu:
       - { name: 蚝油生菜, price: ¥18 }
       - { name: 炒毛菜, price: ¥16 }
       - { name: 蒜泥米苋, price: ¥20 }
-      - { name: 酒香草头, price: ¥25 }
+      - name: 酒香草头
+        price: ¥25
+        image: ./jiuxiang-caotou.webp
+        note: 草头清炒，带酒香，口感嫩，盘底有汤汁。
       - name: 酒香豆苗
         price: ¥25
         image: ./jiuxiang-doumiao.webp
         note: 豆苗清炒，带酒香，口感嫩。
       - { name: 油焖笋, price: ¥22 }
       - { name: 花鲢鱼头汤, price: ¥78 }
-      - { name: 酸辣汤, price: ¥18 }
+      - name: 酸辣汤
+        price: ¥18
+        image: ./suanla-tang.webp
+        note: 酸辣汤勾薄芡，里面有豆腐丝、芫荽段和蛋花，酸味比辣味明显。
       - { name: 番茄蛋汤, price: ¥16 }
       - { name: 榨菜肉丝蛋汤, price: ¥16 }
       - { name: 香菜肉丝豆腐羹, price: ¥16 }

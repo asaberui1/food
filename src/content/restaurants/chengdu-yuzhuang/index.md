@@ -1,8 +1,8 @@
 ---
 name: 成都鱼庄·石锅烤鱼·地道川菜
 added: "2026-11-23"
-updated: "2026-11-25"
-updateNote: "按反馈修订了新式小炒肉、玉米粑粑等菜品的说明。"
+updated: "2026-12-05"
+updateNote: "补了 11 月 5 人一桌的消费记录和六道菜照片。"
 cuisine: 川菜、本帮菜
 dining: group
 walkMinutes: 16
@@ -22,12 +22,15 @@ dishes:
     image: ./zai-jiang-xiaochaoji.webp
   - name: 新式小炒肉
     image: ./xinshi-xiaochaorou.webp
-  - name: 玉米粑粑
-    image: ./yumi-baba.webp
+  - name: 炝炒蓬蒿菜
+    image: ./qiangchao-penghaocai.webp
 bills:
   - people: 4
     dishes: [小鱼花生, 仔姜小炒鸡, 新式小炒肉, 冰川茄子, 烤黑鱼（双椒）, 金豆焖蹄花, 玉米粑粑]
     total: 325
+  - people: 5
+    dishes: [酸辣蕨根粉, 香酥卤鸭（半只）, 香辣花蛤, 回锅肉, 炝炒蓬蒿菜, 韭黄炒肉丝, 烤黑鱼（双椒）]
+    total: 276
 order:
   url: https://qrcode.dianping.com/14/27YoWQjkjcz
   qr: ./order-qr.png
@@ -36,7 +39,10 @@ order:
 menu:
   - title: 半价菜肴
     items:
-      - { name: 香酥卤鸭（半只）, price: ¥35 }
+      - name: 香酥卤鸭（半只）
+        price: ¥35
+        image: ./xiangsu-luya.webp
+        note: 半只卤鸭斩块，皮炸得金红酥脆，肉还带汁；配干辣椒面和锅巴。
       - { name: 泡椒猪肝, price: ¥22 }
       - { name: 土匪猪肝, price: ¥22 }
       - { name: 酱爆猪肝, price: ¥22 }
@@ -72,7 +78,10 @@ menu:
       - { name: 拍黄瓜, price: ¥16 }
       - { name: 张飞牛肉, price: ¥46 }
       - { name: 酱萝卜, price: ¥22 }
-      - { name: 酸辣蕨根粉, price: ¥18 }
+      - name: 酸辣蕨根粉
+        price: ¥18
+        image: ./suanla-juegenfen.webp
+        note: 蕨根粉滑嫩，蒜末、葱花、红椒圈拌酸辣汁，酸辣开胃。
       - { name: 葱油莴笋, price: ¥18 }
       - { name: 长生果, price: ¥19 }
       - { name: 川北凉粉, price: ¥16 }
@@ -168,13 +177,20 @@ menu:
       - { name: 酒香草头, price: ¥22 }
       - { name: 蒜泥蓬蒿菜, price: ¥22 }
       - { name: 清炒蓬蒿菜, price: ¥22 }
-      - { name: 炝炒蓬蒿菜, price: ¥22 }
+      - name: 炝炒蓬蒿菜
+        price: ¥22
+        image: ./qiangchao-penghaocai.webp
+        note: 蓬蒿菜大火快炒，蒜片和干辣椒炝锅，叶子软、梗还脆，味道很好，吃不出菊科植物的苦味。
       - { name: 蒜泥荷兰豆, price: ¥32 }
       - { name: 清炒荷兰豆, price: ¥32 }
       - { name: 炝炒荷兰豆, price: ¥32 }
       - { name: 火爆双脆, price: ¥68 }
       - { name: 自贡韭黄炒蛋, price: ¥28 }
       - { name: 自贡韭黄干丝肉丝, price: ¥32 }
+      - name: 韭黄炒肉丝
+        price: ¥32
+        image: ./jiuhuang-rousi.webp
+        note: 韭黄段和肉丝一起快炒，韭黄嫩，肉丝滑，调味咸鲜。
       - { name: 自贡韭黄牛肉丝, price: ¥56 }
       - name: 新式小炒肉
         price: ¥42
@@ -211,7 +227,10 @@ menu:
       - { name: 攸县香干, price: ¥26 }
       - { name: 重庆烤羊排, price: ¥89/128 }
       - { name: 川东土腊肉, price: ¥42 }
-      - { name: 回锅肉, price: ¥32 }
+      - name: 回锅肉
+        price: ¥32
+        image: ./huiguorou.webp
+        note: 五花肉片煸到边缘微卷，和蒜苗、青椒一起炒，咸香回甜，是自贡的回锅肉做法。
       - { name: 金牌扇子骨, price: ¥68 }
       - { name: 毛血旺, price: ¥52 }
       - { name: 宫爆鸡丁, price: ¥35 }
@@ -249,6 +268,7 @@ menu:
       - { name: 咸肉菜饭, price: ¥18 }
       - name: 玉米粑粑
         price: ¥15
+        image: ./yumi-baba.webp
         note: 玉米面做的，裹着玉米叶上锅蒸熟，里面有整粒的玉米，口感甜润。
   - title: 烤鱼伴侣
     items:
@@ -290,7 +310,10 @@ menu:
       - { name: 葱姜蛏子, price: ¥38 }
       - { name: 香辣蛏子, price: ¥38 }
       - { name: 葱姜花蛤, price: ¥28 }
-      - { name: 香辣花蛤, price: ¥28 }
+      - name: 香辣花蛤
+        price: ¥28
+        image: ./xiangla-huage.webp
+        note: 花蛤和青椒、干辣椒一起爆炒，咸鲜味酱汁挂在壳上，但并不辣。
       - { name: 清蒸鲈鱼, price: ¥56/斤 }
       - { name: 松子鲈鱼, price: ¥56/斤 }
       - { name: 清蒸桂鱼, price: ¥79/斤 }
