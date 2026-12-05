@@ -713,6 +713,12 @@ if (existsSync(builtPath)) {
     assert.ok(suggest.length <= 3, "零结果建议最多 3 个");
     assert.equal(real.search("骨头汤").hits[0]?.route, "nearAlias");
 
+    assert.ok(real.search("时件").hits.some((item) => item.name === "炒时件"));
+    assert.ok(real.search("鸡杂").hits.some((item) => item.name === "炒时件"));
+    assert.ok(real.search("鸡胗").hits.some((item) => item.name === "炒时件"));
+    const duckOffal = real.search("鸭胗").hits.find((item) => item.name === "炒时件");
+    assert.equal(duckOffal?.route, "nearAlias", "鸭胗应近似命中鸡杂菜");
+
     assert.ok(real.search("肴蹄").hits.some((item) => item.name === "肴蹄"));
     assert.ok(real.search("河鳗").hits.some((item) => item.name === "河鳗"));
     assert.ok(real.search("鳗鱼").hits.some((item) => item.name === "河鳗"));
