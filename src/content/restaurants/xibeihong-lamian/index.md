@@ -1,8 +1,8 @@
 ---
 name: 西北红拉面
 added: "2026-11-18"
-updated: "2026-11-25"
-updateNote: "按反馈修订了部分菜品说明。"
+updated: "2026-12-06"
+updateNote: "新增干煸炒面并补图，提醒自助辣椒豆子的辣度。"
 cuisine: 面食
 dining: single
 walkMinutes: 20
@@ -18,6 +18,8 @@ gallery:
 dishes:
   - name: 红烧牛肉面
     image: ./beef-noodle.webp
+  - name: 干煸炒面
+    image: ./ganbian-chaomian.webp
   - name: 牛肉炒刀削
     menuName: 牛肉炒面/刀削
     image: ./chaodaoxiao.webp
@@ -75,6 +77,10 @@ menu:
       - { name: 牛肚粉丝汤, price: ¥20 }
   - title: 炒面 / 炒饭类
     items:
+      - name: 干煸炒面
+        price: ¥28
+        image: ./ganbian-chaomian.webp
+        note: 面条粗实，干煸后油亮干香，油量比普通炒面少；干辣椒主要用来提香，实际不算辣。
       - name: 牛肉炒面/刀削
         price: ¥23/26
         image: ./chaodaoxiao.webp
@@ -110,4 +116,4 @@ tags: []
 
 高峰期要拼桌，一个人来也可能坐到别人对面。
 
-收银机对面的自助小菜免费：蒜苗、辣椒豆子、萝卜干、泡双色萝卜、泡豇豆，按需取，别浪费。餐巾纸在收银台侧面。
+收银机对面的自助小菜免费：蒜苗、辣椒豆子、萝卜干、泡双色萝卜、泡豇豆，按需取，别浪费。**辣椒豆子里偶尔有辣度极高的辣椒，第一次取请少量，谨慎食用。** 餐巾纸在收银台侧面。
