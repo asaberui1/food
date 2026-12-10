@@ -1,8 +1,8 @@
 ---
 name: 华泾家常菜
 added: "2026-11-17"
-updated: "2026-12-05"
-updateNote: "补了 7 人一桌的消费记录和六道菜照片。"
+updated: "2026-12-09"
+updateNote: "补了 5 人一桌的消费记录和蒜苗肉丝、爆炒牛肉、清炒玉米三道菜照片。"
 cuisine: 本帮菜
 dining: both
 walkMinutes: 18
@@ -38,6 +38,9 @@ bills:
   - people: 7
     dishes: [干烧鳊鱼, 农家小炒肉, 葱油蛤蜊, 家常豆腐, 香菇青菜, 土豆牛肉, 椒盐排条, 爆炒猪耳]
     total: 243
+  - people: 5
+    dishes: [蒜苗肉丝, 爆炒牛肉, 清炒玉米, 辣酱三丁, 爆炒猪耳, 酒香草头]
+    total: 160
 menu:
   - title: 汤类
     items:
@@ -203,7 +206,10 @@ menu:
       - { name: 糖醋排骨, price: ¥30 }
       - { name: 咸肉百叶, price: ¥28 }
       - { name: 青椒肚片, price: ¥35 }
-      - { name: 清炒玉米, price: ¥20 }
+      - name: 清炒玉米
+        price: ¥20
+        image: ./qingchao-yumi.webp
+        note: 玉米粒和火腿丁、黄瓜丁一起炒，甜咸口，黄瓜还脆。
       - { name: 泡椒大肠, price: ¥33 }
       - { name: 泡椒肚片, price: ¥35 }
       - { name: 西芹百合, price: ¥24 }
@@ -233,7 +239,10 @@ menu:
       - { name: 台湾无骨鸡条, price: ¥28 }
       - { name: 豆芽肉丝, price: ¥22 }
       - { name: 川味鸡杂, price: ¥24 }
-      - { name: 爆炒牛肉, price: ¥30 }
+      - name: 爆炒牛肉
+        price: ¥30
+        image: ./baochao-niurou.webp
+        note: 牛肉片和青椒大火爆炒，牛肉有嚼劲，酱香微辣。
       - { name: 金沙鱼排, price: ¥30 }
       - { name: 炒三鲜, price: ¥25 }
       - { name: 莴笋肉片, price: ¥26 }
@@ -243,7 +252,10 @@ menu:
         note: 豆干丁、鸡胗丁和鸡肉丁三丁，酱香口味。
       - { name: 酱炒三丝, price: ¥22 }
       - { name: 金黄玉米烙, price: ¥24 }
-      - { name: 蒜苗肉丝, price: ¥24 }
+      - name: 蒜苗肉丝
+        price: ¥24
+        image: ./suanmiao-rousi.webp
+        note: 名字叫蒜苗肉丝，实际上是用蒜薹炒的，蒜薹嫩，整体是甜酱风味的。
       - name: 土豆牛肉
         price: ¥24
         image: ./tudou-niurou.webp

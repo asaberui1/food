@@ -1,8 +1,8 @@
 ---
 name: 好再来鲁菜馆
 added: "2026-11-25"
-updated: "2026-11-29"
-updateNote: "补了 10 道菜的照片和 8 人消费记录，新增绿豆芽炒馓子、青椒炒干鱼两道推荐菜。"
+updated: "2026-12-09"
+updateNote: "补了 3 人一桌的消费记录和煎炒豆腐、韭菜炒干虾两道菜照片。"
 cuisine: 鲁菜
 dining: group
 far: true
@@ -31,6 +31,9 @@ bills:
   - people: 8
     dishes: [蒜泥鸡蛋, 姜汁藕片, 老家散养小公鸡（加饼）, 蒜泥肘子, 香辣肉丝, 风味茄子, 青椒炒干鱼, 绿豆芽炒馓子, 空心菜, 小葱跑蛋, 老式鸡蛋汤, 滕州菜煎饼（两个饼皮+鸡蛋）, 滕州菜煎饼（两个饼皮+鸡蛋）]
     total: 493
+  - people: 3
+    dishes: [煎炒豆腐, 韭菜炒干虾, 绿豆芽炒馓子, 香辣肉丝, 风味茄子]
+    total: 153
 menu:
   - title: 凉菜
     items:
@@ -129,7 +132,10 @@ menu:
         price: ¥38
         image: ./qingjiao-cha-ganyu.webp
         note: 小干鱼炸得干香，和青椒一起炒，鱼有嚼劲、越嚼越香，辣味主要来自青椒。
-      - { name: 韭菜炒干虾, price: ¥48 }
+      - name: 韭菜炒干虾
+        price: ¥48
+        image: ./jiucai-ganxia.webp
+        note: 韭菜和干虾一起炒，干虾咸鲜有嚼劲，韭菜嫩。
       - { name: 青椒炒干虾, price: ¥48 }
       - { name: 石锅驴板肠, price: ¥98 }
       - { name: 丰收排骨, price: ¥68 }
@@ -245,7 +251,10 @@ menu:
       - { name: 川香回锅肉, price: ¥38 }
       - { name: 香辣螺丝, price: ¥18 }
       - { name: 山鸡蛋炒牛柳, price: ¥58 }
-      - { name: 煎炒豆腐, price: ¥23 }
+      - name: 煎炒豆腐
+        price: ¥23
+        image: ./jianchao-doufu.webp
+        note: 微苦的卤水豆腐煎到两面金黄，再和青椒一起烧，外皮吸汁，里面还嫩。
       - { name: 小炒鸡胗, price: ¥38 }
       - { name: 爆炒花甲, price: ¥38 }
       - { name: 小炒肉, price: ¥28 }
