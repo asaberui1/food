@@ -14,9 +14,54 @@
     const image = dialog?.querySelector("[data-lightbox-img]");
     if (!dialog || !image) return;
 
+    let locked = false;
+    let previousBodyStyle = null;
+    let previousHtmlStyle = null;
+
+    const preventTouchScroll = (event) => event.preventDefault();
+
+    const lockScroll = () => {
+      if (locked) return;
+      locked = true;
+      previousBodyStyle = {
+        overflow: document.body.style.overflow,
+        overscrollBehavior: document.body.style.overscrollBehavior,
+      };
+      previousHtmlStyle = {
+        overflow: document.documentElement.style.overflow,
+        overscrollBehavior: document.documentElement.style.overscrollBehavior,
+      };
+      // 只锁滚动，不把 body 改成 position: fixed。后者关闭时还要 scrollTo，
+      // 会先回到顶部再跳回原位置；这里保持滚动位置不动。
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overscrollBehavior = "none";
+      document.body.style.overscrollBehavior = "none";
+      document.addEventListener("touchmove", preventTouchScroll, { passive: false });
+    };
+
+    const unlockScroll = () => {
+      if (!locked) return;
+      locked = false;
+      if (previousHtmlStyle) {
+        for (const [key, value] of Object.entries(previousHtmlStyle)) {
+          document.documentElement.style[key] = value;
+        }
+      }
+      if (previousBodyStyle) {
+        for (const [key, value] of Object.entries(previousBodyStyle)) {
+          document.body.style[key] = value;
+        }
+      }
+      document.removeEventListener("touchmove", preventTouchScroll);
+    };
+
     const close = () => {
       if (typeof dialog.close === "function") dialog.close();
-      else dialog.removeAttribute("open");
+      else {
+        dialog.removeAttribute("open");
+        unlockScroll();
+      }
     };
 
     // 取 srcset 里最大的一张，避免点开还是缩略图
@@ -34,6 +79,7 @@
     const status = dialog.querySelector("[data-lightbox-status]");
 
     const openDialog = () => {
+      lockScroll();
       if (typeof dialog.showModal === "function") dialog.showModal();
       else dialog.setAttribute("open", "");
     };
@@ -81,6 +127,7 @@
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) close();
     });
+    dialog.addEventListener("close", unlockScroll);
     dialog.querySelector("[data-lightbox-close]").addEventListener("click", close);
   })();
 </script>

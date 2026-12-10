@@ -693,6 +693,8 @@ const structuredData = {
       const margin = 12;
       const canHover = window.matchMedia("(hover: hover)").matches;
       const hasPopover = typeof HTMLElement.prototype.showPopover === "function";
+      const header = document.querySelector(".site-header");
+      const safeTop = () => (header ? header.getBoundingClientRect().bottom : 0) + 8;
 
       const place = (button, popover) => {
         const rect = button.getBoundingClientRect();
@@ -704,10 +706,11 @@ const structuredData = {
 
         let top = rect.bottom + 8;
         if (top + box.height > window.innerHeight - margin) top = rect.top - 8 - box.height;
-        if (top < margin) top = margin;
+        if (top < safeTop()) return false;
 
         popover.style.left = `${left}px`;
         popover.style.top = `${top}px`;
+        return true;
       };
 
       cells.forEach((cell) => {
@@ -719,7 +722,7 @@ const structuredData = {
           // 原生 popover：Esc、点外面关闭、顶层显示都由浏览器负责
           popover.addEventListener("toggle", (event) => {
             button.setAttribute("aria-expanded", String(event.newState === "open"));
-            if (event.newState === "open") place(button, popover);
+            if (event.newState === "open" && !place(button, popover)) popover.hidePopover();
           });
 
           if (canHover) {
@@ -734,7 +737,11 @@ const structuredData = {
         // 老浏览器：退回 hidden 开关
         const open = () => {
           popover.hidden = false;
-          place(button, popover);
+          if (!place(button, popover)) {
+            popover.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+            return;
+          }
           button.setAttribute("aria-expanded", "true");
         };
         const close = () => {
@@ -758,12 +765,30 @@ const structuredData = {
         });
       });
 
-      window.addEventListener("resize", () => {
+      const repositionBillPopovers = () => {
         cells.forEach((cell) => {
           const popover = cell.querySelector(".bill-dish__popover");
           const button = cell.querySelector(".bill-dish__button");
-          if (popover && !popover.hidden && popover.matches(":popover-open")) place(button, popover);
+          if (!popover || !button) return;
+          const open = popover.matches(":popover-open") || !popover.hidden;
+          if (!open) return;
+          const rect = button.getBoundingClientRect();
+          const offscreen =
+            rect.bottom < safeTop() ||
+            rect.top > window.innerHeight ||
+            rect.right < 0 ||
+            rect.left > window.innerWidth;
+          if (offscreen || !place(button, popover)) {
+            if (popover.matches(":popover-open")) popover.hidePopover();
+            else popover.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+          }
         });
+      };
+
+      window.addEventListener("resize", repositionBillPopovers);
+      window.addEventListener("scroll", () => requestAnimationFrame(repositionBillPopovers), {
+        passive: true,
       });
     })();
   </script>
@@ -1124,8 +1149,9 @@ const structuredData = {
 
       // 菜单里的说明按钮：点击在菜名附近展开自适应宽度的说明。
       const noteButtons = [...document.querySelectorAll<HTMLButtonElement>(".menu-item__note")];
+      const safeTop = () => (header ? header.getBoundingClientRect().bottom : 0) + 8;
 
-      const placeNote = (button: HTMLButtonElement, pop: HTMLElement): void => {
+      const placeNote = (button: HTMLButtonElement, pop: HTMLElement): boolean => {
         const margin = 12;
         const rect = button.getBoundingClientRect();
         const box = pop.getBoundingClientRect();
@@ -1136,9 +1162,10 @@ const structuredData = {
         if (left + box.width > window.innerWidth - margin) left = window.innerWidth - margin - box.width;
         let top = rect.bottom + 8;
         if (top + box.height > window.innerHeight - margin) top = rect.top - 8 - box.height;
-        if (top < margin) top = margin;
+        if (top < safeTop()) return false;
         pop.style.left = `${left}px`;
         pop.style.top = `${top}px`;
+        return true;
       };
 
       noteButtons.forEach((button) => {
@@ -1150,7 +1177,11 @@ const structuredData = {
           pop.addEventListener("toggle", (event) => {
             const open = (event as Event & { newState?: string }).newState === "open";
             button.setAttribute("aria-expanded", String(open));
-            if (open) requestAnimationFrame(() => placeNote(button, pop));
+            if (open) {
+              requestAnimationFrame(() => {
+                if (!placeNote(button, pop)) pop.hidePopover();
+              });
+            }
           });
           return;
         }
@@ -1161,8 +1192,14 @@ const structuredData = {
           event.preventDefault();
           if (pop.hidden) {
             pop.hidden = false;
-            button.setAttribute("aria-expanded", "true");
-            requestAnimationFrame(() => placeNote(button, pop));
+            requestAnimationFrame(() => {
+              if (!placeNote(button, pop)) {
+                pop.hidden = true;
+                button.setAttribute("aria-expanded", "false");
+                return;
+              }
+              button.setAttribute("aria-expanded", "true");
+            });
           } else {
             pop.hidden = true;
             button.setAttribute("aria-expanded", "false");
@@ -1181,14 +1218,30 @@ const structuredData = {
         });
       });
 
-      window.addEventListener("resize", () => {
+      const repositionNotePopovers = () => {
         noteButtons.forEach((button) => {
           const id = button.getAttribute("popovertarget");
           const pop = id ? document.getElementById(id) : null;
           if (!pop) return;
           const open = canPopover ? pop.matches(":popover-open") : !pop.hidden;
-          if (open) placeNote(button, pop);
+          if (!open) return;
+          const rect = button.getBoundingClientRect();
+          const offscreen =
+            rect.bottom < safeTop() ||
+            rect.top > window.innerHeight ||
+            rect.right < 0 ||
+            rect.left > window.innerWidth;
+          if (offscreen || !placeNote(button, pop)) {
+            if (canPopover) pop.hidePopover();
+            else pop.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+          }
         });
+      };
+
+      window.addEventListener("resize", repositionNotePopovers);
+      window.addEventListener("scroll", () => requestAnimationFrame(repositionNotePopovers), {
+        passive: true,
       });
     })();
   </script>
