@@ -83,7 +83,7 @@ export function isVegetableCategory(value: string): boolean {
  * 涮菜、浇头、配料（光面、土豆、卤蛋…）仍然按原规则隐藏。
  */
 const STANDALONE_TWO_CHAR = new Set(
-  ["肴蹄", "河鳗", "河虾", "甲鱼", "草虾", "青蟹", "炝饼", "烧麦", "麻饼", "羊糕", "鸡粥", "鸡杂", "时件", "鸡肫", "鸡心", "鸡肝", "凤爪"].map(normalizeText),
+  ["肴蹄", "河鳗", "河虾", "甲鱼", "草虾", "青蟹", "炝饼", "烧麦", "麻饼", "羊糕", "鸡粥", "鸡杂", "时件", "鸡肫", "鸡心", "鸡肝", "凤爪", "马蹄", "荸荠", "慈姑", "慈菇"].map(normalizeText),
 );
 
 export function isStandaloneTwoChar(value: string): boolean {

@@ -719,6 +719,13 @@ if (existsSync(builtPath)) {
     const duckOffal = real.search("鸭胗").hits.find((item) => item.name === "炒时件");
     assert.equal(duckOffal?.route, "nearAlias", "鸭胗应近似命中鸡杂菜");
 
+    for (const query of ["西丁鱼", "丝丁鱼", "龙头鲓"]) {
+      assert.ok(real.search(query).hits.some((item) => item.name === "椒盐龙头烤"), `${query} 应命中椒盐龙头烤`);
+    }
+    assert.ok(real.search("马蹄").hits.some((item) => item.name === "桂花马蹄"));
+    assert.ok(real.search("慈菇").hits.some((item) => item.name === "桂花马蹄"));
+    assert.ok(real.search("慈姑").hits.some((item) => item.name === "桂花马蹄"));
+
     assert.ok(real.search("肴蹄").hits.some((item) => item.name === "肴蹄"));
     assert.ok(real.search("河鳗").hits.some((item) => item.name === "河鳗"));
     assert.ok(real.search("鳗鱼").hits.some((item) => item.name === "河鳗"));
