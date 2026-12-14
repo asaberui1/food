@@ -35,10 +35,16 @@ export function allTagsOf(shops: CollectionEntry<"restaurants">[]): string[] {
   // 面食/早餐/汤锅这类是经营形态，不是「各地菜系」，排在菜系后面
   const nonRegional = new Set(["面食", "早餐", "汤锅", "快餐", "小吃", "主食"]);
   const regional = cuisines.filter((tag) => !nonRegional.has(tag));
-  const otherCuisines = cuisines.filter((tag) => nonRegional.has(tag));
-  const extra = [...new Set(shops.flatMap((shop) => shop.data.tags))].filter((tag) => !cuisines.includes(tag));
+  const otherCuisines = cuisines.filter((tag) => nonRegional.has(tag) && tag !== "早餐");
+  const diningTags = new Set(["单人餐", "多人聚餐", "四六分餐馆"]);
+  const extra = [...new Set(shops.flatMap((shop) => shop.data.tags))].filter(
+    (tag) => !cuisines.includes(tag) && !diningTags.has(tag),
+  );
+  const breakfast = cuisines.includes("早餐") || extra.includes("早餐") ? ["早餐"] : [];
   const dining = ["单人餐", "多人聚餐", "四六分餐馆"].filter((tag) =>
     shops.some((shop) => tagsOf(shop).includes(tag)),
   );
-  return [...dining, ...regional, ...otherCuisines, ...extra];
+  // 早餐是经营形态标签，放在就餐方式之后、各地菜系之前
+  const rest = extra.filter((tag) => tag !== "早餐");
+  return [...dining, ...breakfast, ...regional, ...otherCuisines, ...rest];
 }

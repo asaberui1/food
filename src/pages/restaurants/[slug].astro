@@ -279,7 +279,7 @@ const structuredData = {
                           <button
                             type="button"
                             class="bill-dish__button"
-                            popovertarget={`bill-${shop.id}-${index}`}
+                            aria-controls={`bill-${shop.id}-${index}`}
                             aria-expanded="false"
                           >
                             {billComposition(record)}
@@ -691,7 +691,6 @@ const structuredData = {
       const cells = Array.from(document.querySelectorAll(".bill-dish"));
       if (!cells.length) return;
       const margin = 12;
-      const canHover = window.matchMedia("(hover: hover)").matches;
       const hasPopover = typeof HTMLElement.prototype.showPopover === "function";
       const header = document.querySelector(".site-header");
       const safeTop = () => (header ? header.getBoundingClientRect().bottom : 0) + 8;
@@ -725,12 +724,17 @@ const structuredData = {
             if (event.newState === "open" && !place(button, popover)) popover.hidePopover();
           });
 
-          if (canHover) {
-            button.addEventListener("mouseenter", () => popover.showPopover());
-            button.addEventListener("mouseleave", () => popover.hidePopover());
-            button.addEventListener("focus", () => popover.showPopover());
-            button.addEventListener("blur", () => popover.hidePopover());
-          }
+          // 原生 popovertarget 在“滚动后被脚本 hidePopover”之后偶尔会失去下一次打开状态；
+          // 这里自己管理开关，保证滚回来再点仍能打开。
+          button.addEventListener("click", (event) => {
+            event.preventDefault();
+            if (popover.matches(":popover-open")) {
+              popover.hidePopover();
+            } else {
+              popover.showPopover();
+            }
+          });
+
           return;
         }
 
@@ -748,12 +752,6 @@ const structuredData = {
           popover.hidden = true;
           button.setAttribute("aria-expanded", "false");
         };
-        if (canHover) {
-          button.addEventListener("mouseenter", open);
-          button.addEventListener("mouseleave", close);
-          button.addEventListener("focus", open);
-          button.addEventListener("blur", close);
-        }
         button.addEventListener("click", (event) => {
           event.preventDefault();
           if (popover.hidden) open();
@@ -1044,6 +1042,10 @@ const structuredData = {
       groups.forEach((group) => {
         group.addEventListener("toggle", () => {
           if (group.open) return;
+          if (group.dataset.autoClose === "1") {
+            delete group.dataset.autoClose;
+            return;
+          }
 
           // 等折叠后的布局落定再看表头位置，避免被浏览器的滚动锚定拉回去
           requestAnimationFrame(() => {
@@ -1068,6 +1070,43 @@ const structuredData = {
           });
         });
       });
+
+      // 整个菜单区离开视口、右下角目录已切到「备注」时，收起所有展开的分组。
+      // 用 autoClose 标记跳过上面的「收起后把表头带回顶部」逻辑，避免自动收起时页面跳走。
+      const menuSection = document.getElementById("menu-title")?.closest(".shop-section");
+      const notesSection = document.getElementById("notes-title")?.closest(".shop-section");
+      let menuAway = false;
+
+      const closeExpandedGroups = () => {
+        groups.forEach((group) => {
+          if (!group.open) return;
+          group.dataset.autoClose = "1";
+          group.open = false;
+        });
+      };
+
+      const syncMenuVisibility = () => {
+        const line = window.innerHeight * 0.34;
+        const away = notesSection
+          ? notesSection.getBoundingClientRect().top <= line
+          : menuSection
+            ? menuSection.getBoundingClientRect().bottom <= (header?.getBoundingClientRect().height ?? 0)
+            : false;
+        if (away && !menuAway) closeExpandedGroups();
+        menuAway = away;
+      };
+
+      let visibilityFrame = 0;
+      const scheduleVisibility = () => {
+        if (visibilityFrame) return;
+        visibilityFrame = requestAnimationFrame(() => {
+          visibilityFrame = 0;
+          syncMenuVisibility();
+        });
+      };
+      syncMenuVisibility();
+      window.addEventListener("scroll", scheduleVisibility, { passive: true });
+      window.addEventListener("resize", scheduleVisibility);
 
       const clearTarget = () => {
         document.querySelectorAll(".menu-item.is-target").forEach((row) => row.classList.remove("is-target"));

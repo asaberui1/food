@@ -1763,7 +1763,7 @@ body:has(.shop-toc) .site-footer{
   border-bottom: 1px dashed rgb(217 138 52 / 0.55);
   background: transparent;
   color: var(--ember);
-  cursor: help;
+  cursor: pointer;
   font: inherit;
   padding: 0;
 }.bill-dish__popover{
@@ -3078,21 +3078,28 @@ body:has(.map-dialog[open]) {
 .map-pop__enter {
   position: absolute;
   z-index: 2;
-  top: 14px;
-  right: 14px;
-  padding: 0.22rem 0.55rem;
-  border: 1px solid #0d0a07;
-  border-radius: 4px;
-  background: var(--button-bg);
-  color: var(--button-fg);
-  font-size: 0.9rem;
-  line-height: 1.5;
+  top: 10px;
+  right: 10px;
+  padding: 0.3rem 0.62rem;
+  border: 1px solid var(--ember);
+  border-radius: 0;
+  background: rgb(251 240 220 / 0.96);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.28);
+  color: #241d16;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
   text-decoration: none;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
-.map-pop__enter:hover {
+.map-pop__enter:hover,
+.map-pop__enter:focus-visible {
   border-color: var(--ember);
-  background: #f0e2c8;
+  background: var(--ember);
+  color: var(--ember-foreground);
+  outline: none;
 }
 
 .map-pin.is-active circle:last-of-type {
