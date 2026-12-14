@@ -64,6 +64,15 @@ const addSrcset = (value, baseFile) => {
 };
 
 const visitHtml = (node, baseFile) => {
+  // 内联 JSON（例如地图小卡的店招地址）不在属性里，也要纳入清单
+  const inlineText = (node.childNodes ?? [])
+    .filter((child) => child.nodeName === "#text")
+    .map((child) => child.value ?? "")
+    .join("");
+  for (const match of inlineText.matchAll(/(?:\/food)?\/(_astro\/[A-Za-z0-9._-]+\.(?:webp|avif|jpe?g|png))/g)) {
+    addUrl(`/${match[1]}`, baseFile);
+  }
+
   for (const attr of node.attrs ?? []) {
     if (["src", "href", "poster", "data-full", "data-thumb", "data-src"].includes(attr.name)) {
       addUrl(attr.value, baseFile);

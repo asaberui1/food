@@ -28,8 +28,8 @@ OUT = "public/map/neighbourhood.svg"
 PINS = "src/assets/map/pins.json"
 
 W = 1200.0
-LON0, LON1 = 121.4268, 121.4522
-LAT0, LAT1 = 31.0970, 31.1396
+LON0, LON1 = 121.4160, 121.4522
+LAT0, LAT1 = 31.0950, 31.1460
 M_LAT = 110574.0
 M_LON = 111320.0 * math.cos(math.radians((LAT0 + LAT1) / 2))
 SPAN = (LON1 - LON0) * M_LON
@@ -53,6 +53,8 @@ SHOPS = [
     ("youziyouwei-jiangxixiaochao", "有滋有味·江西小炒", 31.126606, 121.429570, "业祥路", "s"),
     ("xibeihong-lamian", "西北红拉面", 31.137865, 121.437678, "罗香路", "s"),
     ("xiaominhang-jizhou", "小闵行鸡粥店", 31.137682, 121.436937, "罗香路", "s"),
+    ("ganxiang-xiaochao", "赣湘小炒", 31.12658, 121.42267, "莘朱路", "s"),
+    ("sichuan-fandian", "四川饭店", 31.12630, 121.42140, "莘朱路", "s"),
     # 景联路绿亮园区，超出步行 20 分钟范围；用蓝色图钉区分
     ("haozailai-lucai", "好再来鲁菜馆", 31.102325, 121.444316, "景联路", "s"),
 ]
@@ -167,6 +169,29 @@ def box(x, y, w, h):
 
 def hit(a, b, pad=0):
     return not (a[2] + pad < b[0] or b[2] + pad < a[0] or a[3] + pad < b[1] or b[3] + pad < a[1])
+
+
+def rotated_box(cx, cy, w, h, angle):
+    """旋转文字的轴对齐包围盒；路名是斜的，不能拿未旋转的宽高去查重叠。"""
+    t = math.radians(angle)
+    half_w = abs(w * math.cos(t)) / 2 + abs(h * math.sin(t)) / 2
+    half_h = abs(w * math.sin(t)) / 2 + abs(h * math.cos(t)) / 2
+    return (cx - half_w, cy - half_h, cx + half_w, cy + half_h)
+
+
+def nearest_other_road(cx, cy, own_name):
+    """候选点到其他道路的最短距离；用来避免把路名标在十字路口。"""
+    best = 1e9
+    for other, polys in by_name.items():
+        if other == own_name:
+            continue
+        for poly in polys:
+            for i in range(len(poly) - 1):
+                c = seg_closest((cx, cy), poly[i], poly[i + 1])
+                d = math.hypot(c[0] - cx, c[1] - cy)
+                if d < best:
+                    best = d
+    return best
 
 
 def label_box(x, y, text, size, anchor):
@@ -285,10 +310,14 @@ LABEL_ROADS = {
     "长华路", "徐梅路", "朱梅路", "曹联路", "景东路",
                "外环高速", "龙吴路", "淀浦河", "华泾港", "朱梅路", "徐梅路", "龙腾大道",
                "罗秀路"}
+for _hw, _pts, _name in roads:
+    if _name and _hw not in ("service", "footway", "path", "steps", "cycleway"):
+        LABEL_ROADS.add(_name)
 pins = [(x, y) for _s, _l, x, y in placed]
 
 S.append('<g class="map-roadnames" font-family="PingFang SC, Noto Sans SC, sans-serif">')
 street_boxes = []
+pin_clear = [box(x - 14, y - PIN_H - HEAD_R - 6, HEAD_R * 2 + 28, PIN_H + HEAD_R * 2 + 16) for x, y in pins]
 for name in LABEL_ROADS:
     polys = by_name.get(name, [])
     total_len = sum(
@@ -314,11 +343,19 @@ for name in LABEL_ROADS:
                 if ang < -90:
                     ang += 180
                 w = len(name) * 15.5
-                b = (cx - w / 2, cy - 9, cx + w / 2, cy + 9)
-                if any(hit(b, t_, 8) for t_ in street_boxes):
+                b = rotated_box(cx, cy, w, 18.0, ang)
+                # 路名之间、路名与店名/图钉之间都留出足够空隙；宁可少写一条也不叠字
+                if any(hit(b, t_, 22) for t_ in street_boxes):
+                    continue
+                if any(hit(b, p, 6) for p in pin_clear):
                     continue
                 clear = min((math.hypot(px_ - cx, py_ - cy) for px_, py_ in pins), default=999)
-                score = min(clear, 260) - (0.15 * abs(cy - H / 2))
+                cross = nearest_other_road(cx, cy, name)
+                score = (
+                    min(clear, 260)
+                    - (0.15 * abs(cy - H / 2))
+                    - (120 if cross < 30 else 0)
+                )
                 candidates.append((score, cx, cy, ang, b))
 
     candidates.sort(reverse=True)
