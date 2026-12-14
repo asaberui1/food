@@ -282,6 +282,7 @@ type SearchContext = {
   query: string;
   queryCanon: string;
   queryLength: number;
+  knownTerm: boolean;
   pinyinQuery: boolean;
   pinyinCandidates: readonly string[];
   allowContains: boolean;
@@ -765,6 +766,7 @@ export function createSearchEngine(index: SearchData): SearchEngine {
       query,
       queryCanon,
       queryLength,
+      knownTerm,
       pinyinQuery,
       pinyinCandidates: pinyinQuery ? [query] : queryPinyin,
       allowContains,

@@ -4,6 +4,7 @@ import { parse as parseYaml } from "yaml";
 import { GENERIC_TERMS, isStandaloneTwoChar, vegetablesIn } from "../src/lib/search/dictionary";
 import { createSearchEngine } from "../src/lib/search/engine";
 import { codePointLength, normalizeText } from "../src/lib/search/normalize";
+import { canonicalize } from "../src/lib/search/synonyms";
 import type { SearchData, SearchHit } from "../src/lib/search/types";
 
 /**
@@ -156,8 +157,12 @@ let initialsChecked = 0;
 const fuzzySamples: string[] = [];
 
 const hitHasDish = (hit: SearchHit, dish: (typeof dishes)[number], shopId: string) =>
-  hit.shops.some((shop) => shop.shopId === shopId && shop.name === dish.name) ||
-  hit.aliases.includes(dish.name);
+  hit.shops.some(
+    (shop) =>
+      shop.shopId === shopId &&
+      (shop.name === dish.name ||
+        canonicalize(normalizeText(shop.name)) === canonicalize(normalizeText(dish.name))),
+  ) || hit.aliases.includes(dish.name);
 
 for (const dish of targetDishes) {
   const shop = shops[dish.shop];
