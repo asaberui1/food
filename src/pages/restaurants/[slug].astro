@@ -255,13 +255,27 @@ const structuredData = {
           bills.length > 0 && (
             <details class="bill-block">
               <summary class="bill-block__head">
-                <span class="label-eyebrow">消费记录</span>
+                <span class="bill-block__title">
+                  <span class="label-eyebrow">消费记录</span>
+                  <button
+                    type="button"
+                    class="bill-help__btn"
+                    data-bill-help
+                    aria-controls={`bill-help-${shop.id}`}
+                    aria-expanded="false"
+                    aria-label="消费记录怎么读"
+                  >
+                    <Icon name="info" size={20} />
+                  </button>
+                  <span class="bill-help__pop" id={`bill-help-${shop.id}`} hidden>
+                    按人数看分量；点开标签看具体点了哪些菜。
+                  </span>
+                </span>
                 <span class="bill-block__meta">
                   {bills.length} 次 · 人均约 ¥{billsAverage}
                 </span>
                 <span class="bill-block__chev"><Icon name="chevron" size={13} /></span>
               </summary>
-              <p class="bill-caption">按人数看分量；点开标签看具体点了哪些菜</p>
               <table class="bill-table">
                 <thead>
                   <tr>
@@ -284,7 +298,7 @@ const structuredData = {
                           >
                             {billComposition(record)}
                           </button>
-                          <span class="bill-dish__popover" id={`bill-${shop.id}-${index}`} popover>
+                          <span class="bill-dish__popover" id={`bill-${shop.id}-${index}`} hidden>
                             {billDishList(record)}
                           </span>
                         </span>
@@ -691,7 +705,6 @@ const structuredData = {
       const cells = Array.from(document.querySelectorAll(".bill-dish"));
       if (!cells.length) return;
       const margin = 12;
-      const hasPopover = typeof HTMLElement.prototype.showPopover === "function";
       const header = document.querySelector(".site-header");
       const safeTop = () => (header ? header.getBoundingClientRect().bottom : 0) + 8;
 
@@ -716,27 +729,6 @@ const structuredData = {
         const button = cell.querySelector(".bill-dish__button");
         const popover = cell.querySelector(".bill-dish__popover");
         if (!button || !popover) return;
-
-        if (hasPopover) {
-          // 原生 popover：Esc、点外面关闭、顶层显示都由浏览器负责
-          popover.addEventListener("toggle", (event) => {
-            button.setAttribute("aria-expanded", String(event.newState === "open"));
-            if (event.newState === "open" && !place(button, popover)) popover.hidePopover();
-          });
-
-          // 原生 popovertarget 在“滚动后被脚本 hidePopover”之后偶尔会失去下一次打开状态；
-          // 这里自己管理开关，保证滚回来再点仍能打开。
-          button.addEventListener("click", (event) => {
-            event.preventDefault();
-            if (popover.matches(":popover-open")) {
-              popover.hidePopover();
-            } else {
-              popover.showPopover();
-            }
-          });
-
-          return;
-        }
 
         // 老浏览器：退回 hidden 开关
         const open = () => {
@@ -768,8 +760,7 @@ const structuredData = {
           const popover = cell.querySelector(".bill-dish__popover");
           const button = cell.querySelector(".bill-dish__button");
           if (!popover || !button) return;
-          const open = popover.matches(":popover-open") || !popover.hidden;
-          if (!open) return;
+          if (popover.hidden) return;
           const rect = button.getBoundingClientRect();
           const offscreen =
             rect.bottom < safeTop() ||
@@ -777,12 +768,83 @@ const structuredData = {
             rect.right < 0 ||
             rect.left > window.innerWidth;
           if (offscreen || !place(button, popover)) {
-            if (popover.matches(":popover-open")) popover.hidePopover();
-            else popover.hidden = true;
+            popover.hidden = true;
             button.setAttribute("aria-expanded", "false");
           }
         });
       };
+
+      // 「消费记录」旁边的说明按钮：点击展开，不用鼠标悬浮。
+      const helpButtons = Array.from(document.querySelectorAll("[data-bill-help]"));
+      const placeBillHelp = (button, pop) => {
+        const margin = 12;
+        const rect = button.getBoundingClientRect();
+        const box = pop.getBoundingClientRect();
+        let left = rect.left;
+        if (left + box.width > window.innerWidth - margin) left = window.innerWidth - margin - box.width;
+        if (left < margin) left = margin;
+        let top = rect.bottom + 8;
+        if (top + box.height > window.innerHeight - margin) top = rect.top - 8 - box.height;
+        if (top < safeTop()) return false;
+        pop.style.left = `${left}px`;
+        pop.style.top = `${top}px`;
+        return true;
+      };
+      const closeBillHelp = () => {
+        helpButtons.forEach((button) => {
+          const pop = document.getElementById(button.getAttribute("aria-controls") ?? "");
+          if (pop) pop.hidden = true;
+          button.setAttribute("aria-expanded", "false");
+        });
+      };
+      helpButtons.forEach((button) => {
+        const pop = document.getElementById(button.getAttribute("aria-controls") ?? "");
+        if (!pop) return;
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          if (!pop.hidden) {
+            pop.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+            return;
+          }
+          closeBillHelp();
+          pop.hidden = false;
+          if (!placeBillHelp(button, pop)) {
+            pop.hidden = true;
+            return;
+          }
+          button.setAttribute("aria-expanded", "true");
+        });
+      });
+      document.addEventListener("click", (event) => {
+        if (event.target.closest("[data-bill-help]")) return;
+        if (event.target.closest(".bill-help__pop")) return;
+        closeBillHelp();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeBillHelp();
+      });
+      const repositionBillHelp = () => {
+        helpButtons.forEach((button) => {
+          const pop = document.getElementById(button.getAttribute("aria-controls") ?? "");
+          if (!pop || pop.hidden) return;
+          const rect = button.getBoundingClientRect();
+          const offscreen =
+            rect.bottom < safeTop() ||
+            rect.top > window.innerHeight ||
+            rect.right < 0 ||
+            rect.left > window.innerWidth;
+          if (offscreen || !placeBillHelp(button, pop)) {
+            pop.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+          }
+        });
+      };
+      window.addEventListener("resize", repositionBillHelp);
+      window.addEventListener("scroll", () => requestAnimationFrame(repositionBillHelp), {
+        passive: true,
+      });
 
       window.addEventListener("resize", repositionBillPopovers);
       window.addEventListener("scroll", () => requestAnimationFrame(repositionBillPopovers), {
@@ -1042,11 +1104,6 @@ const structuredData = {
       groups.forEach((group) => {
         group.addEventListener("toggle", () => {
           if (group.open) return;
-          if (group.dataset.autoClose === "1") {
-            delete group.dataset.autoClose;
-            return;
-          }
-
           // 等折叠后的布局落定再看表头位置，避免被浏览器的滚动锚定拉回去
           requestAnimationFrame(() => {
             const headerHeight = header?.getBoundingClientRect().height ?? 0;
@@ -1070,43 +1127,6 @@ const structuredData = {
           });
         });
       });
-
-      // 整个菜单区离开视口、右下角目录已切到「备注」时，收起所有展开的分组。
-      // 用 autoClose 标记跳过上面的「收起后把表头带回顶部」逻辑，避免自动收起时页面跳走。
-      const menuSection = document.getElementById("menu-title")?.closest(".shop-section");
-      const notesSection = document.getElementById("notes-title")?.closest(".shop-section");
-      let menuAway = false;
-
-      const closeExpandedGroups = () => {
-        groups.forEach((group) => {
-          if (!group.open) return;
-          group.dataset.autoClose = "1";
-          group.open = false;
-        });
-      };
-
-      const syncMenuVisibility = () => {
-        const line = window.innerHeight * 0.34;
-        const away = notesSection
-          ? notesSection.getBoundingClientRect().top <= line
-          : menuSection
-            ? menuSection.getBoundingClientRect().bottom <= (header?.getBoundingClientRect().height ?? 0)
-            : false;
-        if (away && !menuAway) closeExpandedGroups();
-        menuAway = away;
-      };
-
-      let visibilityFrame = 0;
-      const scheduleVisibility = () => {
-        if (visibilityFrame) return;
-        visibilityFrame = requestAnimationFrame(() => {
-          visibilityFrame = 0;
-          syncMenuVisibility();
-        });
-      };
-      syncMenuVisibility();
-      window.addEventListener("scroll", scheduleVisibility, { passive: true });
-      window.addEventListener("resize", scheduleVisibility);
 
       const clearTarget = () => {
         document.querySelectorAll(".menu-item.is-target").forEach((row) => row.classList.remove("is-target"));
