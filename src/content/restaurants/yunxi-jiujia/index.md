@@ -1,8 +1,8 @@
 ---
 name: 云西酒家
 added: "2026-11-17"
-updated: "2026-12-05"
-updateNote: "补了 5 人一桌的消费记录和五道菜照片。"
+updated: "2026-12-14"
+updateNote: "按新菜单补冷菜、炒菜、素菜和汤类，并调整主食价格。"
 cuisine: 本帮菜
 dining: group
 walkMinutes: 15
@@ -46,6 +46,9 @@ bills:
 menu:
   - title: 冷菜
     items:
+      - { name: 白切圈子, price: ¥68 }
+      - { name: 卤水拼盘, price: ¥68 }
+      - { name: 卤水金钱肚, price: ¥42 }
       - { name: 白切草鸡, price: ¥32 }
       - name: 无为卤鹅
         price: ¥38
@@ -63,6 +66,7 @@ menu:
         price: ¥28
         image: ./zaoxiang-menqiang.webp
         note: 糟卤猪舌，糟香清爽，没有明显脏器味；可能一直冷藏保鲜，刚上桌时肉还没有完全解冻。
+      - { name: 卤水门腔, price: ¥28 }
       - { name: 白切猪肚, price: ¥42 }
       - { name: 野山椒凤爪, price: ¥26 }
       - name: 五香烤子鱼
@@ -75,6 +79,8 @@ menu:
         price: ¥16
         image: ./xiangcai-suji.webp
         note: 香菜和小块素鸡用植物油拌匀，味道偏清淡。
+      - { name: 酸辣蕨根粉, price: ¥16 }
+      - { name: 酱黄瓜, price: ¥16 }
       - { name: 四喜烤夫, price: ¥18 }
       - name: 时蔬色拉
         price: ¥25
@@ -167,6 +173,8 @@ menu:
       - { name: 水煮鱼片, price: ¥26 }
   - title: 炒菜
     items:
+      - { name: 羊蝎子, price: ¥88 }
+      - { name: 牛蝎子, price: ¥78 }
       - { name: 咸菜目鱼, price: ¥58 }
       - name: 响油鳝丝
         price: ¥88
@@ -197,7 +205,7 @@ menu:
         image: ./paigu.webp
         note: 排条裹一层薄糊现炸，和洋葱丝、甜椒段等配菜一起上桌。
       - { name: 椒盐猪爪, price: ¥58 }
-      - { name: 三洋锅巴, price: ¥26 }
+      - { name: 三鲜锅巴, price: ¥26 }
       - name: 炒时件
         price: ¥28
         image: ./chao-shijian.webp
@@ -220,6 +228,7 @@ menu:
         note: 咸肉和老豆腐一起炖，豆腐吸足咸鲜汤汁。
       - { name: 童子鸡, price: ¥48 }
       - { name: 牛腩锅仔, price: ¥78 }
+      - { name: 三鲜锅仔, price: ¥42 }
       - { name: 酸菜鱼锅仔, price: ¥38 }
       - { name: 干页豆腐锅仔, price: ¥28 }
       - { name: 羊肉锅仔, price: ¥88 }
@@ -257,6 +266,8 @@ menu:
         price: ¥18
         image: ./songren-yumi.webp
         note: 玉米为主，松仁、胡萝卜丁、豌豆粒为辅，调味是甜咸口。
+  - title: 素菜
+    items:
       - { name: 葱油蚕豆, price: ¥28 }
       - { name: 特色面筋, price: ¥22 }
       - { name: 蚝油双菇, price: ¥25 }
@@ -281,6 +292,8 @@ menu:
         image: ./jiuxiang-doumiao.webp
         note: 豆苗清炒，带酒香，口感嫩。
       - { name: 油焖笋, price: ¥22 }
+  - title: 汤类
+    items:
       - { name: 花鲢鱼头汤, price: ¥78 }
       - name: 酸辣汤
         price: ¥18
@@ -301,7 +314,7 @@ menu:
       - { name: 小葱炒饭, price: ¥12 }
       - { name: 香肠什锦炒饭, price: ¥20 }
       - { name: 咸肉菜炒饭, price: ¥16 }
-      - { name: 肉丝菜汤面（小份）, price: ¥12 }
+      - { name: 肉丝菜汤面（小份）, price: ¥14 }
       - { name: 鸡蛋炒面, price: ¥12 }
       - { name: 肉丝炒面, price: ¥14 }
       - { name: 油煎大馄饨, price: ¥16 }
