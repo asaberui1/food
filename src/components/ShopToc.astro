@@ -101,6 +101,36 @@ const { sections } = Astro.props;
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
 
+    // 滚动时隐藏，停住再出现（下滑、上滑都隐藏）。
+    // 只在目录会压到正文时启用：宽屏下内容有最大宽度、两侧本来就是空白，不需要隐藏。
+    const overlapsContent = () => {
+      const container = document.querySelector<HTMLElement>("main .container");
+      if (!container) return true;
+      const rect = container.getBoundingClientRect();
+      const style = getComputedStyle(container);
+      const contentRight = rect.right - (parseFloat(style.paddingRight) || 0);
+      return toc.getBoundingClientRect().left < contentRight + 8;
+    };
+    let canHide = false;
+    let hideTimer = 0;
+    const hideWhileScrolling = () => {
+      if (hideTimer === 0) {
+        canHide = overlapsContent();
+        if (!canHide) toc.classList.remove("is-scrolling");
+      }
+      if (!canHide) return;
+      toc.classList.add("is-scrolling");
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => {
+        hideTimer = 0;
+        toc.classList.remove("is-scrolling");
+      }, 180);
+    };
+    window.addEventListener("scroll", hideWhileScrolling, { passive: true });
+    window.addEventListener("resize", () => {
+      if (!overlapsContent()) toc.classList.remove("is-scrolling");
+    });
+
     links.forEach((link) => {
       link.addEventListener("click", () => {
         toc.open = false;

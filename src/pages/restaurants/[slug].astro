@@ -131,7 +131,7 @@ const sections = [
   gallery.length > 0 && { id: "gallery-title", label: "环境" },
   dishes.length > 0 && { id: "dishes-title", label: "推荐菜" },
   (menu.length > 0 || order) && { id: "menu-title", label: "菜单" },
-  hasBody && { id: "notes-title", label: "备注" },
+  hasBody && { id: "notes-title", label: "须知" },
   { id: "share-title", label: "分享" },
 ].filter(Boolean) as { id: string; label: string }[];
 const step = (label: string) =>
@@ -156,6 +156,8 @@ const menuGroups = menuLarge.map((group, groupIndex) => {
 
 const priceText = priceLabel(shop);
 const billsAverage = averagePerPerson(bills);
+// 「人均」标签下不再重复写「人均」，只留数值
+const priceMeta = billsAverage ? `约 ¥${billsAverage}` : priceText;
 const escapeHtml = (value: string): string =>
   value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] ?? char);
 
@@ -235,7 +237,7 @@ const structuredData = {
         <dl class="shop-meta">
           <div>
             <dt class="label-eyebrow">人均</dt>
-            <dd>{priceText}</dd>
+            <dd>{priceMeta}</dd>
           </div>
           <div>
             <dt class="label-eyebrow">距离</dt>
@@ -247,7 +249,29 @@ const structuredData = {
           </div>
           <div>
             <dt class="label-eyebrow">地址</dt>
-            <dd>{address}</dd>
+            <dd>
+              <button
+                type="button"
+                class="addr-trigger"
+                data-addr-map
+                data-addr-slug={shop.id}
+                data-addr-name={name}
+                aria-controls={`addr-map-${shop.id}`}
+                aria-expanded="false"
+              >
+                <span>{address}</span>
+                <svg class="addr-trigger__pin" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+                  <circle cx="12" cy="10" r="2.4" fill="currentColor"></circle>
+                </svg>
+              </button>
+              <span class="addr-map" id={`addr-map-${shop.id}`} hidden>
+                <span class="addr-map__canvas" data-addr-map-canvas>地图加载中…</span>
+                <span class="addr-map__foot">
+                  底图 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a> 贡献者
+                </span>
+              </span>
+            </dd>
           </div>
         </dl>
 
@@ -276,41 +300,36 @@ const structuredData = {
                 </span>
                 <span class="bill-block__chev"><Icon name="chevron" size={13} /></span>
               </summary>
-              <table class="bill-table">
-                <thead>
-                  <tr>
-                    <th scope="col">人数</th>
-                    <th scope="col">菜品</th>
-                    <th scope="col">金额</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {bills.map((record, index) => (
-                    <tr>
-                      <td>{record.people} 人</td>
-                      <td>
-                        <span class="bill-dish">
-                          <button
-                            type="button"
-                            class="bill-dish__button"
-                            aria-controls={`bill-${shop.id}-${index}`}
-                            aria-expanded="false"
-                          >
-                            {billComposition(record)}
-                          </button>
-                          <span class="bill-dish__popover" id={`bill-${shop.id}-${index}`} hidden>
-                            {billDishList(record)}
+              <div class="bill-block__body">
+                <table class="bill-table" aria-label="消费记录：人数、菜品与金额">
+                  <tbody>
+                    {bills.map((record, index) => (
+                      <tr>
+                        <td>{record.people} 人</td>
+                        <td>
+                          <span class="bill-dish">
+                            <button
+                              type="button"
+                              class="bill-dish__button"
+                              aria-controls={`bill-${shop.id}-${index}`}
+                              aria-expanded="false"
+                            >
+                              {billComposition(record)}
+                            </button>
+                            <span class="bill-dish__popover" id={`bill-${shop.id}-${index}`} hidden>
+                              {billDishList(record)}
+                            </span>
                           </span>
-                        </span>
-                      </td>
-                      <td class="bill-amount">
-                        ¥{record.total}
-                        <span class="bill-amount__per">人均 ¥{billPerPerson(record)}</span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                        </td>
+                        <td class="bill-amount">
+                          ¥{record.total}
+                          <span class="bill-amount__per">人均 ¥{billPerPerson(record)}</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </details>
           )
         }
@@ -612,7 +631,7 @@ const structuredData = {
           hasBody && (
             <section class="shop-section" aria-labelledby="notes-title">
               <div class="shop-section__head">
-                <p class="label-eyebrow">{step("备注")} — 备注</p>
+                <p class="label-eyebrow">{step("须知")} — 须知</p>
                 <h2 id="notes-title" class="display">去之前知道这些</h2>
               </div>
               <div class="prose">
@@ -853,6 +872,220 @@ const structuredData = {
     })();
   </script>
 
+  <script is:inline>
+    // 折叠块（消费记录、菜单分组）展开后表头吸顶；只在点表头时按像素展开/收起，
+    // 收起时把页面顺回表头，避免原生 details 一下子抽掉高度导致滚动位置瞬移。
+    (() => {
+      const header = document.querySelector(".site-header");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const root = document.documentElement;
+
+      // 没有菜单分组的店也要拿到真实横幅高度，吸顶位置才不会藏到导航下面
+      const syncHeaderHeight = () => {
+        if (header) {
+          root.style.setProperty("--site-header-height", `${header.getBoundingClientRect().height}px`);
+        }
+      };
+      syncHeaderHeight();
+      window.addEventListener("resize", syncHeaderHeight);
+
+      const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+      const DURATION = 300;
+
+      // 同时收起/展开多个折叠块时，滚动锁按引用计数恢复
+      let lockCount = 0;
+      let savedBehavior = "";
+      let savedAnchor = "";
+      const lockScroll = () => {
+        if (lockCount === 0) {
+          savedBehavior = root.style.scrollBehavior;
+          savedAnchor = root.style.getPropertyValue("overflow-anchor");
+          root.style.scrollBehavior = "auto";
+          root.style.setProperty("overflow-anchor", "none");
+        }
+        lockCount++;
+      };
+      const unlockScroll = () => {
+        if (lockCount === 0) return;
+        lockCount--;
+        if (lockCount > 0) return;
+        root.style.scrollBehavior = savedBehavior;
+        if (savedAnchor) root.style.setProperty("overflow-anchor", savedAnchor);
+        else root.style.removeProperty("overflow-anchor");
+      };
+
+      const animate = (duration, ease, onFrame) =>
+        new Promise((resolve) => {
+          const start = performance.now();
+          const step = (now) => {
+            const p = Math.min(1, (now - start) / duration);
+            onFrame(ease(p), p);
+            if (p < 1) requestAnimationFrame(step);
+            else resolve();
+          };
+          requestAnimationFrame(step);
+        });
+
+      const setup = (block, body, options) => {
+        if (!(block instanceof HTMLDetailsElement)) return;
+        const head = block.querySelector(":scope > summary");
+        if (!(head instanceof HTMLElement) || !(body instanceof HTMLElement)) return;
+
+        let animating = false;
+
+        const stickyTop = () => {
+          const value = parseFloat(getComputedStyle(head).top);
+          return Number.isFinite(value) ? value : 0;
+        };
+
+        // 吸顶中的表头，getBoundingClientRect 是带位移的；这里要的是版面位置。
+        const layoutTop = () => {
+          const prev = head.style.position;
+          head.style.position = "static";
+          const top = block.getBoundingClientRect().top + window.scrollY;
+          head.style.position = prev;
+          return top;
+        };
+
+        const clearBodyStyle = () => {
+          body.style.height = "";
+          body.style.paddingTop = "";
+          body.style.paddingBottom = "";
+        };
+
+        const measureBody = () => {
+          clearBodyStyle();
+          const rect = body.getBoundingClientRect();
+          const style = getComputedStyle(body);
+          return {
+            height: rect.height,
+            padTop: parseFloat(style.paddingTop) || 0,
+            padBottom: parseFloat(style.paddingBottom) || 0,
+          };
+        };
+
+        // 内边距要跟着一起收：border-box 下只收 height，最少还会剩 padding 的高度，
+        // 最后一帧关掉 details 时那截高度会瞬间消失，看起来就是一次跳变。
+        const setBodyFraction = (metrics, fraction) => {
+          const f = Math.max(0, Math.min(1, fraction));
+          body.style.height = `${Math.round(metrics.height * f)}px`;
+          body.style.paddingTop = `${Math.round(metrics.padTop * f)}px`;
+          body.style.paddingBottom = `${Math.round(metrics.padBottom * f)}px`;
+        };
+
+        const open = async () => {
+          animating = true;
+          block.open = true;
+          const metrics = measureBody();
+          setBodyFraction(metrics, 0);
+          void body.offsetHeight;
+          const startY = window.scrollY;
+          // 表头被顶部导航压住（或已经在吸顶位）时，先把它顺到吸顶线上，
+          // 否则吸顶位移会让展开的第一行被表头盖住。
+          const targetY = Math.round(Math.max(0, layoutTop() - stickyTop()));
+          const needScroll = targetY < startY;
+          if (needScroll) lockScroll();
+
+          if (reduced.matches || !metrics.height) {
+            clearBodyStyle();
+            if (needScroll) {
+              window.scrollTo(0, targetY);
+              unlockScroll();
+            }
+            animating = false;
+            return;
+          }
+
+          await animate(DURATION, easeOut, (e) => {
+            setBodyFraction(metrics, e);
+            if (needScroll) window.scrollTo(0, startY + (targetY - startY) * e);
+          });
+          clearBodyStyle();
+          if (needScroll) {
+            window.scrollTo(0, targetY);
+            unlockScroll();
+          }
+          animating = false;
+        };
+
+        const close = async () => {
+          if (!block.open || animating) return;
+          animating = true;
+          if (options?.onClose) options.onClose();
+          const metrics = measureBody();
+          const startHeight = metrics.height;
+          const startY = window.scrollY;
+          const sticky = stickyTop();
+          const layout = layoutTop();
+          const dpr = window.devicePixelRatio || 1;
+          // 滚动位置在设备像素网格上取整：让收起后表头的自然位置和吸顶位置
+          // 落在同一个设备像素里。不要再额外加 transform 做亚像素补偿，
+          // 那会把 1px 的顶边线糊开/错开一个像素。
+          const goalDeviceY = Math.round(layout * dpr) - Math.round(sticky * dpr);
+          const rawGoalY = Math.max(0, goalDeviceY / dpr);
+          const goalY = rawGoalY < startY ? rawGoalY : startY;
+          const distance = startY - goalY;
+          const duration = Math.min(
+            650,
+            Math.max(DURATION, Math.max(startHeight, distance) * 0.45),
+          );
+          if (distance > 0) lockScroll();
+
+          const finish = () => {
+            clearBodyStyle();
+            block.open = false;
+            if (distance > 0) {
+              window.scrollTo(0, goalY);
+              unlockScroll();
+            }
+            animating = false;
+          };
+
+          if (reduced.matches || !startHeight) {
+            finish();
+            return;
+          }
+
+          await animate(duration, easeInOut, (e) => {
+            setBodyFraction(metrics, 1 - e);
+            if (distance > 0) {
+              const max = root.scrollHeight - window.innerHeight;
+              const y = Math.min(goalY + distance * (1 - e), Math.max(0, max));
+              window.scrollTo(0, y);
+            }
+          });
+          finish();
+        };
+
+        head.addEventListener("click", (event) => {
+          if (options?.ignore && event.target.closest(options.ignore)) return;
+          event.preventDefault();
+          if (animating) return;
+          if (block.open) close();
+          else open();
+        });
+      };
+
+      document.querySelectorAll(".bill-block").forEach((block) => {
+        setup(block, block.querySelector(".bill-block__body"), {
+          ignore: ".bill-help__btn",
+          onClose: () => {
+            block.querySelectorAll(".bill-dish__button[aria-expanded='true']").forEach((button) => {
+              const pop = document.getElementById(button.getAttribute("aria-controls") || "");
+              if (pop) pop.hidden = true;
+              button.setAttribute("aria-expanded", "false");
+            });
+          },
+        });
+      });
+
+      document.querySelectorAll(".menu-acc").forEach((block) => {
+        setup(block, block.querySelector(".menu-acc__body"));
+      });
+    })();
+  </script>
+
   <script>
     document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((gallery) => {
       if (gallery.dataset.ready === "1") return;
@@ -1073,14 +1306,13 @@ const structuredData = {
   </script>
 
   <script>
-    // 收起菜单分组时，把该组表头带回顶部导航下方，避免页面停在展开内容的深处。
+    // 菜单分组的表头吸顶高度：展开/收起的顺滑动画在页面底部的公共脚本里。
     (() => {
       const groups = [...document.querySelectorAll<HTMLDetailsElement>(".menu-acc")];
       if (!groups.length) return;
 
       const header = document.querySelector<HTMLElement>(".site-header");
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const gap = 10;
       const canPopover = typeof HTMLElement.prototype.showPopover === "function";
 
       // 菜单分组头吸顶时也要让开顶部横幅，不能藏在它下面
@@ -1100,33 +1332,6 @@ const structuredData = {
         new ResizeObserver(syncStickyHeights).observe(header);
       }
       document.fonts?.ready.then(syncStickyHeights);
-
-      groups.forEach((group) => {
-        group.addEventListener("toggle", () => {
-          if (group.open) return;
-          // 等折叠后的布局落定再看表头位置，避免被浏览器的滚动锚定拉回去
-          requestAnimationFrame(() => {
-            const headerHeight = header?.getBoundingClientRect().height ?? 0;
-            const summary = group.querySelector<HTMLElement>("summary");
-            const rect = summary?.getBoundingClientRect();
-
-            // 表头已经完整落在横幅下方的屏幕内，就保持原位，不强制跳转
-            if (
-              rect &&
-              rect.top >= headerHeight - 1 &&
-              rect.bottom <= window.innerHeight + 1
-            ) {
-              return;
-            }
-
-            const top = group.getBoundingClientRect().top + window.scrollY - headerHeight - gap;
-            window.scrollTo({
-              top: Math.max(0, top),
-              behavior: reduced.matches ? "auto" : "smooth",
-            });
-          });
-        });
-      });
 
       const clearTarget = () => {
         document.querySelectorAll(".menu-item.is-target").forEach((row) => row.classList.remove("is-target"));
@@ -1301,6 +1506,121 @@ const structuredData = {
       window.addEventListener("resize", repositionNotePopovers);
       window.addEventListener("scroll", () => requestAnimationFrame(repositionNotePopovers), {
         passive: true,
+      });
+    })();
+  </script>
+  <script>
+    // 地址旁的小地图：点地址弹出，底图复用学院周边的离线 SVG（只在首次打开时加载）
+    (() => {
+      const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-addr-map]"));
+      if (!buttons.length) return;
+      const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+      let mapPromise: Promise<SVGSVGElement | null> | null = null;
+      const loadMap = () => {
+        if (!mapPromise) {
+          mapPromise = fetch(`${base}/map/neighbourhood.svg`, { credentials: "same-origin" })
+            .then((res) => (res.ok ? res.text() : Promise.reject(new Error(String(res.status)))))
+            .then((markup) => {
+              const holder = document.createElement("div");
+              holder.innerHTML = markup.replaceAll("{{base}}", `${base}/`);
+              return holder.querySelector<SVGSVGElement>("svg");
+            })
+            .catch(() => null);
+        }
+        return mapPromise;
+      };
+
+      buttons.forEach((button) => {
+        const pop = document.getElementById(button.getAttribute("aria-controls") ?? "");
+        if (!pop) return;
+        const canvas = pop.querySelector<HTMLElement>("[data-addr-map-canvas]");
+        const slug = button.dataset.addrSlug ?? "";
+        const shopName = button.dataset.addrName ?? "";
+        let loaded = false;
+
+        const place = () => {
+          const margin = 12;
+          const rect = button.getBoundingClientRect();
+          const box = pop.getBoundingClientRect();
+          let left = Math.min(rect.left, window.innerWidth - margin - box.width);
+          if (left < margin) left = margin;
+          let top = rect.bottom + 10;
+          if (top + box.height > window.innerHeight - margin) top = rect.top - box.height - 10;
+          if (top < margin) top = margin;
+          pop.style.left = `${Math.round(left)}px`;
+          pop.style.top = `${Math.round(top)}px`;
+        };
+
+        const close = () => {
+          pop.hidden = true;
+          button.setAttribute("aria-expanded", "false");
+        };
+
+        const open = async () => {
+          pop.hidden = false;
+          place();
+          button.setAttribute("aria-expanded", "true");
+          if (loaded) return;
+          loaded = true;
+          const svg = await loadMap();
+          if (!svg || !canvas) {
+            if (canvas) {
+              canvas.style.padding = "0.75rem";
+              canvas.textContent = "地图没加载出来，稍后再试";
+            }
+            return;
+          }
+          svg.removeAttribute("width");
+          svg.removeAttribute("height");
+          svg.setAttribute("role", "img");
+          svg.setAttribute("aria-label", `${shopName}的位置地图`);
+          // 只保留当前店：其它店名（连引线）和其它图钉都去掉，密集处也能一眼认出
+          svg.querySelector(".map-shopnames")?.remove();
+          svg.querySelectorAll(".map-pin").forEach((pin) => {
+            if (pin.getAttribute("data-map-slug") !== slug) pin.remove();
+          });
+          const box = svg.viewBox?.baseVal;
+          const width = box?.width || 1200;
+          const height = box?.height || 1962;
+          const pin = svg.querySelector<SVGElement>(
+            `.map-pin[data-map-slug="${CSS.escape(slug)}"]`,
+          );
+          const circle = pin?.querySelector<SVGCircleElement>("circle");
+          const cx = Number(circle?.getAttribute("cx") ?? width / 2);
+          const cy = Number(circle?.getAttribute("cy") ?? height / 2);
+          if (pin) pin.classList.add("is-current");
+          const cropW = 460;
+          const cropH = 345;
+          const x = Math.min(Math.max(cx - cropW / 2, 0), Math.max(0, width - cropW));
+          const y = Math.min(Math.max(cy + 14 - cropH / 2, 0), Math.max(0, height - cropH));
+          svg.setAttribute("viewBox", `${x} ${y} ${cropW} ${cropH}`);
+          svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+          canvas.replaceChildren(svg);
+          if (!pop.hidden) place();
+        };
+
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          if (pop.hidden) open();
+          else close();
+        });
+        document.addEventListener("click", (event) => {
+          if (pop.hidden) return;
+          if (button.contains(event.target as Node) || pop.contains(event.target as Node)) return;
+          close();
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !pop.hidden) close();
+        });
+        const reposition = () => {
+          if (pop.hidden) return;
+          const rect = button.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) close();
+          else place();
+        };
+        window.addEventListener("resize", reposition);
+        window.addEventListener("scroll", () => requestAnimationFrame(reposition), { passive: true });
       });
     })();
   </script>

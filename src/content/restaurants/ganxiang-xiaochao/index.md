@@ -1,8 +1,8 @@
 ---
 name: 赣湘小炒
 added: "2026-12-13"
-updated: "2026-12-14"
-updateNote: "补了一桌 4 人消费记录和六道菜照片，并注明辣度可选。"
+updated: "2026-12-16"
+updateNote: "修正尖椒牛肉的辣度描述。"
 cuisine: 湘菜、赣菜
 dining: both
 walkMinutes: 18
@@ -116,7 +116,7 @@ menu:
       - name: 尖椒牛肉
         price: ¥35
         image: ./jianjiao-niurou.webp
-        note: 牛肉片和尖椒大火爆炒，牛肉嫩，辣味直接。
+        note: 牛肉片和尖椒大火爆炒，牛肉嫩，辣味适中。
       - { name: 辣子鸡, price: ¥30 }
       - { name: 土豆牛肉, price: ¥30 }
       - { name: 酸辣鸡尖, price: ¥30 }

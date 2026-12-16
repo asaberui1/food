@@ -1,26 +1,92 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
-import { withBase } from "../lib/urls";
+import ShopCard from "../components/ShopCard.astro";
 import Icon from "../components/Icon.astro";
+import { withBase } from "../lib/urls";
+
+const all = await getCollection("restaurants");
 ---
 
 <BaseLayout title="页面不存在" description="这个地址没有对应的页面。" enableReveal={false}>
   <Nav />
 
-  <main id="main" class="container page-head">
-    <div class="page-head__inner">
-      <p class="label-eyebrow">404</p>
-      <h1 class="page-title display">这条街没有这家店</h1>
-      <p class="page-lead">地址可能拼错了，或者店已经搬走了。要不回列表里再看看？</p>
-      <p style="margin-top: 1.5rem;">
-        <a class="button-link" href={withBase("/restaurants/")}>
-          回到全部餐馆 <Icon name="arrow-right" />
-        </a>
-      </p>
+  <main id="main" class="page-head nf-head">
+    <div class="container">
+      <div class="page-head__inner">
+        <p class="label-eyebrow">404</p>
+        <h1 class="page-title display">这条街没有这家店</h1>
+        <p class="page-lead">地址可能拼错了，或者店已经搬走了。要不回列表里再看看？</p>
+        <div class="nf-actions">
+          <a class="button-link" href={withBase("/restaurants/")}>
+            回到全部餐馆 <Icon name="arrow-right" />
+          </a>
+        </div>
+      </div>
     </div>
   </main>
 
+  {
+    all.length > 0 && (
+      <section class="section nf-picks" aria-labelledby="nf-picks-title">
+        <div class="container">
+          <div class="shop-section__head">
+            <p class="label-eyebrow">或者</p>
+            <h2 id="nf-picks-title" class="display">
+              随便看看这三家
+            </h2>
+          </div>
+          <div class="shop-grid">
+            {all.map((shop) => (
+              <div data-nf-pick hidden>
+                <ShopCard shop={shop} headingLevel={3} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <Footer />
+
+  <script is:inline>
+    // 每次刷新随机展示三家，不用重新构建
+    (() => {
+      const items = Array.from(document.querySelectorAll("[data-nf-pick]"));
+      if (!items.length) return;
+      const picked = items
+        .map((el) => ({ el, order: Math.random() }))
+        .sort((a, b) => a.order - b.order)
+        .slice(0, 3);
+      const shown = new Set(picked.map((item) => item.el));
+      items.forEach((el) => {
+        el.hidden = !shown.has(el);
+      });
+    })();
+  </script>
+
+  <style is:global>
+    .nf-head {
+      padding-bottom: 0;
+    }
+    .nf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      margin-top: 1.5rem;
+    }
+    .nf-actions .button-link {
+      min-height: 2.75rem;
+    }
+    .nf-picks {
+      padding-top: clamp(2rem, 4vw, 3rem);
+    }
+    .nf-picks .shop-section__head {
+      margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+    }
+  </style>
 </BaseLayout>

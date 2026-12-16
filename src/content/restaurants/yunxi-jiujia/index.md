@@ -1,12 +1,12 @@
 ---
 name: 云西酒家
 added: "2026-11-17"
-updated: "2026-12-14"
-updateNote: "按新菜单补冷菜、炒菜、素菜和汤类，并调整主食价格。"
+updated: "2026-12-16"
+updateNote: "补了一桌 9 人消费记录和九道菜照片。"
 cuisine: 本帮菜
 dining: group
 walkMinutes: 15
-address: 建华路 38 号，菜市场后面的弄堂里
+address: 建华路 38 号
 summary: 藏在弄堂里的传统口味本帮菜餐厅，适合一家人或一群朋友坐下来慢慢吃。
 cover: ./door.webp
 gallery:
@@ -43,11 +43,18 @@ bills:
   - people: 5
     dishes: [臭桂鱼, 炒时件, 辣子鸡丁, 酸辣汤, 酒香草头, 白切草鸡, 五香烤子鱼, 香菜拌素鸡, 椒盐咸蹄, 椒盐排条]
     total: 410
+  - people: 9
+    dishes: [酸辣蕨根粉, 卤水拼盘, 猪肉香肠, 咸菜目鱼, 韭黄干丝肉丝, 盐焗南瓜, 葱姜蛏子, 丁汤脆三丝, 香菇青菜, 五香烤子鱼, 臭桂鱼, 草头圈子, 椒盐扇子骨, 春卷（10个）]
+    total: 640
+
 menu:
   - title: 冷菜
     items:
       - { name: 白切圈子, price: ¥68 }
-      - { name: 卤水拼盘, price: ¥68 }
+      - name: 卤水拼盘
+        price: ¥68
+        image: ./lushui-pinpan.webp
+        note: 卤的牛舌、金钱肚、猪耳、鸡翅和两个卤蛋拼成一盘，浸在卤汁里，卤香偏浓。
       - { name: 卤水金钱肚, price: ¥42 }
       - { name: 白切草鸡, price: ¥32 }
       - name: 无为卤鹅
@@ -61,7 +68,10 @@ menu:
       - { name: 本帮熏鱼, price: ¥28 }
       - { name: 糖醋小排, price: ¥36 }
       - { name: 五香酱牛肉, price: ¥42 }
-      - { name: 猪肉香肠, price: ¥28 }
+      - name: 猪肉香肠
+        price: ¥28
+        image: ./zhurou-xiangchang.webp
+        note: 猪肉香肠切薄片，肥瘦相间，咸鲜里带一点回甜。
       - name: 糟香门腔
         price: ¥28
         image: ./zaoxiang-menqiang.webp
@@ -79,7 +89,10 @@ menu:
         price: ¥16
         image: ./xiangcai-suji.webp
         note: 香菜和小块素鸡用植物油拌匀，味道偏清淡。
-      - { name: 酸辣蕨根粉, price: ¥16 }
+      - name: 酸辣蕨根粉
+        price: ¥16
+        image: ./suanla-juegenfen.webp
+        note: 蕨根粉滑韧，拌了酸辣汁，撒花生碎、葱花
       - { name: 酱黄瓜, price: ¥16 }
       - { name: 四喜烤夫, price: ¥18 }
       - name: 时蔬色拉
@@ -136,13 +149,19 @@ menu:
         image: ./chou-guiyu.webp
         note: 徽州臭鳜鱼做法，蒜瓣肉紧实，但闻着并不臭、酱香浓郁；要吃臭鳜鱼的话，这家性价比是附近最高的。
       - { name: 芹菜炒小鲍鱼, price: ¥78 }
-      - { name: 丁汤脆三丝, price: ¥58 }
+      - name: 丁汤脆三丝
+        price: ¥58
+        image: ./dingtang-cuisansi.webp
+        note: 海蜇片、千层肚和莴笋丝用上汤的手法烹制，口感脆爽，汤汁清甜。
       - { name: 红烧肉, price: ¥48 }
       - { name: 特色蒜香骨, price: ¥10 }
       - { name: 金汤肥牛, price: ¥58 }
       - { name: 水晶虾仁, price: ¥98 }
       - { name: 葱姜腰蛤, price: ¥48 }
-      - { name: 葱姜蛏子, price: ¥45 }
+      - name: 葱姜蛏子
+        price: ¥45
+        image: ./congjiang-chengzi.webp
+        note: 蛏子加葱段、姜片爆炒，蛏子很肥厚，鲜味足。
       - { name: 毛血旺, price: ¥48 }
       - name: 椒盐咸蹄
         price: ¥88
@@ -175,7 +194,10 @@ menu:
     items:
       - { name: 羊蝎子, price: ¥88 }
       - { name: 牛蝎子, price: ¥78 }
-      - { name: 咸菜目鱼, price: ¥58 }
+      - name: 咸菜目鱼
+        price: ¥58
+        image: ./xiancai-muyu.webp
+        note: 墨鱼切花刀和略微腌制的雪里蕻一起炒，目鱼肉厚、口感弹，雪里蕻空口吃也不咸。
       - name: 响油鳝丝
         price: ¥88
         image: ./xiangyou-shansi.webp
@@ -221,7 +243,10 @@ menu:
       - { name: 红烧牛腩煲, price: ¥68 }
       - { name: 牛腩粉丝煲, price: ¥30 }
       - { name: 肉沫粉丝煲, price: ¥18 }
-      - { name: 盐焗南瓜, price: ¥26 }
+      - name: 盐焗南瓜
+        price: ¥26
+        image: ./yanju-nangua.webp
+        note: 南瓜连皮切块焗熟，口感甜糯带一点咸味；工艺菜，出品时间较长，但高峰期厨师忙不过来容易烤焦。
       - name: 咸肉炖老豆腐
         price: ¥32
         image: ./xianrou-doufu.webp
@@ -237,7 +262,10 @@ menu:
       - { name: 干锅花菜, price: ¥26 }
       - { name: 鱼香肉丝, price: ¥30 }
       - { name: 青椒肉丝, price: ¥25 }
-      - { name: 韭黄干丝肉丝, price: ¥25 }
+      - name: 韭黄干丝肉丝
+        price: ¥25
+        image: ./jiuhuang-gansi-rousi.webp
+        note: 韭黄、豆腐干丝和肉丝一起快炒，韭黄嫩、干丝吸味，清爽下饭。
       - { name: 家乡咸肉蒸百叶, price: ¥38 }
       - { name: 咸肉蒸娃娃菜, price: ¥35 }
       - { name: 芹菜肉丝, price: ¥25 }
@@ -272,7 +300,10 @@ menu:
       - { name: 特色面筋, price: ¥22 }
       - { name: 蚝油双菇, price: ¥25 }
       - { name: 香脆玉米烙, price: ¥20 }
-      - { name: 香菇青菜, price: ¥20 }
+      - name: 香菇青菜
+        price: ¥20
+        image: ./xianggu-qingcai.webp
+        note: 香菇和青菜一起烧，香菇厚实，青菜吸了汤汁，口味清淡。
       - { name: 油焖茄子, price: ¥18 }
       - { name: 剁椒臭豆腐, price: ¥20 }
       - { name: 土豆刀豆, price: ¥20 }

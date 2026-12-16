@@ -1,8 +1,8 @@
 ---
 name: 成都鱼庄·石锅烤鱼·地道川菜
 added: "2026-11-23"
-updated: "2026-12-05"
-updateNote: "补了 11 月 5 人一桌的消费记录和六道菜照片。"
+updated: "2026-12-16"
+updateNote: "补了一桌 5 人消费记录和七道菜照片，并调整推荐菜顺序。"
 cuisine: 川菜、本帮菜
 dining: group
 walkMinutes: 16
@@ -22,6 +22,8 @@ dishes:
     image: ./zai-jiang-xiaochaoji.webp
   - name: 新式小炒肉
     image: ./xinshi-xiaochaorou.webp
+  - name: 自贡韭黄干丝肉丝
+    image: ./zigong-jiuhuang-gansi-rousi.webp
   - name: 炝炒蓬蒿菜
     image: ./qiangchao-penghaocai.webp
 bills:
@@ -31,6 +33,10 @@ bills:
   - people: 5
     dishes: [酸辣蕨根粉, 香酥卤鸭（半只）, 香辣花蛤, 回锅肉, 炝炒蓬蒿菜, 韭黄炒肉丝, 烤黑鱼（双椒）]
     total: 276
+  - people: 5
+    dishes: [张飞牛肉, 红油手撕鸡, 攸县香干, 香辣蛏子, 自贡鲜锅兔, 自贡韭黄干丝肉丝, 炝炒上海青, 酒酿圆子]
+    total: 284
+
 order:
   url: https://qrcode.dianping.com/14/27YoWQjkjcz
   qr: ./order-qr.png
@@ -59,7 +65,10 @@ menu:
   - title: 精美凉菜
     items:
       - { name: 本帮酱鸭, price: ¥38 }
-      - { name: 手撕鸡, price: ¥43 }
+      - name: 红油手撕鸡
+        price: ¥43
+        image: ./hongyou-shousiji.webp
+        note: 鸡胸肉撕成丝，淋红油、撒芝麻和葱花，鸡肉嫩，红油香而不燥。
       - { name: 麻辣土鸡爪, price: ¥46 }
       - { name: 夫妻肺片, price: ¥46 }
       - { name: 蔬菜色拉, price: ¥22 }
@@ -76,7 +85,10 @@ menu:
       - { name: 长生果毛豆双拼, price: ¥19 }
       - { name: 四川冰粉, price: ¥6 }
       - { name: 拍黄瓜, price: ¥16 }
-      - { name: 张飞牛肉, price: ¥46 }
+      - name: 张飞牛肉
+        price: ¥46
+        image: ./zhangfei-niurou.webp
+        note: 牛肉切片拌红油，撒芝麻、花生碎和香菜，肉质紧实有嚼头。
       - { name: 酱萝卜, price: ¥22 }
       - name: 酸辣蕨根粉
         price: ¥18
@@ -119,7 +131,10 @@ menu:
       - { name: 自贡农家桂鱼, price: ¥79/斤 }
       - { name: 秘制石锅黑鱼, price: ¥99 }
       - { name: 秘制石锅鲶鱼, price: ¥99 }
-      - { name: 自贡鲜锅兔, price: ¥62 }
+      - name: 自贡鲜锅兔
+        price: ¥62
+        image: ./zigong-xianguotu.webp
+        note: 兔肉块在红汤里煮，汤面铺满青红椒和香菜，兔肉嫩，鲜辣味重。
       - { name: 姜辣凤爪, price: ¥62/85 }
       - { name: 秘制元宝虾, price: ¥62 }
       - { name: 德国香蹄膀, price: ¥88 }
@@ -156,7 +171,9 @@ menu:
       - { name: 茄角相恋, price: ¥28 }
       - { name: 蒜泥青菜, price: ¥22 }
       - { name: 清炒青菜, price: ¥22 }
-      - { name: 炝炒青菜, price: ¥22 }
+      - name: 炝炒上海青
+        price: ¥22
+        note: 上海青大火快炒，蒜片和干辣椒炝锅，菜梗脆嫩，带炝锅香。
       - { name: 香菇菜心, price: ¥22 }
       - { name: 毛豆炒仔鸡, price: ¥53 }
       - { name: 牛腩萝卜鲜蔬锅, price: ¥49 }
@@ -186,7 +203,10 @@ menu:
       - { name: 炝炒荷兰豆, price: ¥32 }
       - { name: 火爆双脆, price: ¥68 }
       - { name: 自贡韭黄炒蛋, price: ¥28 }
-      - { name: 自贡韭黄干丝肉丝, price: ¥32 }
+      - name: 自贡韭黄干丝肉丝
+        price: ¥32
+        image: ./zigong-jiuhuang-gansi-rousi.webp
+        note: 韭黄、干丝和肉丝一起快炒，韭黄嫩、干丝入味，咸鲜下饭。
       - name: 韭黄炒肉丝
         price: ¥32
         image: ./jiuhuang-rousi.webp
@@ -224,7 +244,10 @@ menu:
       - { name: 火爆腰花, price: ¥53 }
       - { name: 酱爆腰花, price: ¥53 }
       - { name: 生爆肥肠, price: ¥58 }
-      - { name: 攸县香干, price: ¥26 }
+      - name: 攸县香干
+        price: ¥26
+        image: ./youxian-xianggan.webp
+        note: 香干切片和蒜苗、干辣椒一起炒，咸鲜风味。
       - { name: 重庆烤羊排, price: ¥89/128 }
       - { name: 川东土腊肉, price: ¥42 }
       - name: 回锅肉
@@ -255,7 +278,10 @@ menu:
     items:
       - { name: 南瓜饼, price: ¥22 }
       - { name: 玉米烙, price: ¥26 }
-      - { name: 酒酿圆子, price: ¥26 }
+      - name: 酒酿圆子
+        price: ¥26
+        image: ./jiuniang-yuanzi.webp
+        note: 酒酿汤里煮小圆子，加枸杞，甜香带酒味，圆子软糯。
       - { name: 黑糖糍粑, price: ¥28 }
       - { name: 红糖发糕, price: ¥23 }
       - { name: 三丝春卷, price: ¥18 }
@@ -308,7 +334,10 @@ menu:
       - { name: 蒜泥小鲍鱼, price: ¥20 }
       - { name: 豆豉小鲍鱼, price: ¥20 }
       - { name: 葱姜蛏子, price: ¥38 }
-      - { name: 香辣蛏子, price: ¥38 }
+      - name: 香辣蛏子
+        price: ¥38
+        image: ./xiangla-chengzi.webp
+        note: 蛏子加干辣椒、花椒和葱段爆炒，酱香微辣。
       - { name: 葱姜花蛤, price: ¥28 }
       - name: 香辣花蛤
         price: ¥28

@@ -6,7 +6,7 @@ updateNote: "补了 3 人一桌的消费记录和煎炒豆腐、韭菜炒干虾�
 cuisine: 鲁菜
 dining: group
 far: true
-address: 景联路 257 号 243 室
+address: 景联路 257 号
 summary: 景联路上的鲁菜馆，做山东家常菜和滕州菜煎饼，适合几个人点一桌。
 cover: ./door.webp
 gallery:

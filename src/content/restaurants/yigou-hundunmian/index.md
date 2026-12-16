@@ -6,7 +6,7 @@ updateNote: "按反馈修订了部分菜品说明。"
 cuisine: 面食
 dining: single
 walkMinutes: 16
-address: 华发路 31 号，明丰新纪苑底商
+address: 华发路 31 号
 summary: 面、盖浇饭、馄饨、炒饭、酸辣粉都有，一个人吃刚好，丰俭由人。
 cover: ./door.webp
 gallery:

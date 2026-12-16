@@ -1,8 +1,8 @@
 ---
 name: 华泾家常菜
 added: "2026-11-17"
-updated: "2026-12-09"
-updateNote: "补了 5 人一桌的消费记录和蒜苗肉丝、爆炒牛肉、清炒玉米三道菜照片。"
+updated: "2026-12-16"
+updateNote: "补了回锅肉饭、酱爆猪肝饭两张盖浇饭照片。"
 cuisine: 本帮菜
 dining: both
 walkMinutes: 18
@@ -366,9 +366,15 @@ menu:
       - { name: 宫爆鸡丁饭, price: ¥16 }
       - { name: 鱼香肉丝饭, price: ¥16 }
       - { name: 干丝肉丝饭, price: ¥16 }
-      - { name: 回锅肉饭, price: ¥16 }
+      - name: 回锅肉饭
+        price: ¥16
+        image: ./huiguorou-fan.webp
+        note: 回锅肉片和莲花白一起炒，酱汁咸甜。
       - { name: 辣子鸡丁饭, price: ¥16 }
-      - { name: 酱爆猪肝饭, price: ¥16 }
+      - name: 酱爆猪肝饭
+        price: ¥16
+        image: ./jiangbao-zhugan-fan.webp
+        note: 猪肝切片和青椒勾芡炒，酱汁偏浓。
       - { name: 麻辣豆腐饭, price: ¥15 }
       - name: 蚝油牛肉饭
         price: ¥16

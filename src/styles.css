@@ -23,6 +23,8 @@
 
   --container: 80rem;
   --gutter: clamp(1.5rem, 3vw, 2.5rem);
+  /* 没有脚本时吸顶位置也用接近导航真实高度的值；脚本运行后会写入精确像素 */
+  --site-header-height: 5.725rem;
   --grad-vignette: radial-gradient(
     120% 80% at 50% 0%,
     transparent 0%,
@@ -404,6 +406,7 @@ body:has(.shop-toc) .site-footer{
 }.reveal-ready .reveal.is-visible{
   opacity: 1;
   transform: none;
+  will-change: auto;
 }.reveal-ready .reveal-delay-1{
   transition-delay: 90ms;
 }.reveal-ready .reveal-delay-2{
@@ -432,6 +435,8 @@ body:has(.shop-toc) .site-footer{
 
 @media (max-width: 900px) {.nav-grid{
     grid-template-columns: auto auto;
+  }:root{
+    --site-header-height: 5.325rem;
   }.nav-links{
     display: none;
   }.mobile-nav{
@@ -703,6 +708,9 @@ body:has(.shop-toc) .site-footer{
   margin: 0;
   padding: 2rem 0;
   border-bottom: 1px solid var(--border);
+}.shop-meta:has(+ .bill-block){
+  /* 消费记录表头自带顶线，避免两条线中间夹一段空白 */
+  border-bottom: 0;
 }.shop-meta div{
   display: grid;
   gap: 0.4rem;
@@ -712,6 +720,75 @@ body:has(.shop-toc) .site-footer{
   color: var(--cream);
   font-size: 1rem;
   line-height: 1.55;
+}
+.addr-trigger{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 160ms ease;
+}.addr-trigger:hover,
+.addr-trigger:focus-visible,
+.addr-trigger[aria-expanded="true"]{
+  color: var(--ember);
+}.addr-trigger:focus-visible{
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}.addr-trigger__pin{
+  flex: none;
+  color: var(--ember);
+}.addr-map{
+  position: fixed;
+  inset: auto;
+  z-index: 80;
+  display: block;
+  width: min(17.5rem, 84vw);
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  box-shadow: 0 18px 36px -18px rgb(0 0 0 / 0.9);
+}.addr-map[hidden]{
+  display: none;
+}.addr-map__canvas{
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #14100c;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}.addr-map__canvas svg,
+.addr-map__canvas svg *{
+  pointer-events: none;
+}.addr-map__canvas svg{
+  display: block;
+  width: 100%;
+  height: 100%;
+}.addr-map .map-pin.is-current circle{
+  fill: #f2b15d;
+  stroke: #fbf0dc;
+  stroke-width: 3;
+}.addr-map__foot{
+  display: block;
+  padding-top: 0.45rem;
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  text-align: right;
+}.addr-map__foot a{
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }.shop-section{
   padding-block: clamp(2.25rem, 3.6vw, 3rem);
   border-bottom: 1px solid var(--border);
@@ -975,8 +1052,7 @@ body:has(.shop-toc) .site-footer{
   }.gallery--carousel .gallery__track{
     grid-template-columns: minmax(0, 1fr);
   }.shop-meta{
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.1rem;
+    gap: 0.95rem 1.25rem;
   }.shop-title{
     font-size: clamp(2rem, 9vw, 2.8rem);
   }.dish{
@@ -1078,6 +1154,10 @@ body:has(.shop-toc) .site-footer{
   transition:
     opacity 220ms ease,
     transform 220ms ease;
+}.shop-toc.is-scrolling{
+  opacity: 0;
+  transform: translateY(0.6rem);
+  pointer-events: none;
 }.shop-toc__toggle{
   display: flex;
   align-items: center;
@@ -1149,22 +1229,24 @@ body:has(.shop-toc) .site-footer{
 /* ---------- 菜单折叠面板 ---------- */
 
 .menu-acc-list{
-  border-top: 1px solid var(--border);
-}.menu-acc{
   border-bottom: 1px solid var(--border);
+}.menu-acc{
   /* 原生锚点跳转时，分组标题也要让开顶部导航 */
-  scroll-margin-top: calc(var(--site-header-height, 4.1rem) + 0.75rem);
+  scroll-margin-top: calc(var(--site-header-height, 5.725rem) + 0.75rem);
 }
 .menu-item{
   /* 跳到某道菜时，同时让开顶部导航和吸顶的分组标题 */
   scroll-margin-top: calc(
-    var(--site-header-height, 4.1rem) + var(--menu-acc-head-height, 4.35rem) + 0.75rem
+    var(--site-header-height, 5.725rem) + var(--menu-acc-head-height, 4.35rem) + 0.75rem
   );
 }.menu-acc__head{
   position: sticky;
-  top: var(--site-header-height, 4.1rem);
+  top: var(--site-header-height, 5.725rem);
   z-index: 6;
-  background: var(--background);
+  /* 横线放在表头自己身上，吸顶时才会跟着一起停住 */
+  border-top: 1px solid var(--border);
+  /* 展开时只改颜色、不改粗细，保证表头高度在任何状态下都不变 */
+  border-bottom: 1px solid transparent;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto auto;
   align-items: center;
@@ -1172,12 +1254,14 @@ body:has(.shop-toc) .site-footer{
   padding: 1.15rem 0;
   cursor: pointer;
   list-style: none;
-  background: rgb(23 19 15 / 0.94);
-  backdrop-filter: blur(10px);
+  /* 不用 backdrop-filter：吸顶滚动时省掉每帧模糊，滚轮更跟手 */
+  background-color: var(--background);
+  background-image: radial-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 3px 3px;
 }
 
 .menu-acc[open] > .menu-acc__head {
-  border-bottom: 1px solid var(--border);
+  border-bottom-color: var(--border);
 }.menu-acc__head::-webkit-details-marker{
   display: none;
 }.menu-acc__title{
@@ -1217,6 +1301,8 @@ body:has(.shop-toc) .site-footer{
 }.menu-acc__body{
   padding-top: 1rem;
   padding-bottom: 1.75rem;
+  /* 展开/收起按像素做动画，超出的部分要裁掉 */
+  overflow: hidden;
 }.menu-acc__note{
   margin: 0 0 1rem;
   color: var(--muted-foreground);
@@ -1704,16 +1790,30 @@ body:has(.shop-toc) .site-footer{
   will-change: transform;
   backface-visibility: hidden;
 }.bill-block{
-  margin-top: 1.5rem;
-  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }.bill-block__head{
+  /* 展开后吸顶：滚到账单深处也能一键收起 */
+  position: sticky;
+  top: var(--site-header-height, 5.725rem);
+  z-index: 6;
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 1.1rem 0;
+  /* 底边线在表头外侧多占 1px，这里补 0.5px 让文字在上下两条线之间垂直居中 */
+  padding: calc(0.85rem + 0.5px) 0 calc(0.85rem - 0.5px);
+  /* 横线放在表头自己身上，吸顶时才会跟着一起停住 */
+  border-top: 1px solid var(--border);
+  /* 展开时只改颜色、不改粗细，表头高度恒定 */
+  border-bottom: 1px solid transparent;
   cursor: pointer;
   list-style: none;
+  /* 这里不能用 backdrop-filter：它会成为 fixed 定位的包含块，说明气泡会错位 */
+  background-color: var(--background);
+  background-image: radial-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 3px 3px;
+}.bill-block__body{
+  /* 折叠动画要按像素收高度，超出部分必须裁掉 */
+  overflow: hidden;
 }
 .bill-block__title {
   display: inline-flex;
@@ -1772,6 +1872,8 @@ body:has(.shop-toc) .site-footer{
   transform: rotate(180deg);
   border-color: var(--ember);
   color: var(--ember);
+}.bill-block[open] > .bill-block__head{
+  border-bottom-color: var(--border);
 }.bill-table{
   width: 100%;
   border-collapse: collapse;
@@ -1788,10 +1890,9 @@ body:has(.shop-toc) .site-footer{
   padding: 0.75rem 0.75rem 0.75rem 0;
   text-align: left;
   vertical-align: top;
-}.bill-table thead th{
+}.bill-table tbody tr:first-child > *{
+  /* 表头已经有一条底线，第一行不再叠一条 */
   border-top: 0;
-  color: var(--muted-foreground);
-  font-size: 0.92rem;
 }.bill-table td{
   color: rgb(240 231 216 / 0.85);
 }.bill-dish{
@@ -2481,7 +2582,8 @@ body:has(.shop-toc) .site-footer{
 .studio__picker-body {
   display: grid;
   gap: 0.25rem;
-  padding: 1rem 1.25rem 2rem;
+  /* 顶部不留白：首组表头贴住列表上缘，吸顶前后和搜索框的距离一致 */
+  padding: 0 1.25rem 2rem;
   overflow: auto;
   overscroll-behavior: contain;
 }
@@ -2492,17 +2594,24 @@ body:has(.shop-toc) .site-footer{
 
 .studio__group-head {
   position: sticky;
-  top: -1rem;
+  top: 0;
   z-index: 2;
   display: flex;
   align-items: center;
   gap: 0.65rem;
   margin-inline: -1.25rem;
   padding: 0.85rem 1.85rem;
+  /* 横线放在表头自己身上，吸顶时才会跟着一起停住 */
+  border-top: 1px solid rgb(117 97 76 / 0.35);
+  /* 展开时只改颜色、不改粗细，栏目高度恒定、文字不位移 */
+  border-bottom: 1px solid transparent;
   background: #17130f;
-  box-shadow: 0 1px 0 rgb(117 97 76 / 0.35);
   cursor: pointer;
   list-style: none;
+}
+
+.studio__group[open] > .studio__group-head {
+  border-bottom-color: rgb(117 97 76 / 0.35);
 }
 
 .studio__group-head::-webkit-details-marker {
@@ -3433,11 +3542,15 @@ body:has(.map-dialog[open]) {
 /* 自定义分享卡：选菜搜索 */
 .studio__picker-search {
   flex: none;
-  padding: 0 1.25rem 0.85rem;
+  /* 上下等距，让搜索框在标题线和列表之间垂直居中 */
+  padding: 0.85rem 1.25rem;
 }
 
 .studio__picker-search input {
+  display: block;
   width: 100%;
+  /* 全局 input 有 margin-top，会把搜索框往下顶，这里清零才能垂直居中 */
+  margin: 0;
   padding: 0.58rem 0.75rem;
   border: 1px solid var(--border);
   background: transparent;
@@ -3458,6 +3571,12 @@ body:has(.map-dialog[open]) {
 .studio__picker-body {
   flex: 1;
   min-height: 0;
+  /* 菜单可以滚，但不显示滚动条 */
+  scrollbar-width: none;
+}
+
+.studio__picker-body::-webkit-scrollbar {
+  display: none;
 }
 
 
@@ -3488,7 +3607,8 @@ body:has(.map-dialog[open]) {
   border-bottom: 0;
 }
 
-.studio__group::after {
+/* 分组之间的分隔线由下一个表头的 border-top 承担，只在最后一组补一条收尾线 */
+.studio__group:last-child::after {
   content: "";
   position: absolute;
   right: -1.25rem;
@@ -3501,6 +3621,8 @@ body:has(.map-dialog[open]) {
 
 .studio__group-list {
   padding: 0.45rem 0;
+  /* 展开/收起按像素做动画，超出的部分要裁掉 */
+  overflow: hidden;
 }
 
 /* 说明与照片图标统一用店招橙，避免嵌套透明度把颜色压灰 */

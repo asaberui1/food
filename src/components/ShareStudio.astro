@@ -451,29 +451,6 @@ const payload = {
         summary.append(title, count, chev);
         details.append(summary);
 
-        // 收起分组时，只有表头被顶出选菜菜单的视口才带回顶部；
-        // 表头本来就在屏幕里就保持原位，避免无意义的跳转。
-        details.addEventListener("toggle", () => {
-          if (details.open) return;
-          requestAnimationFrame(() => {
-            const bodyRect = pickerBody.getBoundingClientRect();
-            const summaryRect = summary.getBoundingClientRect();
-
-            if (
-              summaryRect.top >= bodyRect.top - 1 &&
-              summaryRect.bottom <= bodyRect.bottom + 1
-            ) {
-              return;
-            }
-
-            const top = pickerBody.scrollTop + details.getBoundingClientRect().top - bodyRect.top - 8;
-            pickerBody.scrollTo({
-              top: Math.max(0, top),
-              behavior: reduced.matches ? "auto" : "smooth",
-            });
-          });
-        });
-
         const list = document.createElement("div");
         list.className = "studio__group-list";
         items.forEach((item) => {
@@ -520,6 +497,171 @@ const payload = {
         pickerBody.append(empty);
       }
     };
+
+    // —— 选菜分组：展开/收起按像素做动画（不瞬移），整组文字滚出选菜视口后自动收起 ——
+    const pickerEaseInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const pickerEaseOut = (t) => 1 - Math.pow(1 - t, 3);
+    const pickerAnimate = (duration, ease, onFrame) =>
+      new Promise((resolve) => {
+        const start = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - start) / duration);
+          onFrame(ease(p), p);
+          if (p < 1) requestAnimationFrame(step);
+          else resolve();
+        };
+        requestAnimationFrame(step);
+      });
+
+    const groupParts = (details) => ({
+      head: details.querySelector(".studio__group-head"),
+      list: details.querySelector(".studio__group-list"),
+    });
+
+    // 吸顶中的表头，getBoundingClientRect 带位移；量版面位置前临时改回 static
+    const groupLayoutTop = (details, head) => {
+      const prev = head.style.position;
+      head.style.position = "static";
+      const top =
+        pickerBody.scrollTop +
+        details.getBoundingClientRect().top -
+        pickerBody.getBoundingClientRect().top;
+      head.style.position = prev;
+      return top;
+    };
+
+    // 多组可能同时收起，滚动锁按引用计数恢复
+    let pickerLockCount = 0;
+    let pickerSavedAnchor = "";
+    const lockPickerScroll = () => {
+      if (pickerLockCount === 0) {
+        pickerSavedAnchor = pickerBody.style.getPropertyValue("overflow-anchor");
+        pickerBody.style.setProperty("overflow-anchor", "none");
+      }
+      pickerLockCount++;
+    };
+    const unlockPickerScroll = () => {
+      if (pickerLockCount === 0) return;
+      pickerLockCount--;
+      if (pickerLockCount > 0) return;
+      if (pickerSavedAnchor) pickerBody.style.setProperty("overflow-anchor", pickerSavedAnchor);
+      else pickerBody.style.removeProperty("overflow-anchor");
+    };
+
+    const clearListStyle = (list) => {
+      list.style.height = "";
+      list.style.paddingTop = "";
+      list.style.paddingBottom = "";
+    };
+
+    const measureList = (list) => {
+      clearListStyle(list);
+      const rect = list.getBoundingClientRect();
+      const style = getComputedStyle(list);
+      return {
+        height: rect.height,
+        padTop: parseFloat(style.paddingTop) || 0,
+        padBottom: parseFloat(style.paddingBottom) || 0,
+      };
+    };
+
+    // 列表上下也有 padding，收高度时一起收，否则最后一帧关掉 details 会突然少一截
+    const setListFraction = (list, metrics, fraction) => {
+      const f = Math.max(0, Math.min(1, fraction));
+      list.style.height = `${Math.round(metrics.height * f)}px`;
+      list.style.paddingTop = `${metrics.padTop * f}px`;
+      list.style.paddingBottom = `${metrics.padBottom * f}px`;
+    };
+
+    const openStudioGroup = async (details) => {
+      const { head, list } = groupParts(details);
+      if (!head || !list) return;
+      details.dataset.animating = "1";
+      const startTop = pickerBody.scrollTop;
+      // 表头被选菜视口上缘切掉时，先把它顺到视口顶线，否则展开会露出半截
+      const targetTop = Math.max(0, groupLayoutTop(details, head));
+      const needScroll = targetTop < startTop - 0.5;
+      details.open = true;
+      const metrics = measureList(list);
+      setListFraction(list, metrics, 0);
+      void list.offsetHeight;
+      if (needScroll) lockPickerScroll();
+      if (reduced.matches || !metrics.height) {
+        clearListStyle(list);
+        if (needScroll) {
+          pickerBody.scrollTop = targetTop;
+          unlockPickerScroll();
+        }
+        delete details.dataset.animating;
+        return;
+      }
+      await pickerAnimate(300, pickerEaseOut, (e) => {
+        if (!details.isConnected) return;
+        setListFraction(list, metrics, e);
+        if (needScroll) pickerBody.scrollTop = startTop + (targetTop - startTop) * e;
+      });
+      if (details.isConnected) {
+        clearListStyle(list);
+        if (needScroll) pickerBody.scrollTop = targetTop;
+      }
+      if (needScroll) unlockPickerScroll();
+      delete details.dataset.animating;
+    };
+
+    // 点分组表头收起：折内容的同时把选菜列表滚回该组表头
+    const closeStudioGroup = async (details) => {
+      if (!details.open || details.dataset.animating === "1") return;
+      const { head, list } = groupParts(details);
+      if (!head || !list) return;
+      details.dataset.animating = "1";
+      const metrics = measureList(list);
+      const startHeight = metrics.height;
+      const startTop = pickerBody.scrollTop;
+      const goalTop = Math.min(startTop, Math.max(0, groupLayoutTop(details, head)));
+      const distance = startTop - goalTop;
+      const duration = Math.min(
+        650,
+        Math.max(300, Math.max(startHeight, distance) * 0.45),
+      );
+      if (distance > 0) lockPickerScroll();
+
+      const finish = () => {
+        clearListStyle(list);
+        details.open = false;
+        if (details.isConnected && distance > 0) pickerBody.scrollTop = goalTop;
+        if (distance > 0) unlockPickerScroll();
+        delete details.dataset.animating;
+      };
+
+      if (reduced.matches || !startHeight) {
+        finish();
+        return;
+      }
+
+      await pickerAnimate(duration, pickerEaseInOut, (e) => {
+        if (!details.isConnected) return;
+        setListFraction(list, metrics, 1 - e);
+        if (distance > 0) {
+          const max = pickerBody.scrollHeight - pickerBody.clientHeight;
+          const top = Math.min(Math.max(0, goalTop + distance * (1 - e)), Math.max(0, max));
+          pickerBody.scrollTop = top;
+        }
+      });
+      finish();
+    };
+
+    pickerBody.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const head = target.closest(".studio__group-head");
+      if (!head || !pickerBody.contains(head)) return;
+      const details = head.closest("details.studio__group");
+      if (!(details instanceof HTMLDetailsElement)) return;
+      event.preventDefault();
+      if (details.dataset.animating === "1") return;
+      if (details.open) closeStudioGroup(details);
+      else openStudioGroup(details);
+    });
 
     const openPicker = (slotIndex) => {
       const firstEmpty = selected.length;
