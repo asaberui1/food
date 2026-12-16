@@ -690,8 +690,40 @@ body:has(.shop-toc) .site-footer{
   width: 100%;
   max-width: var(--container);
   margin-inline: auto;
+}.menu-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.menu-head h2 {
+  min-width: 0;
+}
+.menu-toggle {
+  flex: none;
+  align-self: center;
+  margin-left: auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted-foreground);
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  border-color: var(--ember);
+  color: var(--ember);
+}
+.shop-page{
+  background-image: radial-gradient(72rem 32rem at 50% 0%, rgb(217 138 52 / 0.055), transparent 72%);
 }.shop-title{
   margin: 0.5rem 0 0;
+  text-wrap: balance;
   color: var(--cream);
   font-size: clamp(2.4rem, 5.6vw, 4.6rem);
   line-height: 1.1;
@@ -699,14 +731,14 @@ body:has(.shop-toc) .site-footer{
 }.shop-summary{
   max-width: 36rem;
   margin: 1rem 0 0;
-  color: rgb(251 240 220 / 0.82);
+  color: rgb(251 240 220 / 0.86);
   line-height: 1.75;
 }.shop-meta{
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1.15rem 1.5rem;
   margin: 0;
-  padding: 2rem 0;
+  padding: 1.55rem 0 1.45rem;
   border-bottom: 1px solid var(--border);
 }.shop-meta:has(+ .bill-block){
   /* 消费记录表头自带顶线，避免两条线中间夹一段空白 */
@@ -719,7 +751,7 @@ body:has(.shop-toc) .site-footer{
   margin: 0;
   color: var(--cream);
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 .addr-trigger{
   display: inline-flex;
@@ -792,14 +824,16 @@ body:has(.shop-toc) .site-footer{
 }.shop-section{
   padding-block: clamp(2.25rem, 3.6vw, 3rem);
   border-bottom: 1px solid var(--border);
+  border-bottom-color: rgb(117 97 76 / 0.3);
 }.shop-section__head{
   display: grid;
-  gap: 0.6rem;
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  gap: 0.5rem;
+  margin-bottom: clamp(1.35rem, 2.6vw, 1.9rem);
 }.shop-section__head h2{
   margin: 0;
   font-size: clamp(1.75rem, 3.4vw, 2.7rem);
   line-height: 1.2;
+  text-wrap: balance;
 }.gallery{
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -815,8 +849,16 @@ body:has(.shop-toc) .site-footer{
   object-fit: cover;
 }.gallery--single{
   grid-template-columns: minmax(0, 1fr);
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.gallery--single .gallery__item img{
+  height: auto;
+  aspect-ratio: 4 / 3;
 }.gallery--carousel{
   display: block;
+  max-width: 40rem;
+  margin-inline: auto;
 }.gallery--carousel .gallery__viewport{
   position: relative;
 }.gallery--carousel .gallery__track{
@@ -839,11 +881,14 @@ body:has(.shop-toc) .site-footer{
 }.gallery--carousel.is-ready .gallery__item{
   flex: 0 0 100%;
   min-width: 100%;
+}.gallery--carousel .gallery__item img{
+  height: auto;
+  aspect-ratio: 4 / 3;
 }.gallery--carousel.is-ready .gallery__dots{
   display: flex;
   justify-content: center;
   gap: 0.55rem;
-  margin-top: 0.9rem;
+  margin-top: 0.7rem;
 }.gallery__dot{
   /* 视觉上仍是 10px 圆点，但按钮热区扩到 24×24；负外边距保持圆点间距不变 */
   position: relative;
@@ -1052,6 +1097,7 @@ body:has(.shop-toc) .site-footer{
   }.gallery--carousel .gallery__track{
     grid-template-columns: minmax(0, 1fr);
   }.shop-meta{
+    padding-block: 1.3rem 1.25rem;
     gap: 0.95rem 1.25rem;
   }.shop-title{
     font-size: clamp(2rem, 9vw, 2.8rem);
@@ -1937,6 +1983,7 @@ body:has(.shop-toc) .site-footer{
 .share-section {
   padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(2.25rem, 4vw, 3rem);
   border-top: 1px solid var(--border);
+  border-bottom-color: rgb(117 97 76 / 0.3);
 }
 
 .share-card {
@@ -3837,3 +3884,273 @@ body:has(.map-dialog[open]) {
 .dish__note a:focus-visible {
   color: var(--focus);
 }
+
+/* ============================================================
+   推荐菜照片卡片（正式详情页）
+   ============================================================ */
+    /* 推荐菜卡片：所有数量下卡片尺寸一致（手机=3 列尺寸，桌面=5 列尺寸），
+       手机/平板（≤900px）4 道 2×2、5 道 3+2 由行容器居中；桌面单行居中。
+       菜名+价格在图片底部同一行，7 字及以上用 1em 间距、其余 2em；
+       字号下限 0.45rem，仍放不下时菜名末尾省略。
+       右上角折角 hover（桌面）/第一次点击（手机）展开到 33% 露出 info 图标；
+       无图推荐菜用同尺寸占位块。 */
+    .dish-grid {
+      --dish-gap: 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--dish-gap);
+    }
+    .dish-row {
+      display: flex;
+      justify-content: center;
+      gap: var(--dish-gap);
+    }
+    .dish-card {
+      position: relative;
+      flex: 0 0 calc((100% - 2 * var(--dish-gap)) / 3);
+      min-width: 0;
+      container-type: inline-size;
+    }
+    /* 紧贴图片外边的 1px 橙色矩形边框（横平竖直，右上角不跟随三角形收进） */
+    .dish-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: 0;
+      display: block;
+      border: 1px solid var(--ember);
+      pointer-events: none;
+    }
+    .dish-card__media {
+      position: relative;
+      z-index: 1;
+      display: block;
+      height: auto;
+      overflow: hidden;
+      background: var(--surface);
+      /* 右上角折角外侧的三角形图片裁掉（边长 = 图片宽度 20%） */
+      clip-path: polygon(0 0, 80% 0, 100% 20%, 100% 100%, 0 100%);
+      transition: clip-path 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .dish-card__media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+    .dish-card__shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgb(15 11 8 / 0) 52%,
+        rgb(15 11 8 / 0.08) 63%,
+        rgb(15 11 8 / 0.26) 74%,
+        rgb(15 11 8 / 0.56) 84%,
+        rgb(15 11 8 / 0.84) 93%,
+        rgb(10 8 6 / 0.97) 100%
+      );
+    }
+    .dish-card__caption {
+      --base-name-size: clamp(0.86rem, 3vw, 1.06rem);
+      position: absolute;
+      right: 0.3rem;
+      bottom: 0.3rem;
+      left: 0.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--name-gap, calc(var(--name-size, var(--base-name-size)) * 2));
+      height: calc(var(--base-name-size) * 1.22);
+      pointer-events: none;
+    }
+    .dish-card__name {
+      display: block;
+      flex: 0 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      color: var(--cream);
+      font-family: var(--font-display);
+      font-size: var(--name-size, var(--base-name-size));
+      font-weight: 500;
+      line-height: 1.22;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 10px rgb(0 0 0 / 0.55);
+    }
+    .dish-card__price {
+      flex: none;
+      color: var(--ember);
+      font-family: var(--font-mono);
+      font-size: var(--name-size, var(--base-name-size));
+      letter-spacing: 0.04em;
+      line-height: 1.22;
+      white-space: nowrap;
+      text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
+    }
+    /* 折角：三角形边长固定占图片宽度 20%（容器查询单位 20cqw）。
+       图片右上角折角外侧裁掉；折起的纸角是不透明 SVG 纸片；
+       info 图标固定在角上（大小/位置随图片宽度等比），静止时露出约 2/3。
+       hover/第一次点击时折角三角形边长展开到图片宽度 33%，
+       图片裁切同步放大到 33%，折角仍贴着折痕，完整露出 info 图标。 */
+    .dish-card__corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 3;
+      width: 20cqw;
+      height: 20cqw;
+      overflow: visible;
+      pointer-events: none;
+      transition:
+        width 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+        height 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    /* 只有 info 图标附近的小区域可互动/悬停，折角纸片本身不接收指针事件 */
+    .dish-card__fold {
+      position: absolute;
+      top: 1cqw;
+      right: 1cqw;
+      z-index: 1;
+      display: block;
+      width: 16cqw;
+      height: 16cqw;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      overflow: visible;
+      cursor: pointer;
+      pointer-events: auto;
+      line-height: 0;
+    }
+    .dish-card__fold-paper {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      filter: drop-shadow(-1px 3px 4px rgb(0 0 0 / 0.55));
+    }
+    .dish-card__fold-contents {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .dish-card__corner-icon {
+      position: absolute;
+      top: 1cqw;
+      right: 1cqw;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14cqw;
+      height: 14cqw;
+      color: var(--ember);
+      opacity: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 5px rgb(0 0 0 / 0.9));
+      transition: color 0.18s ease;
+    }
+    .dish-card__corner-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+    .dish-card__fold:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: -3px;
+    }
+    .dish-card__fold:hover .dish-card__corner-icon,
+    .dish-card__fold:focus-visible .dish-card__corner-icon {
+      color: var(--focus);
+    }
+    .dish-card__corner.is-open,
+    .dish-card__corner:has(.dish-card__fold:focus-visible) {
+      width: 33cqw;
+      height: 33cqw;
+    }
+    .dish-card:has(.dish-card__corner.is-open) .dish-card__media,
+    .dish-card:has(.dish-card__fold:focus-visible) .dish-card__media {
+      clip-path: polygon(0 0, 67% 0, 100% 33%, 100% 100%, 0 100%);
+    }
+    @media (hover: hover) {
+      .dish-card__corner:has(.dish-card__fold:hover) {
+        width: 33cqw;
+        height: 33cqw;
+      }
+      .dish-card:has(.dish-card__fold:hover) .dish-card__media {
+        clip-path: polygon(0 0, 67% 0, 100% 33%, 100% 100%, 0 100%);
+      }
+    }
+    @media (min-width: 901px) {
+      .dish-grid {
+        --dish-gap: 0.9rem;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .dish-row {
+        display: contents;
+      }
+      .dish-card {
+        flex: 0 0 calc((100% - 4 * var(--dish-gap)) / 5);
+      }
+      .dish-card__caption {
+        --base-name-size: clamp(1.05rem, 1.6vw, 1.35rem);
+        right: 0.8rem;
+        bottom: 0.8rem;
+        left: 0.8rem;
+      }
+    }
+
+    /* 无图推荐菜占位：同尺寸，中间写「照片待补充」 */
+    .dish-card__media--empty {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dish-card__placeholder {
+      color: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    /* 兼容兜底：仅当浏览器不支持 :has() 或 cqw 时，脚本会给 <html> 加 .dish-fallback。
+       现代浏览器不加载这些规则，保持上面的原生 CSS 体验。 */
+    .dish-fallback .dish-card__corner {
+      width: var(--fold-unit, 20px);
+      height: var(--fold-unit, 20px);
+    }
+    .dish-fallback .dish-card__fold {
+      top: 5%;
+      right: 5%;
+      width: 80%;
+      height: 80%;
+    }
+    .dish-fallback .dish-card__corner-icon {
+      top: 6.25%;
+      right: 6.25%;
+      width: 87.5%;
+      height: 87.5%;
+    }
+    .dish-fallback .dish-card.is-expanded .dish-card__corner {
+      width: calc(var(--fold-unit, 20px) * 1.65);
+      height: calc(var(--fold-unit, 20px) * 1.65);
+    }
+    .dish-fallback .dish-card.is-expanded .dish-card__media {
+      clip-path: polygon(0 0, 67% 0, 100% 33%, 100% 100%, 0 100%);
+    }

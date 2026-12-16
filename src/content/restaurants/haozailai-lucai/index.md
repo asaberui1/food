@@ -1,13 +1,13 @@
 ---
 name: 好再来鲁菜馆
 added: "2026-11-25"
-updated: "2026-12-09"
-updateNote: "补了 3 人一桌的消费记录和煎炒豆腐、韭菜炒干虾两道菜照片。"
+updated: "2026-12-16"
+updateNote: "补充了店铺介绍和须知。"
 cuisine: 鲁菜
 dining: group
 far: true
 address: 景联路 257 号
-summary: 景联路上的鲁菜馆，做山东家常菜和滕州菜煎饼，适合几个人点一桌。
+summary: 滕县人开的鲁菜馆，做微山湖流域的菜，小菜做得比大菜还有味道。
 cover: ./door.webp
 gallery:
   - src: ./room-menu.webp
@@ -18,6 +18,7 @@ dishes:
   - name: 风味茄子
     image: ./fengwei-qiezi.webp
   - name: 老家散养小公鸡
+    image: ./laojia-xiaogongji-jiabing.webp
   - name: 香辣肉丝
     image: ./xiangla-rousi.webp
   - name: 绿豆芽炒馓子
@@ -307,3 +308,5 @@ order:
   note: 仅用于查看最新菜单和菜价。
   tip: 二维码和桌号绑定，不建议提前点餐；到店坐下后再扫。
 ---
+
+滕县人开的鲁菜馆，做的是微山湖流域的家常菜，小菜做得比大菜还有味道。虽然离学院有一段距离（骑车约 15 分钟），但确实值得一试，风味茄子是王牌菜。
