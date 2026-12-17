@@ -1,8 +1,8 @@
 ---
 name: 四川饭店
 added: "2026-12-14"
-updated: "2026-12-16"
-updateNote: "补了炒菜菜单（开胃菜、特色小炒、干锅类、家常小炒、汤羹类）、六道菜照片和一桌 4 人消费记录；补充店面梧桐树和上河帮幺店子风味介绍。"
+updated: "2026-12-17"
+updateNote: "补了八道菜照片和一桌 8 人消费记录，新增推荐菜小笋尖炒肉丝，并补充老板是西昌人的介绍。"
 cuisine: 川菜
 dining: both
 walkMinutes: 19
@@ -21,10 +21,15 @@ dishes:
     image: ./shaojiao-pidan.webp
   - name: 川香辣子鸡
     image: ./chuanxiang-laziji.webp
+  - name: 小笋尖炒肉丝
+    image: ./xiaosunjian-cha-rousi.webp
 bills:
   - people: 4
     dishes: [烧椒皮蛋, 夫妻肺片, 大蒜苗回锅肉, 川香辣子鸡, 蒜辣空心菜, 辣炒猪鼻]
     total: 160
+  - people: 8
+    dishes: [麻椒鸡, 关东木耳, 烤鱼, 折耳根, 小笋尖炒肉丝, 山药炒木耳, 爆炒肥羊, 爆炒牛杂, 烧椒皮蛋, 大蒜苗回锅肉, 川香辣子鸡, 蒜辣空心菜]
+    total: 366
 
 menu:
   - title: 开胃菜
@@ -34,7 +39,10 @@ menu:
         image: ./fuqi-feipian.webp
         note: 各式各样的牛杂汆烫后倒进红油里，端上桌时还冒热气，红油香醇，但份量略小。
       - { name: 口水鸡, price: ¥26 }
-      - { name: 麻椒鸡, price: ¥26 }
+      - name: 麻椒鸡
+        price: ¥26
+        image: ./majiao-ji.webp
+        note: 鸡肉斩块后和花生米一起泡在红油里，铺了大量葱花、蒜末和花椒面，麻香突出。
       - { name: 蒜泥白肉, price: ¥22 }
       - { name: 猪头肉, price: ¥26 }
       - { name: 猪耳朵, price: ¥28 }
@@ -43,7 +51,10 @@ menu:
       - { name: 蒜黄瓜, price: ¥8 }
       - { name: 豆腐, price: ¥8 }
       - { name: 油爆花生, price: ¥8 }
-      - { name: 关东木耳, price: ¥10 }
+      - name: 关东木耳
+        price: ¥10
+        image: ./guandong-muer.webp
+        note: 黑木耳焯水后凉拌，加小米椒、蒜末、香菜和红油，木耳脆嫩，酸辣爽口。
       - name: 烧椒皮蛋
         price: ¥16
         image: ./shaojiao-pidan.webp
@@ -53,7 +64,10 @@ menu:
       - { name: 盐水花生, price: ¥10 }
       - { name: 盐水毛豆, price: ¥10 }
       - { name: 腐竹, price: ¥10 }
-      - { name: 折耳根, price: ¥18 }
+      - name: 折耳根
+        price: ¥18
+        image: ./zheergen.webp
+        note: 折耳根切段凉拌，配红油、蒜末、香菜和小米椒，口感脆，折耳根特有的气味比较冲，吃不惯的慎点。
   - title: 特色小炒
     items:
       - { name: 爆炒腰花, price: ¥38 }
@@ -61,7 +75,10 @@ menu:
       - { name: 爆炒鹅肠, price: ¥32 }
       - { name: 爆炒龙家散养鸡, price: ¥32 }
       - { name: 爆炒羊杂, price: ¥35 }
-      - { name: 爆炒牛杂, price: ¥32 }
+      - name: 爆炒牛杂
+        price: ¥32
+        image: ./baochao-niunza.webp
+        note: 牛杂种类很多，和青椒一起爆炒，口感有嚼劲。
       - { name: 爆炒烟熏猪鼻子, price: ¥42 }
       - { name: 爆炒牛蛙, price: ¥45 }
       - { name: 爆炒双椒五花肉, price: ¥32 }
@@ -83,7 +100,10 @@ menu:
     items:
       - { name: 地锅鸡, price: ¥58/98 }
       - { name: 大盘鸡, price: ¥58/98 }
-      - { name: 烤鱼, price: ¥88 }
+      - name: 烤鱼
+        price: ¥88
+        image: ./kaoyu.webp
+        note: 整条黑鱼烤过再放进红汤里，鱼皮焦香，越煮越入味；上面铺满青蒜段、豆芽和花生，还配有鱼丸、老豆腐等辅料。
       - { name: 四川麻辣腊猪脚砂锅, price: ¥88 }
       - { name: 咸猪手砂锅, price: ¥68 }
       - { name: 咸蹄膀, price: ¥68 }
@@ -122,7 +142,10 @@ menu:
       - { name: 肉条烧茄子, price: ¥28 }
       - { name: 椒盐大虾, price: ¥48 }
       - { name: 小笋尖炒腊肉, price: ¥35 }
-      - { name: 小笋尖炒肉丝, price: ¥26 }
+      - name: 小笋尖炒肉丝
+        price: ¥26
+        image: ./xiaosunjian-cha-rousi.webp
+        note: 小笋尖斜切成片，和肉丝、青椒、干辣椒一起大火快炒，笋尖脆嫩，肉丝滑，带一点干辣。
       - { name: 双椒爆炒鱼块, price: ¥32 }
       - { name: 红烧鱼块, price: ¥30 }
       - { name: 红烧鸡翅鸡爪, price: ¥45 }
@@ -200,7 +223,10 @@ menu:
       - { name: 糖醋小排骨, price: ¥38 }
       - { name: 酸豆角炒肉丝, price: ¥22 }
       - { name: 香干榨菜炒肉丝, price: ¥26 }
-      - { name: 山药炒木耳, price: ¥20 }
+      - name: 山药炒木耳
+        price: ¥20
+        image: ./shanyao-chao-muer.webp
+        note: 山药切片和木耳清炒，撒一点葱花，山药脆、木耳滑，口味清淡。
       - { name: 青椒炒猪肝, price: ¥22 }
       - { name: 外婆菜炒肉末, price: ¥20 }
       - { name: 辣炒千叶豆腐, price: ¥20 }
@@ -227,7 +253,10 @@ menu:
       - { name: 鸡鸭血烧豆腐, price: ¥20 }
       - { name: 香菇炒肉丝, price: ¥26 }
       - { name: 家常豆腐, price: ¥20 }
-      - { name: 爆炒肥羊, price: ¥28 }
+      - name: 爆炒肥羊
+        price: ¥28
+        image: ./baochao-feiyang.webp
+        note: 肥羊卷和青椒大火爆炒，咸鲜微辣。
       - { name: 玉米烙, price: ¥32 }
       - { name: 酒酿小圆子, price: ¥32 }
   - title: 汤羹类
@@ -345,4 +374,4 @@ tags: ["单人餐", "盖浇饭"]
 ---
 四川饭店在朱行路和莘朱路的十字路口附近，地图上不太好找，认准莘朱路 2244 号，店门有一株梧桐树。有的软件可能把店名收录成“四川特色菜（梅陇店）”，也是这家。
 
-菜品是正宗的上河帮幺店子风味。门面在门外看不大，走进来别有洞天，店里还有三个大桌；盖浇饭价格实在，是附近性价比很高的一家。
+老板是西昌人，菜品是正宗的上河帮幺店子风味。门面在门外看不大，走进来别有洞天，店里还有三个大桌；盖浇饭价格实在，是附近性价比很高的一家。
