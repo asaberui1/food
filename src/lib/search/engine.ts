@@ -4,6 +4,8 @@ import {
   GENERIC_TERMS,
   isStandaloneTwoChar,
   isVegetableCategory,
+  isLeafyVegetable,
+  leafyVegetablesIn,
   vegetableCanonical,
   vegetablesIn,
 } from "./dictionary";
@@ -83,8 +85,9 @@ const FUZZY_CANDIDATES = 40;
 const PINYIN_FUZZY_CANDIDATES = 30;
 
 const GENERIC = new Set(GENERIC_TERMS.map(normalizeText));
-/** 时蔬类目只收“菜”，不收荠菜馄饨、生菜炒饭这类主食 */
-const VEG_STAPLE = /(馄饨|水饺|饺子|小笼包|汤包|包子|包|饼|炒饭|盖饭|盖浇饭|拌面|汤面|面|粉丝|粉|粥|年糕|饭)/;
+/** 时蔬类目只收“菜”，不收荠菜馄饨、生菜炒饭这类主食；不要用裸「包」误伤包菜 */
+const VEG_STAPLE =
+  /(馄饨|水饺|饺子|小笼包|汤包|灌汤包|生煎包|叉烧包|肉包|菜包|豆沙包|奶黄包|包子|饼|炒饭|盖饭|盖浇饭|拌面|汤面|面|粉丝|粉|粥|年糕|饭)/;
 
 type ScoredHit = {
   dish: PreparedDish;
@@ -191,6 +194,7 @@ type NearEntry = {
   targets: readonly string[];
   confidence: number;
   note: string;
+  rawOnly?: boolean;
 };
 
 /**
@@ -199,8 +203,16 @@ type NearEntry = {
  * 原始 from 也保留为 key，兼容没有同义词替换的写法。
  */
 const NEAR_BY_CANON = new Map<string, NearEntry[]>();
+const NEAR_BY_RAW = new Map<string, NearEntry[]>();
 for (const relation of ALIAS_RELATIONS.near) {
-  const key = canonicalize(normalizeText(relation.from));
+  const raw = normalizeText(relation.from);
+  if (relation.rawOnly) {
+    const rawList = NEAR_BY_RAW.get(raw) ?? [];
+    rawList.push(relation);
+    NEAR_BY_RAW.set(raw, rawList);
+    continue;
+  }
+  const key = canonicalize(raw);
   const list = NEAR_BY_CANON.get(key) ?? [];
   list.push(relation);
   NEAR_BY_CANON.set(key, list);
@@ -208,6 +220,7 @@ for (const relation of ALIAS_RELATIONS.near) {
 
 function nearRelationsFor(query: string, queryCanon: string): NearEntry[] {
   const found = new Map<string, NearEntry>();
+  for (const relation of NEAR_BY_RAW.get(query) ?? []) found.set(relation.from, relation);
   for (const relation of NEAR_BY_CANON.get(query) ?? []) found.set(relation.from, relation);
   for (const relation of NEAR_BY_CANON.get(queryCanon) ?? []) found.set(relation.from, relation);
   return [...found.values()];
@@ -409,9 +422,9 @@ function scoreApprox(
   currentScore: number,
 ): StageScore {
   let best = EMPTY_SCORE;
-  const dishVeg = vegetablesIn(dish.canon);
+  const dishLeafyVeg = leafyVegetablesIn(dish.canon);
   const genericVeg = /时蔬|蔬菜|绿叶菜/.test(dish.norm);
-  const vegDish = (dishVeg.length > 0 || genericVeg) && !VEG_STAPLE.test(dish.norm);
+  const vegDish = (dishLeafyVeg.length > 0 || genericVeg) && !VEG_STAPLE.test(dish.norm);
 
   if (
     ctx.vegetableCategory &&
@@ -423,9 +436,10 @@ function scoreApprox(
 
   if (
     ctx.queryVeg &&
+    isLeafyVegetable(ctx.queryVeg) &&
     currentScore < SCORE.vegetableNear &&
     vegDish &&
-    !dishVeg.includes(ctx.queryVeg)
+    !dishLeafyVeg.includes(ctx.queryVeg)
   ) {
     best = pickBest([best, { score: SCORE.vegetableNear, route: "nearAlias" }]);
   }
@@ -600,7 +614,8 @@ const visibleGroups = groups.filter(
   (group) =>
     codePointLength(group.name) > 2 ||
     isStandaloneTwoChar(group.name) ||
-    ((queryVeg !== undefined || vegetableCategory) && vegetablesIn(group.name).length > 0),
+    (queryVeg !== undefined && vegetablesIn(group.name).length > 0) ||
+    (vegetableCategory && leafyVegetablesIn(group.name).length > 0),
 );
 
 const hits = visibleGroups.map(

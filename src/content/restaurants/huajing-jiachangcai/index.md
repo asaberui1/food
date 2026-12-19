@@ -1,8 +1,8 @@
 ---
 name: 华泾家常菜
 added: "2026-11-17"
-updated: "2026-12-16"
-updateNote: "补了回锅肉饭、酱爆猪肝饭两张盖浇饭照片。"
+updated: "2026-12-18"
+updateNote: "补了五道菜照片、说明和一桌 4 人消费记录。"
 cuisine: 本帮菜
 dining: both
 walkMinutes: 18
@@ -41,6 +41,9 @@ bills:
   - people: 5
     dishes: [蒜苗肉丝, 爆炒牛肉, 清炒玉米, 辣酱三丁, 爆炒猪耳, 酒香草头]
     total: 160
+  - people: 4
+    dishes: [茄汁排条, 干煎带鱼, 炒青菜, 泡椒肚片, 铁板牛肉, 金黄玉米烙]
+    total: 174
 menu:
   - title: 汤类
     items:
@@ -113,7 +116,10 @@ menu:
         image: ./ganshao-bianyu.webp
         note: 鳊鱼两面煎过再烧，酱汁收得浓，鱼肉入味；刺比较多。
       - { name: 红烧肚裆, price: ¥28 }
-      - { name: 干煎带鱼, price: ¥28 }
+      - name: 干煎带鱼
+        price: ¥28
+        image: ./ganjian-daiyu.webp
+        note: 带鱼切段，两面划刀后拍粉干煎，外皮焦脆、撒了一层椒盐。
       - { name: 糟溜鱼片, price: ¥25 }
       - { name: 葱烤鲫鱼, price: ¥26 }
       - { name: 剁椒鱼头, price: ¥42 }
@@ -211,7 +217,10 @@ menu:
         image: ./qingchao-yumi.webp
         note: 玉米粒和火腿丁、黄瓜丁一起炒，甜咸口，黄瓜还脆。
       - { name: 泡椒大肠, price: ¥33 }
-      - { name: 泡椒肚片, price: ¥35 }
+      - name: 泡椒肚片
+        price: ¥35
+        image: ./paojiao-dupian.webp
+        note: 猪肚切片，和泡椒、青红椒、木耳一起炒，酸辣味明显，肚片脆韧。
       - { name: 西芹百合, price: ¥24 }
       - { name: 酱爆猪肝, price: ¥24 }
       - { name: 水煮肉片, price: ¥32 }
@@ -225,7 +234,10 @@ menu:
       - { name: 菠菜猪肝, price: ¥24 }
       - { name: 地三鲜, price: ¥22 }
       - { name: 花菜肉片, price: ¥26 }
-      - { name: 茄汁排条, price: ¥32 }
+      - name: 茄汁排条
+        price: ¥32
+        image: ./qiezhi-paitiao.webp
+        note: 排条裹糊炸过，再淋一层浓稠的茄汁，酸甜口，外皮被汁裹软。
       - { name: 手撕包菜, price: ¥20 }
       - { name: 干煎臭豆腐, price: ¥18 }
       - { name: 香菇肉片, price: ¥26 }
@@ -302,7 +314,10 @@ menu:
       - { name: 红烧土豆, price: ¥20 }
       - { name: 清炒丝瓜, price: ¥18 }
       - { name: 炒菠菜, price: ¥16 }
-      - { name: 炒青菜, price: ¥15 }
+      - name: 炒青菜
+        price: ¥15
+        image: ./chao-qingcai.webp
+        note: 小青菜清炒，起锅带一点汤汁，菜叶软、菜梗还脆，口味清淡。
       - { name: 蚝油生菜, price: ¥16 }
       - { name: 清炒米苋, price: ¥16 }
       - { name: 清炒蚕豆, price: ¥24 }
@@ -314,7 +329,10 @@ menu:
       - { name: 蒜泥豇豆, price: ¥20 }
   - title: 铁板类
     items:
-      - { name: 铁板牛肉, price: ¥28 }
+      - name: 铁板牛肉
+        price: ¥28
+        image: ./tieban-niurou.webp
+        note: 牛肉片铺在洋葱上，浇汁端上铁板，肉片滑嫩，酱汁偏甜咸，洋葱吸味。
       - { name: 铁板大肠, price: ¥35 }
       - { name: 铁板牛蛙, price: ¥35 }
       - { name: 铁板豆腐, price: ¥24 }

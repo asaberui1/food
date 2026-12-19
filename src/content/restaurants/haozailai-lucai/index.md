@@ -1,8 +1,8 @@
 ---
 name: 好再来鲁菜馆
 added: "2026-11-25"
-updated: "2026-12-16"
-updateNote: "补充了店铺介绍和须知。"
+updated: "2026-12-19"
+updateNote: "补充包间环境照片、菜品说明修订和两桌消费记录。"
 cuisine: 鲁菜
 dining: group
 far: true
@@ -14,6 +14,8 @@ gallery:
     alt: 店堂，绿色墙面，墙上是鲁菜图片和「藤县供销社」怀旧布置
   - src: ./room.webp
     alt: 店堂里的木桌和橙色皮椅，墙上有「山东人在上海打卡」木牌
+  - src: ./room-table.webp
+    alt: 包间里的大理石圆桌和玻璃转盘，墙上挂着「市井人情味烟火不打烊」红底字牌，靠窗能看到街景
 dishes:
   - name: 风味茄子
     image: ./fengwei-qiezi.webp
@@ -26,6 +28,9 @@ dishes:
   - name: 青椒炒干鱼
     image: ./qingjiao-cha-ganyu.webp
 bills:
+  - people: 6
+    dishes: [老家散养小公鸡, 风味茄子, 香辣肉丝, 青椒炒干鱼, 干炸金蝉, 韭菜炒蛋, 蚂蚁上树]
+    total: 372
   - people: 3
     dishes: [香辣肉丝, 枣庄羊肉汤, 面条辣子鸡, 风味茄子]
     total: 185
@@ -35,6 +40,10 @@ bills:
   - people: 3
     dishes: [煎炒豆腐, 韭菜炒干虾, 绿豆芽炒馓子, 香辣肉丝, 风味茄子]
     total: 153
+  - people: 9
+    dishes: [小葱拌豆腐, 麻汁豆角, 凉拌馓子, 老虎菜, 鱼籽炒蛋, 葱爆羊肉, 千刀肉, 青椒豆腐皮, 老家散养小公鸡（加饼）, 香辣肉丝, 风味茄子, 青椒炒干鱼, 空心菜]
+    total: 537
+
 menu:
   - title: 凉菜
     items:
@@ -46,14 +55,26 @@ menu:
       - { name: 凉拌木耳, price: ¥18 }
       - { name: 剁椒皮蛋, price: ¥18 }
       - { name: 麻辣鸭头（1个）, price: ¥7 }
-      - { name: 老虎菜, price: ¥12 }
+      - name: 老虎菜
+        price: ¥12
+        image: ./laohucai.webp
+        note: 青红椒丝、大头菜丝、葱丝、香菜、花生米和蒜末拌在一起，辛香爽口，带一点辣。
       - { name: 蒜泥黄瓜, price: ¥15 }
       - { name: 鲁南酱香鸡, price: ¥68 }
-      - { name: 麻汁豆角, price: ¥18 }
+      - name: 麻汁豆角
+        price: ¥18
+        image: ./mazhi-doujiao.webp
+        note: 豇豆切段焯熟，拌上麻酱汁和蒜末，蒜香突出，豇豆脆嫩。
       - { name: 凉拌萝卜丝（甜/咸）, price: ¥12 }
       - { name: 清口萝卜丝, price: ¥12 }
-      - { name: 凉拌馓子, price: ¥15 }
-      - { name: 小葱拌豆腐, price: ¥12 }
+      - name: 凉拌馓子
+        price: ¥15
+        image: ./liangban-sanzi.webp
+        note: 馓子掰碎，加香菜和调好的酸甜味料汁拌匀，馓子脆香。
+      - name: 小葱拌豆腐
+        price: ¥12
+        image: ./xiaocong-ban-doufu.webp
+        note: 老豆腐切小方块，撒了大量小葱末，淋少许香油，口味清淡，豆香味突出。
       - { name: 香椿拌豆腐, price: ¥28 }
       - { name: 香菜小素鸡, price: ¥16 }
       - { name: 芹香花生米, price: ¥12 }
@@ -103,7 +124,10 @@ menu:
       - { name: 驴肉拼盘, price: ¥168 }
       - { name: 椒盐猪蹄, price: ¥88 }
       - { name: 香辣扇子骨, price: ¥78 }
-      - { name: 千刀肉, price: ¥28 }
+      - name: 千刀肉
+        price: ¥28
+        image: ./qiandaorou.webp
+        note: 肉切细丁，和花生米、蒜薹一起炒，酱香浓郁，配一叠煎饼卷着吃。
       - { name: 水煮牛肉, price: ¥68 }
       - { name: 砂锅鸡爪, price: ¥68 }
       - { name: 椒盐蹄膀, price: ¥88 }
@@ -152,7 +176,10 @@ menu:
       - { name: 辣炖黑鱼, price: ¥68 }
       - { name: 红烧带鱼, price: ¥58 }
       - { name: 干炸带鱼, price: ¥58 }
-      - { name: 鱼籽炒蛋, price: ¥38 }
+      - name: 鱼籽炒蛋
+        price: ¥38
+        image: ./yuzi-chaodan.webp
+        note: 鱼籽、鸡蛋和蒜薹一起炒，口感干香，配一叠煎饼卷着吃。
       - { name: 红烧鱼籽鱼泡, price: ¥68 }
       - { name: 酸菜鱼, price: ¥58 }
       - { name: 红烧甲鱼, price: ¥128 }
@@ -170,7 +197,10 @@ menu:
       - { name: 清汤羊杂铜火锅, price: ¥128 }
       - { name: 麻辣牛肉铜火锅, price: ¥128 }
       - { name: 清汤牛肉铜火锅, price: ¥128 }
-      - { name: 葱爆羊肉, price: ¥98 }
+      - name: 葱爆羊肉
+        price: ¥98
+        image: ./congbao-yangrou.webp
+        note: 羊肉片和大量葱段大火爆炒，肉片嫩，葱香足，咸鲜口。
       - { name: 羊肉锅仔, price: ¥78 }
       - { name: 羊杂锅仔, price: ¥78 }
       - { name: 驴肉锅仔, price: ¥98 }
@@ -221,7 +251,10 @@ menu:
       - { name: 醋溜白菜, price: ¥15 }
       - { name: 粉丝包菜, price: ¥15 }
       - { name: 青椒干丝, price: ¥18 }
-      - { name: 青椒豆腐皮, price: ¥18 }
+      - name: 青椒豆腐皮
+        price: ¥18
+        image: ./qingjiao-doufupi.webp
+        note: 豆腐皮切丝，和青椒丝一起炒，锅气十足。
       - { name: 辣椒炒鸡蛋, price: ¥18 }
       - { name: 炒油麦菜, price: ¥18 }
       - { name: 蒜泥菠菜, price: ¥18 }

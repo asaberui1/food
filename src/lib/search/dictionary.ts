@@ -28,6 +28,8 @@ export type NearAliasRelation = {
   targets: readonly string[];
   confidence: number;
   note: string;
+  /** 只按原始查询词匹配，不参与 canonicalize 后的泛化 */
+  rawOnly?: boolean;
 };
 
 export const ALIAS_RELATIONS = relations as {
@@ -40,6 +42,8 @@ export type VegetableGroup = {
   canonical: string;
   aliases: readonly string[];
   note: string;
+  /** 是否绿叶时蔬；false 表示不进入「时蔬」类目，也不参与叶菜近似扩散。默认 true */
+  leafy?: boolean;
 };
 
 export const VEGETABLE_GROUPS = vegetables.groups as readonly VegetableGroup[];
@@ -55,9 +59,13 @@ export const GENERIC_TERMS: readonly string[] = searchTerms.categories;
 
 /** 菜名里的蔬菜叫法 → 规范名；用于「时蔬」类目召回和近义蔬菜扩散 */
 const VEGETABLE_CANONICAL = new Map<string, string>();
+const VEGETABLE_LEAFY = new Map<string, boolean>();
 for (const group of VEGETABLE_GROUPS) {
+  const canonical = normalizeText(group.canonical);
+  const leafy = group.leafy !== false;
+  VEGETABLE_LEAFY.set(canonical, leafy);
   for (const term of [group.canonical, ...group.aliases]) {
-    VEGETABLE_CANONICAL.set(normalizeText(term), normalizeText(group.canonical));
+    VEGETABLE_CANONICAL.set(normalizeText(term), canonical);
   }
 }
 
@@ -70,6 +78,21 @@ export function vegetablesIn(value: string): string[] {
   const found = new Set<string>();
   for (const [term, canonical] of VEGETABLE_CANONICAL) {
     if (norm.includes(term)) found.add(canonical);
+  }
+  return [...found];
+}
+
+export function isLeafyVegetable(value: string): boolean {
+  const canonical = VEGETABLE_CANONICAL.get(normalizeText(value));
+  return canonical ? VEGETABLE_LEAFY.get(canonical) === true : false;
+}
+
+/** 只返回绿叶时蔬类目：用于「时蔬」类目和叶菜近似扩散 */
+export function leafyVegetablesIn(value: string): string[] {
+  const norm = normalizeText(value);
+  const found = new Set<string>();
+  for (const [term, canonical] of VEGETABLE_CANONICAL) {
+    if (norm.includes(term) && VEGETABLE_LEAFY.get(canonical)) found.add(canonical);
   }
   return [...found];
 }

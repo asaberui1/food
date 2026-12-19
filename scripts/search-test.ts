@@ -614,6 +614,9 @@ if (existsSync(builtPath)) {
       ["雪里红", "雪菜"],
       ["柿子椒", "青椒"],
       ["包心菜", "包菜"],
+      ["莲花白", "手撕包菜"],
+      ["刀豆", "干锅扁豆"],
+      ["扁豆", "刀豆土豆"],
       ["豌豆苗", "豆苗"],
       ["拍黄瓜", "凉拌黄瓜"],
       ["豆腐干", "香干炒肉"],
@@ -715,6 +718,16 @@ if (existsSync(builtPath)) {
     assert.ok(suggest.includes("酸菜鱼"), "零结果建议应包含酸菜鱼");
     assert.ok(suggest.length <= 3, "零结果建议最多 3 个");
     assert.equal(real.search("骨头汤").hits[0]?.route, "nearAlias");
+    // 豆角类：泛称按近似召回豇豆；酸豆角只从豇豆按近似召回；四季豆不串到豇豆
+    assert.ok(real.search("豆角").hits.some((item) => item.name === "蒜泥豇豆" && item.route === "nearAlias"));
+    assert.ok(real.search("豇豆").hits.some((item) => item.name === "酸豆角肉丝" && item.route === "nearAlias"));
+    assert.ok(!real.search("四季豆").hits.some((item) => item.name === "酸豆角肉丝"));
+    // 非绿叶蔬菜不触发其他绿叶菜的近似；也不算时蔬
+    assert.ok(real.search("扁豆").hits.every((item) => item.route !== "nearAlias"));
+    for (const name of ["刀豆土豆", "干锅扁豆", "干煸刀豆"]) {
+      assert.ok(!real.search("时蔬").hits.some((item) => item.name === name), `时蔬 / ${name}`);
+    }
+    assert.ok(real.search("时蔬").hits.some((item) => item.name === "手撕包菜"));
 
     assert.ok(real.search("时件").hits.some((item) => item.name === "炒时件"));
     assert.ok(real.search("鸡杂").hits.some((item) => item.name === "炒时件"));

@@ -1,8 +1,8 @@
 ---
 name: 赣湘小炒
 added: "2026-12-13"
-updated: "2026-12-16"
-updateNote: "修正尖椒牛肉的辣度描述。"
+updated: "2026-12-19"
+updateNote: "补了野山笋肉丝、香干回锅肉照片和一桌 3 人消费记录。"
 cuisine: 湘菜、赣菜
 dining: both
 walkMinutes: 18
@@ -25,6 +25,9 @@ dishes:
   - name: 大蒜炒肉
     image: ./dasuan-chaorou.webp
 bills:
+  - people: 3
+    dishes: [野山笋肉丝, 香干回锅肉, 大蒜炒肉, 香菇青菜]
+    total: 86
   - people: 4
     dishes: [农家一碗香, 大蒜炒肉, 肉丝麻辣豆腐, 尖椒牛肉, 香菇青菜, 番茄汤]
     total: 142
@@ -147,7 +150,10 @@ menu:
       - { name: 香干腊肉, price: ¥25 }
       - { name: 蒜苔腊肉, price: ¥25 }
       - { name: 芹菜腊肉, price: ¥25 }
-      - { name: 野山笋肉丝, price: ¥25 }
+      - name: 野山笋肉丝
+        price: ¥25
+        image: ./yeshansun-rousi.webp
+        note: 野山笋切丁和肉丝一起炒，笋片脆嫩，肉丝入味，韭菜和辣椒提香。
       - { name: 回味荷包蛋, price: ¥23 }
       - { name: 腐竹炒肉, price: ¥23 }
       - { name: 毛豆肉丝, price: ¥23 }
@@ -161,7 +167,10 @@ menu:
         image: ./rousi-maladoufu.webp
         note: 内酯豆腐切块和碎肉段一起烧，酱香微辣，豆腐嫩滑。
       - { name: 蒜苔肉丝, price: ¥18 }
-      - { name: 香干回锅肉, price: ¥18 }
+      - name: 香干回锅肉
+        price: ¥18
+        image: ./xianggan-huiguorou.webp
+        note: 香干切片和回锅肉一起炒，香干有嚼劲，肉片酱香带辣。
       - { name: 香干肉丝, price: ¥17 }
       - { name: 长豆角肉丝, price: ¥17 }
       - { name: 香菇肉丝, price: ¥17 }
