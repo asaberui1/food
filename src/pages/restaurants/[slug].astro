@@ -843,6 +843,17 @@ const structuredData = {
       const header = document.querySelector(".site-header");
       const safeTop = () => (header ? header.getBoundingClientRect().bottom : 0) + 8;
 
+      const closeBillDishPopovers = () => {
+        cells.forEach((cell) => {
+          const otherPop = cell.querySelector(".bill-dish__popover");
+          const otherBtn = cell.querySelector(".bill-dish__button");
+          if (otherPop && !otherPop.hidden) {
+            otherPop.hidden = true;
+            otherBtn?.setAttribute("aria-expanded", "false");
+          }
+        });
+      };
+
       const place = (button, popover) => {
         const rect = button.getBoundingClientRect();
         const box = popover.getBoundingClientRect();
@@ -881,8 +892,12 @@ const structuredData = {
         };
         button.addEventListener("click", (event) => {
           event.preventDefault();
-          if (popover.hidden) open();
-          else close();
+          if (popover.hidden) {
+            closeBillDishPopovers();
+            open();
+          } else {
+            close();
+          }
         });
         document.addEventListener("click", (event) => {
           if (event.target.closest(".bill-dish")) return;
@@ -896,7 +911,7 @@ const structuredData = {
           const button = cell.querySelector(".bill-dish__button");
           if (!popover || !button) return;
           if (popover.hidden) return;
-          const rect = noteAnchorRect(button);
+          const rect = button.getBoundingClientRect();
           const offscreen =
             rect.bottom < safeTop() ||
             rect.top > window.innerHeight ||
@@ -944,6 +959,7 @@ const structuredData = {
             return;
           }
           closeBillHelp();
+          closeBillDishPopovers();
           pop.hidden = false;
           if (!placeBillHelp(button, pop)) {
             pop.hidden = true;
