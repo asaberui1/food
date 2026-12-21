@@ -11,7 +11,6 @@
  * 新增门店后要重跑脚本补图钉，否则这家店不会出现在图上——构建时会打印警告。
  */
 import { getCollection } from "astro:content";
-import { getImage } from "astro:assets";
 import pinnedSlugs from "../assets/map/pins.json";
 import { withBase } from "../lib/urls";
 
@@ -26,22 +25,15 @@ if (missing.length > 0) {
 }
 
 // 图钉点开后的小卡：店招图 + 进店链接
-const cards = await Promise.all(
-  shops
-    .filter((shop) => pinned.has(shop.id))
-    .map(async (shop) => {
-      const cover = shop.data.cover
-        ? await getImage({ src: shop.data.cover, width: 480, height: 300, fit: "cover", format: "webp" })
-        : null;
-      return {
-        id: shop.id,
-        name: shop.data.name,
-        cover: cover?.src ?? "",
-        href: withBase(`/restaurants/${shop.id}/`),
-        summary: shop.data.summary,
-      };
-    }),
-);
+const cards = shops
+  .filter((shop) => pinned.has(shop.id))
+  .map((shop) => ({
+    id: shop.id,
+    name: shop.data.name,
+    cover: shop.data.cover?.src ?? "",
+    href: withBase(`/restaurants/${shop.id}/`),
+    summary: shop.data.summary,
+  }));
 ---
 
 <dialog class="map-dialog" id="map-dialog" aria-labelledby="map-dialog-title">

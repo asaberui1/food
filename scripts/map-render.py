@@ -41,7 +41,8 @@ CAMPUS = (31.126958, 121.436930)
 SHOPS = [
     ("yunxi-jiujia", "云西酒家", 31.123970, 121.442079, "建华路", "s"),
     ("huajing-jiachangcai", "华泾家常菜", 31.123021, 121.439863, "建华路", "s"),
-    ("nanjing-tangbaodian", "南京汤包店", 31.123154, 121.440558, "建华路", "s"),
+    # 南京汤包店在建华路南侧、交叉小路东侧；原始 POI 偏到北侧且自动吸附落在小路上，手工校正到南侧临街
+    ("nanjing-tangbaodian", "南京汤包店", 31.1228346, 121.4407367, "建华路", "s"),
     ("huji-guotie", "胡记锅贴", 31.128805, 121.445465, "华发路", "s"),
     ("suzhou-cangshu-yangrou", "苏州藏书羊肉面馆", 31.128817, 121.445159, "华发路", "s"),
     ("niuboshi-niurou", "牛博士牛肉汤馆", 31.128812, 121.445042, "华发路", "s"),
@@ -53,8 +54,10 @@ SHOPS = [
     ("youziyouwei-jiangxixiaochao", "有滋有味·江西小炒", 31.126606, 121.429570, "业祥路", "s"),
     ("xibeihong-lamian", "西北红拉面", 31.137865, 121.437678, "罗香路", "s"),
     ("xiaominhang-jizhou", "小闵行鸡粥店", 31.137682, 121.436937, "罗香路", "s"),
-    ("ganxiang-xiaochao", "赣湘小炒", 31.12658, 121.42267, "莘朱路", "s"),
-    ("sichuan-fandian", "四川饭店", 31.12630, 121.42140, "莘朱路", "s"),
+    # 赣湘小炒原 POI 落在华泾港河道中心线上；按实地位置手工放到华泾港桥头西南侧、莘朱路南侧陆地
+    ("ganxiang-xiaochao", "赣湘小炒", 31.1262405, 121.4224557, "莘朱路", "s"),
+    # 四川饭店在朱行路西侧路边（原 POI 偏西像在小区里），手工向东校正到临街
+    ("sichuan-fandian", "四川饭店", 31.1263185, 121.4215507, "莘朱路", "s"),
     # 景联路绿亮园区，超出步行 20 分钟范围；用蓝色图钉区分
     ("haozailai-lucai", "好再来鲁菜馆", 31.102325, 121.444316, "景联路", "s"),
 ]
@@ -226,17 +229,28 @@ def street_point(p, street):
     return best
 
 
-# 门店多数贴着街边开，POI 坐标常常落在路中心线上：先吸附到所在街道，
-# 再统一往南挪 30 米（临街那排房子），本来就在弄堂深处的店保持原位。
-SNAP_PX = 24.0            # 离街 48 米内算「沿街」，再远就当作在弄堂/院子里
+# 部分门店的 POI 坐标落在街道中心线附近（例如百度 POI 转换误差），
+# 自动吸附到所属街道中心线后，再按 side（s=南侧/n=北侧）垂直偏移到临街一排。
+# 但它的假设并不适合所有店：在弄堂深处、POI 已在路北侧、或 POI 误差落到河道里的店，
+# 自动吸附会把人搬到错误位置，因此统一放进 NO_SNAP_SLUGS，使用原始/人工校正坐标。
+SNAP_PX = 24.0            # 约 69 米（当前 1200px 图宽下 0.348px/m）；只在 POI 落在中心线附近时触发
 SOUTH_OFFSET = 24 * SCALE  # 往南 24 米（临街那排房子）
 HEAD_R = 11.0               # 针头半径
 PIN_H = 27.0               # 针尖到针头圆心的距离：针尖才是门店的真实位置
 
+# 明确不参与街边吸附的店：
+# - 云西酒家：在菜市场后面的弄堂里，POI 离建华路约 55 米；旧阈值 14px 时本来不动，
+#   放宽到 24px 后被误吸到建华路南侧，南移约 80 米，改用原始坐标；
+# - 南京汤包店：实际在建华路南侧，自动吸附的垂直偏移会把它落到交叉小路中间，使用手工校正坐标；
+# - 赣湘小炒：原 POI 落在华泾港河道中心线上，使用手工校正的桥头西南侧坐标；
+# - 四川饭店：原 POI 偏西像在小区里面，手工向东校正到朱行路西侧路边。
+# 华泾家常菜的原始 POI 本来就在建华路临街范围内，仍参与自动吸附（s → 南侧）。
+NO_SNAP_SLUGS = {"yunxi-jiujia", "nanjing-tangbaodian", "ganxiang-xiaochao", "sichuan-fandian"}
+
 placed = []
 for slug, label, lat, lon, street, side in SHOPS:
     p = px(lat, lon)
-    snapped = street_point(p, street)
+    snapped = None if slug in NO_SNAP_SLUGS else street_point(p, street)
     if snapped and snapped[0] < SNAP_PX:
         shift = SOUTH_OFFSET if side == "s" else -SOUTH_OFFSET
         x, y = snapped[1][0], snapped[1][1] + shift

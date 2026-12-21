@@ -226,9 +226,9 @@
 <g class="map-pins" font-family="PingFang SC, Noto Sans SC, sans-serif">
 <a href="{{base}}restaurants/yunxi-jiujia/" class="map-pin" data-map-slug="yunxi-jiujia">
 <title>云西酒家</title>
-<ellipse cx="870" cy="875" rx="3.2" ry="1.4" fill="#0b0806" opacity="0.45"/>
-<path d="M870 874V849" stroke="#9b938a" stroke-width="2.2" stroke-linecap="round"/>
-<circle cx="870" cy="847" r="11.0" fill="#d34731" stroke="#fbf0dc" stroke-width="2.2"/>
+<ellipse cx="864" cy="848" rx="3.2" ry="1.4" fill="#0b0806" opacity="0.45"/>
+<path d="M864 847V822" stroke="#9b938a" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="864" cy="820" r="11.0" fill="#d34731" stroke="#fbf0dc" stroke-width="2.2"/>
 </a>
 <a href="{{base}}restaurants/huajing-jiachangcai/" class="map-pin" data-map-slug="huajing-jiachangcai">
 <title>华泾家常菜</title>
@@ -238,9 +238,9 @@
 </a>
 <a href="{{base}}restaurants/nanjing-tangbaodian/" class="map-pin" data-map-slug="nanjing-tangbaodian">
 <title>南京汤包店</title>
-<ellipse cx="815" cy="892" rx="3.2" ry="1.4" fill="#0b0806" opacity="0.45"/>
-<path d="M815 891V866" stroke="#9b938a" stroke-width="2.2" stroke-linecap="round"/>
-<circle cx="815" cy="864" r="11.0" fill="#d34731" stroke="#fbf0dc" stroke-width="2.2"/>
+<ellipse cx="820" cy="892" rx="3.2" ry="1.4" fill="#0b0806" opacity="0.45"/>
+<path d="M820 891V866" stroke="#9b938a" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="820" cy="864" r="11.0" fill="#d34731" stroke="#fbf0dc" stroke-width="2.2"/>
 </a>
 <a href="{{base}}restaurants/huji-guotie/" class="map-pin" data-map-slug="huji-guotie">
 <title>胡记锅贴</title>
@@ -310,15 +310,15 @@
 </a>
 <a href="{{base}}restaurants/ganxiang-xiaochao/" class="map-pin" data-map-slug="ganxiang-xiaochao">
 <title>赣湘小炒</title>
-<ellipse cx="221" cy="748" rx="3.2" ry="1.4" fill="#0b0806" opacity="0.45"/>
-<path d="M221 747V722" stroke="#9b938a" stroke-width="2.2" stroke-linecap="round"/>
-<circle cx="221" cy="720" r="11.0" fill="#d34731" stroke="#fbf0dc" stroke-width="2.2"/>
+<ellipse cx="214" cy="761" rx="3.2" ry="1.4" fill="#0b0806" opacity="0.45"/>
+<path d="M214 760V735" stroke="#9b938a" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="214" cy="733" r="11.0" fill="#d34731" stroke="#fbf0dc" stroke-width="2.2"/>
 </a>
 <a href="{{base}}restaurants/sichuan-fandian/" class="map-pin" data-map-slug="sichuan-fandian">
 <title>四川饭店</title>
-<ellipse cx="179" cy="759" rx="3.2" ry="1.4" fill="#0b0806" opacity="0.45"/>
-<path d="M179 758V733" stroke="#9b938a" stroke-width="2.2" stroke-linecap="round"/>
-<circle cx="179" cy="731" r="11.0" fill="#d34731" stroke="#fbf0dc" stroke-width="2.2"/>
+<ellipse cx="184" cy="758" rx="3.2" ry="1.4" fill="#0b0806" opacity="0.45"/>
+<path d="M184 757V732" stroke="#9b938a" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="184" cy="730" r="11.0" fill="#d34731" stroke="#fbf0dc" stroke-width="2.2"/>
 </a>
 <a href="{{base}}restaurants/haozailai-lucai/" class="map-pin is-far" data-map-slug="haozailai-lucai">
 <title>好再来鲁菜馆</title>
@@ -328,11 +328,11 @@
 </a>
 </g>
 <g class="map-shopnames" font-family="PingFang SC, Noto Sans SC, sans-serif">
-<path d="M870 847L887 858" stroke="#7d6a56" stroke-width="1" opacity="0.65"/>
+<path d="M864 820L881 831" stroke="#7d6a56" stroke-width="1" opacity="0.65"/>
 <a href="{{base}}restaurants/yunxi-jiujia/" class="map-label" data-map-slug="yunxi-jiujia">
 <title>云西酒家</title>
-<rect x="890" y="847" width="62" height="22" fill="transparent" pointer-events="all"/>
-<text x="893" y="858" font-size="14.0" fill="#fbf0dc" text-anchor="start" dominant-baseline="middle" stroke="#14100c" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">云西酒家</text>
+<rect x="884" y="820" width="62" height="22" fill="transparent" pointer-events="all"/>
+<text x="887" y="831" font-size="14.0" fill="#fbf0dc" text-anchor="start" dominant-baseline="middle" stroke="#14100c" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">云西酒家</text>
 </a>
 <path d="M793 871L776 882" stroke="#7d6a56" stroke-width="1" opacity="0.65"/>
 <a href="{{base}}restaurants/huajing-jiachangcai/" class="map-label" data-map-slug="huajing-jiachangcai">
@@ -340,7 +340,7 @@
 <rect x="697" y="871" width="76" height="22" fill="transparent" pointer-events="all"/>
 <text x="770" y="882" font-size="14.0" fill="#fbf0dc" text-anchor="end" dominant-baseline="middle" stroke="#14100c" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">华泾家常菜</text>
 </a>
-<path d="M815 864L797 831" stroke="#7d6a56" stroke-width="1" opacity="0.65"/>
+<path d="M820 864L797 831" stroke="#7d6a56" stroke-width="1" opacity="0.65"/>
 <a href="{{base}}restaurants/nanjing-tangbaodian/" class="map-label" data-map-slug="nanjing-tangbaodian">
 <title>南京汤包店</title>
 <rect x="718" y="820" width="76" height="22" fill="transparent" pointer-events="all"/>
@@ -412,13 +412,13 @@
 <rect x="583" y="296" width="90" height="22" fill="transparent" pointer-events="all"/>
 <text x="670" y="307" font-size="14.0" fill="#fbf0dc" text-anchor="end" dominant-baseline="middle" stroke="#14100c" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">小闵行鸡粥店</text>
 </a>
-<path d="M221 720L160 751" stroke="#7d6a56" stroke-width="1" opacity="0.65"/>
+<path d="M214 733L160 751" stroke="#7d6a56" stroke-width="1" opacity="0.65"/>
 <a href="{{base}}restaurants/ganxiang-xiaochao/" class="map-label" data-map-slug="ganxiang-xiaochao">
 <title>赣湘小炒</title>
 <rect x="95" y="740" width="62" height="22" fill="transparent" pointer-events="all"/>
 <text x="154" y="751" font-size="14.0" fill="#fbf0dc" text-anchor="end" dominant-baseline="middle" stroke="#14100c" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">赣湘小炒</text>
 </a>
-<path d="M179 731L162 720" stroke="#7d6a56" stroke-width="1" opacity="0.65"/>
+<path d="M184 730L162 720" stroke="#7d6a56" stroke-width="1" opacity="0.65"/>
 <a href="{{base}}restaurants/sichuan-fandian/" class="map-label" data-map-slug="sichuan-fandian">
 <title>四川饭店</title>
 <rect x="97" y="709" width="62" height="22" fill="transparent" pointer-events="all"/>
