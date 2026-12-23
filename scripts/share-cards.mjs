@@ -174,8 +174,10 @@ async function buildCard(dir) {
     people: Number(m[1]),
     total: Number(m[2]),
   }));
-  const avg = bills.length
-    ? Math.round(bills.reduce((sum, b) => sum + b.total / b.people, 0) / bills.length)
+  // 所有消费记录合并按人数加权：总金额 ÷ 总人数
+  const totalPeople = bills.reduce((sum, b) => sum + b.people, 0);
+  const avg = bills.length && totalPeople > 0
+    ? Math.round(bills.reduce((sum, b) => sum + b.total, 0) / totalPeople)
     : null;
 
   // 推荐菜前三

@@ -729,6 +729,36 @@ if (existsSync(builtPath)) {
     }
     assert.ok(real.search("时蔬").hits.some((item) => item.name === "手撕包菜"));
 
+    // 圆子 / 小圆子 / 汤圆 与 酒酿 / 醪糟：精确别名 + 近似关系
+    assert.ok(real.search("圆子").hits.some((item) => item.name.includes("圆子")), "圆子应命中酒酿圆子类");
+    assert.ok(real.search("醪糟").hits.some((item) => item.name.includes("酒酿")), "醪糟应命中酒酿类");
+    assert.ok(real.search("酒酿汤圆").hits.some((item) => item.name.includes("圆子")), "酒酿汤圆应近似命中酒酿圆子");
+    assert.ok(real.search("醪糟小汤圆").hits.some((item) => item.name.includes("圆子")), "醪糟小汤圆应近似命中酒酿小圆子");
+    assert.ok(real.search("醪糟粉子").hits.some((item) => item.name.includes("圆子")), "醪糟粉子应近似命中酒酿圆子类");
+    assert.ok(real.search("汤圆").hits.some((item) => item.name.includes("圆子")), "汤圆应近似命中酒酿圆子类");
+    assert.ok(real.search("圆子").hits.some((item) => item.name.includes("汤圆")), "圆子应近似命中汤圆类");
+
+    // 大类 / 低置信度：默认仍拦截，force 后才展开
+    const riceDefault = real.search("米饭");
+    assert.equal(riceDefault.hits.length, 0);
+    assert.equal(riceDefault.reason, "generic");
+    const riceForced = real.search("米饭", { force: true });
+    assert.ok(riceForced.hits.length > 10, "米饭大类 force 后应超过 10 道");
+    const dumplingDefault = real.search("饺子");
+    assert.equal(dumplingDefault.hits.length, 0);
+    assert.equal(dumplingDefault.reason, "generic");
+    const dumplingForced = real.search("饺子", { force: true });
+    assert.ok(dumplingForced.hits.length > 0, "饺子大类 force 后应有结果");
+    const beltfish = real.search("带鱼");
+    assert.equal(beltfish.reason, undefined, "带鱼是具体食材，不应再被判成 short");
+    assert.ok(beltfish.hits.length >= 1 && beltfish.hits.some((item) => item.name.includes("带鱼")), "带鱼应直接命中带鱼菜");
+    const shortDefault = real.search("炒肉");
+    assert.equal(shortDefault.hits.length, 0);
+    assert.equal(shortDefault.reason, "short");
+    const shortForced = real.search("炒肉", { force: true });
+    assert.ok(shortForced.hits.length > 10, "低置信度短词 force 后应返回全部候选");
+    console.log("  ✓ 大类/低置信度仍要搜索：米饭、饺子、炒肉 force 展开正常；带鱼直接命中");
+
     assert.ok(real.search("时件").hits.some((item) => item.name === "炒时件"));
     assert.ok(real.search("鸡杂").hits.some((item) => item.name === "炒时件"));
     assert.ok(real.search("鸡胗").hits.some((item) => item.name === "炒时件"));

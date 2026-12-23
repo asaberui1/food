@@ -72,11 +72,17 @@ export function billPerPerson(bill: Bill): number {
   return Math.round(bill.total / bill.people);
 }
 
-/** 人均按所有消费记录动态折算 */
+/**
+ * 人均按所有消费记录加权折算：总消费金额 ÷ 总用餐人数。
+ * 不能对每次消费的「人均」再取简单平均，否则 2 人的小桌会和 10 人的聚餐等权，
+ * 人头少、人均高的记录会把整体人均拉偏。
+ */
 export function averagePerPerson(bills: Bill[]): number | null {
   if (!bills.length) return null;
-  const sum = bills.reduce((total, bill) => total + bill.total / bill.people, 0);
-  return Math.round(sum / bills.length);
+  const totalSpend = bills.reduce((sum, bill) => sum + bill.total, 0);
+  const totalPeople = bills.reduce((sum, bill) => sum + bill.people, 0);
+  if (totalPeople <= 0) return null;
+  return Math.round(totalSpend / totalPeople);
 }
 
 /** 卡片和详情页上的「人均」文案 */

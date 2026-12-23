@@ -199,6 +199,7 @@ export function mountSearch(): void {
   let ticket = 0;
   let currentHits: SearchHit[] = [];
   let visibleCount = 0;
+  let forcedKind: "generic" | "short" | null = null;
   let lastInputAt = 0;
 
   const debugSearch = new URLSearchParams(window.location.search).has("debug-search");
@@ -284,6 +285,18 @@ export function mountSearch(): void {
     }
   };
 
+  const appendForceButton = (container: HTMLElement, kind: "generic" | "short"): void => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "search-force";
+    button.textContent = "仍要搜索";
+    button.addEventListener("click", () => {
+      forcedKind = kind;
+      void runSearch();
+    });
+    container.append(button);
+  };
+
   const render = (outcome: SearchOutcome, raw: string): void => {
     if (errorBox) errorBox.hidden = true;
     results.replaceChildren();
@@ -292,8 +305,7 @@ export function mountSearch(): void {
     const primary = outcome.hits.filter((hit) => !isApproximate(hit));
     const approximate = outcome.hits.filter(isApproximate);
     currentHits = [...primary, ...approximate];
-    visibleCount =
-      primary.length > 0 ? Math.min(10, primary.length) : Math.min(10, currentHits.length);
+    visibleCount = primary.length > 0 ? Math.min(10, primary.length) : Math.min(10, currentHits.length);
 
     if (!currentHits.length) {
       if (moreButton) moreButton.hidden = true;
@@ -302,8 +314,10 @@ export function mountSearch(): void {
 
       if (outcome.reason === "generic") {
         empty.textContent = `「${raw.trim()}」是个大类，范围太大。换具体菜名试试，比如「鱼香肉丝」「回锅肉」。`;
+        appendForceButton(empty, "generic");
       } else if (outcome.reason === "short") {
         empty.textContent = "输入字数较少，暂时没有置信度高的结果，多写两个字试试吧。";
+        appendForceButton(empty, "short");
       } else {
         empty.append("没有搜到这道菜，换个关键词试试吧。");
         const suggestions = outcome.suggestions ?? [];
@@ -361,7 +375,7 @@ export function mountSearch(): void {
       if (current !== ticket) return;
 
       const queryStarted = performance.now();
-      const outcome = engine.search(raw);
+      const outcome = engine.search(raw, { force: forcedKind !== null });
       recordTiming("search:query", performance.now() - queryStarted);
       if (current !== ticket) return;
 
@@ -411,6 +425,7 @@ export function mountSearch(): void {
     results.replaceChildren();
     currentHits = [];
     visibleCount = 0;
+    forcedKind = null;
     if (moreButton) moreButton.hidden = true;
     empty.hidden = true;
     results.removeAttribute("aria-busy");
@@ -505,10 +520,12 @@ export function mountSearch(): void {
 
   input.addEventListener("compositionend", () => {
     composing = false;
+    forcedKind = null;
     schedule();
   });
 
   input.addEventListener("input", () => {
+    forcedKind = null;
     if (!composing) schedule();
   });
 

@@ -12,7 +12,7 @@ import {
 import { hydrateSearchData } from "./hydrate";
 import { codePointLength, isPinyinQuery, normalizeText } from "./normalize";
 import { KNOWN_TERMS, canonicalize } from "./synonyms";
-import type { MatchRoute, PreparedDish, SearchData, SearchHit, SearchOutcome } from "./types";
+import type { MatchRoute, PreparedDish, SearchData, SearchHit, SearchOptions, SearchOutcome } from "./types";
 
 /**
  * 四层里的第 2、3 层：多路召回 + 加权排序。
@@ -85,6 +85,14 @@ const FUZZY_CANDIDATES = 40;
 const PINYIN_FUZZY_CANDIDATES = 30;
 
 const GENERIC = new Set(GENERIC_TERMS.map(normalizeText));
+/** 大类词被「仍要搜索」强行展开时，映射到菜单里实际会出现的字面关键词 */
+const GENERIC_BROWSE_KEYWORDS: Readonly<Record<string, readonly string[]>> = {
+  米饭: ["饭"],
+  白饭: ["饭"],
+  面条: ["面"],
+  饺子: ["饺"],
+  包子: ["包子", "小笼包", "汤包", "生煎包", "叉烧包", "肉包", "菜包", "豆沙包", "奶黄包"],
+};
 /** 时蔬类目只收“菜”，不收荠菜馄饨、生菜炒饭这类主食；不要用裸「包」误伤包菜 */
 const VEG_STAPLE =
   /(馄饨|水饺|饺子|小笼包|汤包|灌汤包|生煎包|叉烧包|肉包|菜包|豆沙包|奶黄包|包子|饼|炒饭|盖饭|盖浇饭|拌面|汤面|面|粉丝|粉|粥|年糕|饭)/;
@@ -481,7 +489,7 @@ function scoreApprox(
 }
 
 export type SearchEngine = {
-  search: (raw: string) => SearchOutcome;
+  search: (raw: string, options?: SearchOptions) => SearchOutcome;
   size: number;
 };
 
@@ -517,6 +525,7 @@ function groupHits(
   query: string,
   queryVeg: string | undefined,
   vegetableCategory: boolean,
+  includeShort = false,
 ): SearchHit[] {
 // 同义词和跨店同款合成一张卡：按 canon 分组，组里每个店一行
 const buckets = new Map<string, ScoredHit[]>();
@@ -610,13 +619,15 @@ groups.sort(
 
 // 两个字以内的菜（土豆、白菜、卤蛋、米饭…）不返回：它们要么是涮菜/浇头，
 // 要么是主食，搜出来没有决策价值；这条规则在搜索框注释里向用户说明。
-const visibleGroups = groups.filter(
-  (group) =>
-    codePointLength(group.name) > 2 ||
-    isStandaloneTwoChar(group.name) ||
-    (queryVeg !== undefined && vegetablesIn(group.name).length > 0) ||
-    (vegetableCategory && leafyVegetablesIn(group.name).length > 0),
-);
+const visibleGroups = includeShort
+  ? groups
+  : groups.filter(
+      (group) =>
+        codePointLength(group.name) > 2 ||
+        isStandaloneTwoChar(group.name) ||
+        (queryVeg !== undefined && vegetablesIn(group.name).length > 0) ||
+        (vegetableCategory && leafyVegetablesIn(group.name).length > 0),
+    );
 
 const hits = visibleGroups.map(
   ({ tie: _tie, popularity: _popularity, minPrice: _minPrice, overlap: _overlap, ...hit }) =>
@@ -747,12 +758,41 @@ export function createSearchEngine(index: SearchData): SearchEngine {
       .map(([name]) => name);
   };
 
-  const run = (query: string): SearchOutcome => {
+  /** 用户点「仍要搜索」时的大类浏览：按大类词的字面/常见菜单写法召回，不套 2 字菜名隐藏规则 */
+  const browseGeneric = (query: string): SearchOutcome => {
+    const keywords = GENERIC_BROWSE_KEYWORDS[query] ?? [query];
+    const rows: ScoredHit[] = [];
+    for (const dish of dishes) {
+      const targets = [dish.norm, dish.canon, ...dish.aliases, ...dish.aliasCanon];
+      const literal = dish.norm.includes(query) || dish.canon.includes(query);
+      const keywordHit = keywords.some((keyword) => targets.some((value) => value.includes(keyword)));
+      if (!literal && !keywordHit) continue;
+
+      const shop = shops[dish.shop];
+      rows.push(
+        toScoredHit(
+          dish,
+          shop,
+          literal ? SCORE.nameExact : SCORE.nameContains,
+          "name",
+          0,
+          literalOverlapScore(query, dish.norm),
+        ),
+      );
+    }
+    const hits = groupHits(rows, query, undefined, false, true);
+    return { hits, total: hits.length };
+  };
+
+  const run = (query: string, force = false): SearchOutcome => {
     if (!query) return { hits: [], total: 0 };
 
-    // 泛类别本身不返回结果：输入「米饭」「面条」「盖浇饭」是来逛菜单的，
-    // 不是来点名某道菜的。具体到「黄焖鸡米饭」「鱼香肉丝盖浇饭」仍然能搜。
-    if (GENERIC.has(query)) return { hits: [], total: 0, reason: "generic" };
+    // 泛类别默认不返回结果：输入「米饭」「面条」「盖浇饭」是来逛菜单的，
+    // 不是来点名某道菜的。点「仍要搜索」后才展开大类。
+    if (GENERIC.has(query)) {
+      if (!force) return { hits: [], total: 0, reason: "generic" };
+      return browseGeneric(query);
+    }
 
     const queryCanon = canonicalize(query);
     const queryLength = codePointLength(query);
@@ -763,7 +803,9 @@ export function createSearchEngine(index: SearchData): SearchEngine {
     // 「盖浇饭」这类泛词即使 3 个字也仍然被 generic 拦住。
     const synonymQuery = queryCanon !== query;
     const knownTerm = KNOWN_TERMS.has(query) || KNOWN_TERMS.has(queryCanon);
-    const allowContains = queryLength >= 3 || (queryLength >= 2 && (synonymQuery || knownTerm));
+    const shortenForced = force && queryLength <= 2 && !knownTerm && !synonymQuery;
+    const allowContains =
+      queryLength >= 3 || (queryLength >= 2 && (synonymQuery || knownTerm || shortenForced));
     // 别名的“包含”只对 3 个字以上开放：两个字时同义词已经由 canonicalize 覆盖，
     // 再拿别名去包含只会把「鸡蛋」扩散成所有「蛋X」的变体。
     const allowAliasContains = queryLength >= 3;
@@ -861,11 +903,11 @@ export function createSearchEngine(index: SearchData): SearchEngine {
         a.shopName.localeCompare(b.shopName, "zh-Hans-CN"),
     );
 
-    const hits = groupHits(rows, query, queryVeg, vegetableCategory);
+    const hits = groupHits(rows, query, queryVeg, vegetableCategory, force);
     const total = hits.length;
 
     const reason: SearchOutcome["reason"] =
-      total === 0 && queryLength <= 2 && !knownTerm && !synonymQuery ? "short" : undefined;
+      total === 0 && !force && queryLength <= 2 && !knownTerm && !synonymQuery ? "short" : undefined;
 
     const suggestions = total === 0 && reason === undefined ? suggestNames(query, queryCanon) : [];
 
@@ -879,16 +921,18 @@ export function createSearchEngine(index: SearchData): SearchEngine {
 
   return {
     size: dishes.length,
-    search(raw: string) {
+    search(raw: string, options?: SearchOptions) {
       // ü 在拼音输入里通常打成 v，查询侧也统一一下
       const query = normalizeText(raw).replace(/ü/g, "v");
       if (!query) return { hits: [], total: 0 };
 
-      const cached = cache.get(query);
+      const force = options?.force === true;
+      const cacheKey = force ? `${query}\u0000force` : query;
+      const cached = cache.get(cacheKey);
       if (cached) return cached;
 
-      const outcome = run(query);
-      cache.set(query, outcome);
+      const outcome = run(query, force);
+      cache.set(cacheKey, outcome);
       if (cache.size > CACHE_SIZE) {
         const oldest = cache.keys().next().value;
         if (oldest !== undefined) cache.delete(oldest);

@@ -1482,6 +1482,24 @@ body:has(.shop-toc) .site-footer{
 }.search-suggestion:focus-visible{
   outline: 2px solid var(--focus);
   outline-offset: 3px;
+}.search-force{
+  margin-left: 0.35em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ember);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 140ms ease;
+}.search-force:hover,
+.search-force:focus-visible{
+  color: #ffad4d;
+}.search-force:focus-visible{
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }.search-status{
   margin: 0 0 1.25rem;
   color: var(--ember);

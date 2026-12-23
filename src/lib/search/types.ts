@@ -96,6 +96,11 @@ export type SearchHit = {
   aliases: string[];
 };
 
+export type SearchOptions = {
+  /** 仍要搜索：generic 大类返回全部命中；低置信度的短词放低包含门槛并返回候选 */
+  force?: boolean;
+};
+
 export type SearchOutcome = {
   /** 所有结果；UI 默认只渲染前 10 条，可展开剩余 */
   hits: SearchHit[];

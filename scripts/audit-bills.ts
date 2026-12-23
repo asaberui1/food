@@ -7,7 +7,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
-import { billComposition, kindOf } from "../src/lib/bills";
+import { averagePerPerson, billComposition, kindOf } from "../src/lib/bills";
 
 const dir = "src/content/restaurants";
 const errors: string[] = [];
@@ -45,6 +45,15 @@ for (const [prefix, expected] of expectedRows) {
   if (row !== `${prefix}：${expected}`) {
     errors.push(`${prefix} 期望「${expected}」，实际「${row ?? "没有找到"}」`);
   }
+}
+
+// 人均必须按人数加权：2 人 100 + 8 人 800 → 总 900 / 10 人 = 90，不能是 (50+100)/2 = 75
+const weightedAverage = averagePerPerson([
+  { people: 2, total: 100 },
+  { people: 8, total: 800 },
+] as any);
+if (weightedAverage !== 90) {
+  errors.push(`人均加权平均自检失败：期望 90，实际 ${weightedAverage}`);
 }
 
 if (errors.length) {
