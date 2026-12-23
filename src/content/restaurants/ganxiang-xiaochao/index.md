@@ -1,8 +1,8 @@
 ---
 name: 赣湘小炒
 added: "2026-12-13"
-updated: "2026-12-19"
-updateNote: "补了野山笋肉丝、香干回锅肉照片和一桌 3 人消费记录。"
+updated: "2026-12-23"
+updateNote: "补了八道菜照片、说明和一桌 11 人消费记录。"
 cuisine: 湘菜、赣菜
 dining: both
 walkMinutes: 18
@@ -31,6 +31,9 @@ bills:
   - people: 4
     dishes: [农家一碗香, 大蒜炒肉, 肉丝麻辣豆腐, 尖椒牛肉, 香菇青菜, 番茄汤]
     total: 142
+  - people: 11
+    dishes: [回味荷包蛋, 酸辣鸡杂, 油豆腐炒肉, 土豆牛肉, 手撕包菜, 长豆角肉丝, 韭菜豆皮, 蒜苔肉丝, 野山笋回锅肉, 香菇青菜, 农家一碗香, 番茄汤, 肉丝麻辣豆腐, 尖椒牛肉]
+    total: 318
 menu:
   - title: 木桶饭
     items:
@@ -50,6 +53,10 @@ menu:
       - { name: 干豆角腊肉木桶饭, price: ¥18 }
       - { name: 毛豆鸡块木桶饭, price: ¥18 }
       - { name: 干豆角回锅肉木桶饭, price: ¥18 }
+      - name: 野山笋回锅肉木桶饭
+        price: ¥18
+        image: ./yeshansun-huiguorou.webp
+        note: 回锅肉和野山笋一起炒，笋脆、肉片肥瘦相间，带一点辣。
       - { name: 蒜苔腊肉木桶饭, price: ¥18 }
       - { name: 草鸡排骨木桶饭, price: ¥18 }
       - { name: 野山笋肉丝木桶饭, price: ¥16 }
@@ -93,10 +100,6 @@ menu:
       - { name: 麻辣豆腐木桶饭, price: ¥13 }
       - { name: 酸辣土豆丝木桶饭, price: ¥11 }
       - { name: 酸辣大白菜木桶饭, price: ¥11 }
-      - name: 野山笋回锅肉木桶饭
-        price: ¥18
-        image: ./yeshansun-huiguorou.webp
-        note: 回锅肉和野山笋一起炒，笋脆、肉片肥瘦相间，带一点辣。
   - title: 江西小炒
     items:
       - { name: 香辣基围虾, price: ¥58 }
@@ -121,7 +124,10 @@ menu:
         image: ./jianjiao-niurou.webp
         note: 牛肉片和尖椒大火爆炒，牛肉嫩，辣味适中。
       - { name: 辣子鸡, price: ¥30 }
-      - { name: 土豆牛肉, price: ¥30 }
+      - name: 土豆牛肉
+        price: ¥30
+        image: ./tudou-niurou.webp
+        note: 土豆切片和牛肉片一起炒，土豆软糯，牛肉嫩，酱香带一点辣。
       - { name: 酸辣鸡尖, price: ¥30 }
       - { name: 毛豆牛肉, price: ¥30 }
       - { name: 毛豆鸡肉, price: ¥30 }
@@ -141,11 +147,17 @@ menu:
         image: ./dasuan-chaorou.webp
         note: 蒜苗和肉片一起炒，蒜苗脆嫩，肉片偏瘦，香味足。
       - { name: 小炒肉, price: ¥25 }
-      - { name: 油豆腐炒肉, price: ¥25 }
+      - name: 油豆腐炒肉
+        price: ¥25
+        image: ./youdoufu-chaorou.webp
+        note: 油豆腐对剖，和肉片、青椒一起炒，吸满肉汁，软中带韧。
       - { name: 尖椒香肠, price: ¥25 }
       - { name: 干豆角腊肉, price: ¥25 }
       - { name: 小炒猪油渣, price: ¥25 }
-      - { name: 酸辣鸡杂, price: ¥25 }
+      - name: 酸辣鸡杂
+        price: ¥25
+        image: ./suanla-jiza.webp
+        note: 鸡杂切小块，和青红椒、蒜苗一起大火爆炒，口感脆韧，酸辣开胃。
       - { name: 野山笋腊肉, price: ¥25 }
       - { name: 香干腊肉, price: ¥25 }
       - { name: 蒜苔腊肉, price: ¥25 }
@@ -154,25 +166,37 @@ menu:
         price: ¥25
         image: ./yeshansun-rousi.webp
         note: 野山笋切丁和肉丝一起炒，笋片脆嫩，肉丝入味，韭菜和辣椒提香。
-      - { name: 回味荷包蛋, price: ¥23 }
+      - name: 回味荷包蛋
+        price: ¥23
+        image: ./huiwei-hebaodan.webp
+        note: 荷包蛋切块后加蒜苗、芹菜和红椒一起烧，咸鲜微辣。
       - { name: 腐竹炒肉, price: ¥23 }
       - { name: 毛豆肉丝, price: ¥23 }
       - { name: 酱爆猪肝, price: ¥23 }
       - { name: 家常豆腐, price: ¥23 }
       - { name: 干豆角肉丝, price: ¥23 }
-      - { name: 韭菜豆皮, price: ¥18 }
+      - name: 韭菜豆皮
+        price: ¥18
+        image: ./jiucai-doupi.webp
+        note: 豆皮切条和韭菜、红椒一起炒，豆皮滑韧，韭菜香脆，口味清爽。
       - { name: 回锅肉, price: ¥18 }
       - name: 肉丝麻辣豆腐
         price: ¥18
         image: ./rousi-maladoufu.webp
         note: 内酯豆腐切块和碎肉段一起烧，酱香微辣，豆腐嫩滑。
-      - { name: 蒜苔肉丝, price: ¥18 }
+      - name: 蒜苔肉丝
+        price: ¥18
+        image: ./suantai-rousi.webp
+        note: 蒜苔切段和肉丝一起炒，加了几颗干辣椒。
       - name: 香干回锅肉
         price: ¥18
         image: ./xianggan-huiguorou.webp
         note: 香干切片和回锅肉一起炒，香干有嚼劲，肉片酱香带辣。
       - { name: 香干肉丝, price: ¥17 }
-      - { name: 长豆角肉丝, price: ¥17 }
+      - name: 长豆角肉丝
+        price: ¥17
+        image: ./changdoujiao-rousi.webp
+        note: 豇豆切段和肉丝一起炒，比较清爽。
       - { name: 香菇肉丝, price: ¥17 }
       - { name: 肉沫茄子, price: ¥17 }
       - { name: 芹菜肉丝, price: ¥17 }
@@ -188,7 +212,10 @@ menu:
         price: ¥15
         image: ./xianggu-qingcai.webp
         note: 青菜、香菇加蒜末清炒，勾薄芡，青菜的刀功略显敷衍。
-      - { name: 手撕包菜, price: ¥15 }
+      - name: 手撕包菜
+        price: ¥15
+        image: ./shousi-baocai.webp
+        note: 包菜手撕后大火爆炒，配干辣椒和蒜末，出锅前淋一圈糖醋汁。
       - { name: 酸辣土豆丝, price: ¥15 }
       - { name: 花生米, price: ¥10 }
   - title: 锅仔类

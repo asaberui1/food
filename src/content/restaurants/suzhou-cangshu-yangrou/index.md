@@ -1,8 +1,8 @@
 ---
 name: 苏州藏书羊肉面馆
 added: "2026-11-18"
-updated: "2026-11-25"
-updateNote: "按反馈修订了部分菜品说明。"
+updated: "2026-12-23"
+updateNote: "补了白切羊肉粉丝汤、白切羊肉汤面的照片和说明。"
 cuisine: 汤锅
 dining: both
 walkMinutes: 10
@@ -79,14 +79,20 @@ menu:
   - title: 主食类
     items:
       - { name: 红烧羊肉汤面, price: ¥29 }
-      - { name: 白切羊肉汤面, price: ¥29 }
+      - name: 白切羊肉汤面
+        price: ¥29
+        image: ./baijie-yangrou-tangmian.webp
+        note: 清汤细面配二两白切羊肉，面条是苏式面，配了一些鸡毛菜。
       - { name: 羊糕汤面, price: ¥29 }
       - { name: 羊肚汤面, price: ¥29 }
       - { name: 羊杂汤面, price: ¥29 }
       - { name: 红烧羊肉拌面, price: ¥30 }
       - { name: 白切羊肉拌面, price: ¥30 }
       - { name: 羊糕拌面, price: ¥30 }
-      - { name: 白切羊肉粉丝汤, price: ¥35 }
+      - name: 白切羊肉粉丝汤
+        price: ¥35
+        image: ./baijie-yangrou-fensitang.webp
+        note: 清汤里有白切羊肉片、粉丝。
       - { name: 红烧羊肉粉丝汤, price: ¥35 }
       - { name: 羊杂粉丝汤, price: ¥35 }
       - { name: 羊肉汤, price: ¥30 }

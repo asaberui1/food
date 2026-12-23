@@ -1,8 +1,8 @@
 ---
 name: 华泾家常菜
 added: "2026-11-17"
-updated: "2026-12-18"
-updateNote: "补了五道菜照片、说明和一桌 4 人消费记录。"
+updated: "2026-12-23"
+updateNote: "补了红烧大肠、香菇青菜、锅包肉、酒酿小圆子的照片说明和一桌 4 人消费记录。"
 cuisine: 本帮菜
 dining: both
 walkMinutes: 18
@@ -44,6 +44,9 @@ bills:
   - people: 4
     dishes: [茄汁排条, 干煎带鱼, 炒青菜, 泡椒肚片, 铁板牛肉, 金黄玉米烙]
     total: 174
+  - people: 4
+    dishes: [红烧大肠, 香菇青菜, 锅包肉, 酒酿小圆子, 爆炒猪耳, 爆炒牛肉]
+    total: 175
 menu:
   - title: 汤类
     items:
@@ -67,7 +70,10 @@ menu:
       - { name: 猪肝蘑菇番茄汤, price: ¥22 }
       - { name: 榨菜肉丝蛋汤, price: ¥16 }
       - { name: 排骨冬瓜汤, price: ¥32 }
-      - { name: 酒酿小圆子, price: ¥19 }
+      - name: 酒酿小圆子
+        price: ¥19
+        image: ./jiuniang-xiaoyuanzi.webp
+        note: 汤圆粉子放在醪糟汤甜中，带很轻微的米酒香。
   - title: 锅仔类
     items:
       - { name: 农家咸鸭锅仔, price: ¥50 }
@@ -195,7 +201,10 @@ menu:
         price: ¥22
         image: ./jiachang-doufu.webp
         note: 半成品日本豆腐和青椒、香菇一起烧，豆腐外皮吸汁，甜口比较重，刚出锅时小心豆腐里面烫嘴。
-      - { name: 红烧大肠, price: ¥32 }
+      - name: 红烧大肠
+        price: ¥32
+        image: ./hongshao-dachang.webp
+        note: 大肠烧得软糯，配洋葱、青椒，酱汁浓，稍微带一点脏器味。
       - { name: 扬州干丝, price: ¥30 }
       - name: 孜然牛肉
         price: ¥28
@@ -230,7 +239,10 @@ menu:
         image: ./mala-niurou-si.webp
         note: 牛肉丝切得不算细，裹着一层薄芡，和黑木耳、姜丝一起炒；看着红，实际不辣。
       - { name: 三鲜锅巴, price: ¥28 }
-      - { name: 锅包肉, price: ¥32 }
+      - name: 锅包肉
+        price: ¥32
+        image: ./guobaorou.webp
+        note: 肉片挂糊炸后，裹一层酸甜酱汁，外壳不算酥脆。
       - { name: 菠菜猪肝, price: ¥24 }
       - { name: 地三鲜, price: ¥22 }
       - { name: 花菜肉片, price: ¥26 }

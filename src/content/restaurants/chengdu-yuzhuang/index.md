@@ -1,8 +1,8 @@
 ---
 name: 成都鱼庄·石锅烤鱼·地道川菜
 added: "2026-11-23"
-updated: "2026-12-16"
-updateNote: "补了一桌 5 人消费记录和七道菜照片，并调整推荐菜顺序。"
+updated: "2026-12-21"
+updateNote: "补了六道菜照片、说明和一桌 7 人消费记录。"
 cuisine: 川菜、本帮菜
 dining: group
 walkMinutes: 16
@@ -36,6 +36,9 @@ bills:
   - people: 5
     dishes: [张飞牛肉, 红油手撕鸡, 攸县香干, 香辣蛏子, 自贡鲜锅兔, 自贡韭黄干丝肉丝, 炝炒上海青, 酒酿圆子]
     total: 284
+  - people: 7
+    dishes: [南瓜百合, 小鱼花生, 桑拿肥牛, 蛏子炒韭菜, 泡椒猪肝, 红烧带鱼（川味）, 烤黑鱼（双椒）, 自贡韭黄干丝肉丝, 炝炒蓬蒿菜, 冰川茄子]
+    total: 390
 
 order:
   url: https://qrcode.dianping.com/14/27YoWQjkjcz
@@ -49,7 +52,10 @@ menu:
         price: ¥35
         image: ./xiangsu-luya.webp
         note: 半只卤鸭斩块，皮炸得金红酥脆，肉还带汁；配干辣椒面和锅巴。
-      - { name: 泡椒猪肝, price: ¥22 }
+      - name: 泡椒猪肝
+        price: ¥22
+        image: ./paojiao-zhugan.webp
+        note: 猪肝切薄片滑炒，配泡椒、芹菜和木耳，红油汤汁多，酸辣味足。
       - { name: 土匪猪肝, price: ¥22 }
       - { name: 酱爆猪肝, price: ¥22 }
       - { name: 麻婆豆腐, price: ¥16 }
@@ -75,7 +81,10 @@ menu:
       - { name: 老醋海蜇头, price: ¥26 }
       - { name: 剁椒皮蛋, price: ¥18 }
       - { name: 酱麻油皮蛋, price: ¥18 }
-      - { name: 南瓜百合, price: ¥18 }
+      - name: 南瓜百合
+        price: ¥18
+        image: ./nangua-baihe.webp
+        note: 南瓜配百合瓣，甜口凉菜。
       - { name: 皮蛋豆腐, price: ¥15 }
       - { name: 炝花生, price: ¥15 }
       - { name: 椒盐花生, price: ¥12 }
@@ -107,7 +116,10 @@ menu:
       - { name: 素鲍鱼, price: ¥13 }
       - { name: 凉拌小木耳, price: ¥15 }
       - { name: 香蜜肝, price: ¥15 }
-      - { name: 小鱼花生, price: ¥18 }
+      - name: 小鱼花生
+        price: ¥18
+        image: ./xiaoyu-huasheng.webp
+        note: 半成品小鱼和花生米、香菜拌在一起，裹了甜咸酱汁。
       - { name: 折耳根, price: ¥18 }
       - { name: 香菜拌豆皮, price: ¥18 }
       - { name: 折耳根豆皮, price: ¥18 }
@@ -151,7 +163,10 @@ menu:
   - title: 新增菜肴
     items:
       - { name: 花蛤炝猪肝, price: ¥49 }
-      - { name: 蛏子炒韭菜, price: ¥32 }
+      - name: 蛏子炒韭菜
+        price: ¥32
+        image: ./chengzi-chao-jiucai.webp
+        note: 蛏子剥肉和韭菜段大火快炒，蛏肉鲜甜，韭菜脆嫩，汤汁带点红椒香。
       - { name: 冷锅牛蛙片片鱼, price: ¥139 }
       - { name: 雪菜笋丝小豌豆, price: ¥38 }
       - { name: 荷塘小炒, price: ¥32 }
@@ -240,6 +255,10 @@ menu:
       - { name: 水煮黑鱼, price: ¥56 }
       - { name: 水煮青鱼, price: ¥50 }
       - { name: 金汤肥牛, price: ¥38 }
+      - name: 桑拿肥牛
+        price: ¥38
+        image: ./sangna-feiniu.webp
+        note: 肥牛在金汤里蒸熟，汤底酸辣带黄椒和泡椒香，撒了蒜苗和香菜，配菜有土豆粉和金针菇。
       - { name: 小炒黄牛肉, price: ¥56 }
       - { name: 火爆腰花, price: ¥53 }
       - { name: 酱爆腰花, price: ¥53 }
@@ -327,7 +346,10 @@ menu:
       - { name: 香辣鲜活梭子蟹, price: ¥158 }
       - { name: 咸蛋黄鲜活梭子蟹, price: ¥158 }
       - { name: 红烧带鱼（本帮）, price: ¥52 }
-      - { name: 红烧带鱼（川味）, price: ¥52 }
+      - name: 红烧带鱼（川味）
+        price: ¥52
+        image: ./hongshao-daiyu-chuanwei.webp
+        note: 带鱼切段煎过后再用红油烧，撒了大量小米辣、葱花和花椒，外皮吸汁，鱼肉嫩，麻辣味重。
       - { name: 干煎带鱼, price: ¥52 }
       - { name: 蒜泥扇贝王, price: ¥12 }
       - { name: 豆豉扇贝王, price: ¥12 }
