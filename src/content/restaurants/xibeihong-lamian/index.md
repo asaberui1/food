@@ -1,8 +1,8 @@
 ---
 name: 西北红拉面
 added: "2026-11-18"
-updated: "2026-12-06"
-updateNote: "新增干煸炒面并补图，提醒自助辣椒豆子的辣度。"
+updated: "2026-12-26"
+updateNote: "补了红烧牛肉烩面的照片和说明。"
 cuisine: 面食
 dining: single
 walkMinutes: 20
@@ -59,7 +59,10 @@ menu:
       - { name: 大肉/大排面, price: ¥18 }
   - title: 滋补烩面
     items:
-      - { name: 红烧牛肉烩面, price: ¥26 }
+      - name: 红烧牛肉烩面
+        price: ¥26
+        image: ./hongshao-niurou-huimian.webp
+        note: 宽烩面泡在牛肉汤里，铺几块红烧牛肉，撒香菜，下面放了海带、豆皮和粉丝。
       - { name: 红烧大肠烩面, price: ¥26 }
       - { name: 牛肚烩面, price: ¥26 }
       - { name: 牛肉/牛杂烩面, price: ¥20/22 }

@@ -1,8 +1,8 @@
 ---
 name: 赣湘小炒
 added: "2026-12-13"
-updated: "2026-12-23"
-updateNote: "补了八道菜照片、说明和一桌 11 人消费记录。"
+updated: "2026-12-26"
+updateNote: "补了五道菜照片、说明和一桌 6 人消费记录。"
 cuisine: 湘菜、赣菜
 dining: both
 walkMinutes: 18
@@ -34,6 +34,9 @@ bills:
   - people: 11
     dishes: [回味荷包蛋, 酸辣鸡杂, 油豆腐炒肉, 土豆牛肉, 手撕包菜, 长豆角肉丝, 韭菜豆皮, 蒜苔肉丝, 野山笋回锅肉, 香菇青菜, 农家一碗香, 番茄汤, 肉丝麻辣豆腐, 尖椒牛肉]
     total: 318
+  - people: 6
+    dishes: [野山笋腊肉, 辣子鸡, 香干肉丝, 酱爆猪肝, 腐竹炒肉, 大蒜回锅肉, 尖椒牛肉, 香菇青菜, 番茄汤]
+    total: 215
 menu:
   - title: 木桶饭
     items:
@@ -123,7 +126,10 @@ menu:
         price: ¥35
         image: ./jianjiao-niurou.webp
         note: 牛肉片和尖椒大火爆炒，牛肉嫩，辣味适中。
-      - { name: 辣子鸡, price: ¥30 }
+      - name: 辣子鸡
+        price: ¥30
+        image: ./laziji.webp
+        note: 鸡块炸得外焦里嫩，和大量干辣椒、花椒、花生米、木耳一起炒，麻辣干香。
       - name: 土豆牛肉
         price: ¥30
         image: ./tudou-niurou.webp
@@ -158,7 +164,10 @@ menu:
         price: ¥25
         image: ./suanla-jiza.webp
         note: 鸡杂切小块，和青红椒、蒜苗一起大火爆炒，口感脆韧，酸辣开胃。
-      - { name: 野山笋腊肉, price: ¥25 }
+      - name: 野山笋腊肉
+        price: ¥25
+        image: ./yeshansun-larou.webp
+        note: 野山笋切段和腊肉片一起炒，笋脆、腊肉咸香，配蒜苗和青红椒。
       - { name: 香干腊肉, price: ¥25 }
       - { name: 蒜苔腊肉, price: ¥25 }
       - { name: 芹菜腊肉, price: ¥25 }
@@ -170,9 +179,15 @@ menu:
         price: ¥23
         image: ./huiwei-hebaodan.webp
         note: 荷包蛋切块后加蒜苗、芹菜和红椒一起烧，咸鲜微辣。
-      - { name: 腐竹炒肉, price: ¥23 }
+      - name: 腐竹炒肉
+        price: ¥23
+        image: ./fuzhu-chaorou.webp
+        note: 腐竹泡发切段，和肉片、青红椒、蒜苗一起炒，腐竹吸汁，咸鲜微辣。
       - { name: 毛豆肉丝, price: ¥23 }
-      - { name: 酱爆猪肝, price: ¥23 }
+      - name: 酱爆猪肝
+        price: ¥23
+        image: ./jiangbao-zhugan.webp
+        note: 猪肝切片和洋葱、蒜苗、红椒一起大火酱炒，猪肝嫩，酱香浓，带一点锅气。
       - { name: 家常豆腐, price: ¥23 }
       - { name: 干豆角肉丝, price: ¥23 }
       - name: 韭菜豆皮
@@ -192,7 +207,10 @@ menu:
         price: ¥18
         image: ./xianggan-huiguorou.webp
         note: 香干切片和回锅肉一起炒，香干有嚼劲，肉片酱香带辣。
-      - { name: 香干肉丝, price: ¥17 }
+      - name: 香干肉丝
+        price: ¥17
+        image: ./xianggan-rousi.webp
+        note: 香干切丝和肉丝、青椒一起炒，肉丝入味，家常咸鲜。
       - name: 长豆角肉丝
         price: ¥17
         image: ./changdoujiao-rousi.webp

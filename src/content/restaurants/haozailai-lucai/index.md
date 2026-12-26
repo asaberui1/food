@@ -1,8 +1,8 @@
 ---
 name: 好再来鲁菜馆
 added: "2026-11-25"
-updated: "2026-12-19"
-updateNote: "补充包间环境照片、菜品说明修订和两桌消费记录。"
+updated: "2026-12-26"
+updateNote: "补了山东手工水饺照片说明、蒜泥鸡蛋第二张图和说明，并补一桌 6 人消费记录。"
 cuisine: 鲁菜
 dining: group
 far: true
@@ -43,6 +43,9 @@ bills:
   - people: 9
     dishes: [小葱拌豆腐, 麻汁豆角, 凉拌馓子, 老虎菜, 鱼籽炒蛋, 葱爆羊肉, 千刀肉, 青椒豆腐皮, 老家散养小公鸡（加饼）, 香辣肉丝, 风味茄子, 青椒炒干鱼, 空心菜]
     total: 537
+  - people: 6
+    dishes: [山东手工水饺（白菜猪肉馅）, 蒜泥鸡蛋, 凉拌馓子, 老虎菜, 香辣肉丝, 老家散养小公鸡, 千刀肉, 煎炒豆腐, 风味茄子, 老式鸡蛋汤]
+    total: 370
 
 menu:
   - title: 凉菜
@@ -82,8 +85,10 @@ menu:
       - { name: 老醋花生米, price: ¥12 }
       - name: 蒜泥鸡蛋
         price: ¥18
-        image: ./suanni-jidan.webp
-        note: 鸡蛋煮熟切瓣，中间铺蒜泥酱汁，蒜味厚而不辣。
+        images:
+          - ./suanni-jidan.webp
+          - ./suanni-jidan-2.webp
+        note: 鸡蛋煮熟切瓣配蒜泥一起吃。第一张是蒜泥更细密、酱汁较厚的版本，另一张是切成蒜末，拌了酱醋汁，蒜味都挺足。
       - { name: 菠菜鸡蛋粉丝皮, price: ¥18 }
       - { name: 香辣猪手（1个）, price: ¥35 }
       - name: 姜汁藕片
@@ -323,7 +328,10 @@ menu:
     items:
       - { name: 椒盐小酥肉, price: ¥38 }
       - { name: 地锅饼（10个）, price: ¥15 }
-      - { name: 山东手工水饺（白菜猪肉馅、豆角猪肉馅）（20只）, price: ¥22 }
+      - name: 山东手工水饺（白菜猪肉馅、豆角猪肉馅）（20只）
+        price: ¥22
+        image: ./shandong-shuijiao.webp
+        note: 手工现包的饺子，配辣椒油蘸水，照片是白菜猪肉馅，皮薄馅足。
       - { name: 山东手工水饺（韭菜鸡蛋馅、素三鲜馅）（22只）, price: ¥20 }
       - { name: 清汤面, price: ¥15 }
       - { name: 蛋炒饭, price: ¥15 }

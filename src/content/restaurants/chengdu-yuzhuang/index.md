@@ -1,8 +1,8 @@
 ---
 name: 成都鱼庄·石锅烤鱼·地道川菜
 added: "2026-11-23"
-updated: "2026-12-21"
-updateNote: "补了六道菜照片、说明和一桌 7 人消费记录。"
+updated: "2026-12-26"
+updateNote: "补了六道菜照片、说明和一桌 5 人消费记录。"
 cuisine: 川菜、本帮菜
 dining: group
 walkMinutes: 16
@@ -39,6 +39,9 @@ bills:
   - people: 7
     dishes: [南瓜百合, 小鱼花生, 桑拿肥牛, 蛏子炒韭菜, 泡椒猪肝, 红烧带鱼（川味）, 烤黑鱼（双椒）, 自贡韭黄干丝肉丝, 炝炒蓬蒿菜, 冰川茄子]
     total: 390
+  - people: 5
+    dishes: [崇明羊肉锅仔, 凉拌小木耳, 金牌手撕鸭, 香菜拌豆皮, 火爆双脆, 酸辣鸡杂, 干锅千页豆腐, 炝炒上海青]
+    total: 355
 
 order:
   url: https://qrcode.dianping.com/14/27YoWQjkjcz
@@ -114,20 +117,29 @@ menu:
       - { name: 酸辣去骨蹄花, price: ¥43 }
       - { name: 盐帮风味排骨, price: ¥58 }
       - { name: 素鲍鱼, price: ¥13 }
-      - { name: 凉拌小木耳, price: ¥15 }
+      - name: 凉拌小木耳
+        price: ¥15
+        image: ./liangban-xiao-muer.webp
+        note: 黑木耳泡发后焯熟，拌香菜、蒜末和小米辣，酸辣爽脆，汤汁不多。
       - { name: 香蜜肝, price: ¥15 }
       - name: 小鱼花生
         price: ¥18
         image: ./xiaoyu-huasheng.webp
         note: 半成品小鱼和花生米、香菜拌在一起，裹了甜咸酱汁。
       - { name: 折耳根, price: ¥18 }
-      - { name: 香菜拌豆皮, price: ¥18 }
+      - name: 香菜拌豆皮
+        price: ¥18
+        image: ./xiangcai-ban-doupi.webp
+        note: 豆皮切条拌香菜、蒜末和香油，豆皮有韧性，香菜味足。
       - { name: 折耳根豆皮, price: ¥18 }
   - title: 招牌菜肴
     items:
       - { name: 香辣盐帮兔腿, price: ¥16 }
       - { name: 五香盐帮兔腿, price: ¥16 }
-      - { name: 金牌手撕鸭, price: ¥69 }
+      - name: 金牌手撕鸭
+        price: ¥69
+        image: ./jinpai-shousiya.webp
+        note: 炸过的鸭子撕成小块铺在吸油纸上，撒葱花、芝麻和干辣椒，皮酥肉香，带一点回甜。
       - { name: 烤鲶鱼（香辣、双椒、麻辣、酸菜、蒜香、番茄）, price: ¥99 }
       - name: 烤黑鱼（香辣、双椒、麻辣、酸菜、蒜香、番茄）
         price: ¥99
@@ -197,7 +209,10 @@ menu:
         image: ./jindou-men-tihua.webp
         note: 蹄花蘸着调料吃，炖得不够软烂，平平无奇。
       - { name: 丝瓜炖豆腐, price: ¥32 }
-      - { name: 崇明羊肉锅仔, price: ¥92/149 }
+      - name: 崇明羊肉锅仔
+        price: ¥92/149
+        image: ./chongming-yangrou-guozai.webp
+        note: 带皮羊肉和骨头一起炖在红汤锅里，上面铺大量蒜苗，羊肉软烂，越煮越入味。
       - { name: 红烧崇明羊肉, price: ¥108 }
       - { name: 牛大骨鲜蔬锅, price: ¥45 }
       - { name: 羊蝎子锅仔, price: ¥78 }
@@ -216,7 +231,10 @@ menu:
       - { name: 蒜泥荷兰豆, price: ¥32 }
       - { name: 清炒荷兰豆, price: ¥32 }
       - { name: 炝炒荷兰豆, price: ¥32 }
-      - { name: 火爆双脆, price: ¥68 }
+      - name: 火爆双脆
+        price: ¥68
+        image: ./huobao-shuangcui.webp
+        note: 黄喉和郡肝改花刀，和韭黄、泡椒大火爆炒，口感脆嫩，香味十足。
       - { name: 自贡韭黄炒蛋, price: ¥28 }
       - name: 自贡韭黄干丝肉丝
         price: ¥32
@@ -277,7 +295,10 @@ menu:
       - { name: 毛血旺, price: ¥52 }
       - { name: 宫爆鸡丁, price: ¥35 }
       - { name: 辣子鸡丁, price: ¥35 }
-      - { name: 酸辣鸡杂, price: ¥32 }
+      - name: 酸辣鸡杂
+        price: ¥32
+        image: ./suanla-jiza.webp
+        note: 鸡杂切小块，和泡豇豆、青红椒、小葱一起爆炒，酸辣开胃，鸡杂脆韧。
       - { name: 水煮肉片, price: ¥46 }
       - { name: 鱼香肉丝, price: ¥35 }
       - { name: 鱼香茄子, price: ¥29 }
