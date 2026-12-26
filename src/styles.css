@@ -2090,6 +2090,63 @@ body:has(.shop-toc) .site-footer{
   padding: 0.5rem 0.9rem;
 }
 
+.lightbox__nav {
+  position: fixed;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgb(251 240 220 / 0.5);
+  border-radius: 999px;
+  background: rgb(23 19 15 / 0.86);
+  color: var(--cream);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.lightbox__nav--prev {
+  left: clamp(0.75rem, 3vw, 2.5rem);
+}
+
+.lightbox__nav--next {
+  right: clamp(0.75rem, 3vw, 2.5rem);
+}
+
+.lightbox__nav:hover,
+.lightbox__nav:focus-visible {
+  border-color: var(--ember);
+  background: rgb(23 19 15 / 0.96);
+  color: var(--ember);
+  outline: none;
+}
+
+.lightbox__nav[hidden],
+.lightbox__counter[hidden] {
+  display: none;
+}
+
+.lightbox__counter {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 3;
+  margin: 0;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid rgb(251 240 220 / 0.38);
+  border-radius: 999px;
+  background: rgb(23 19 15 / 0.86);
+  color: var(--cream);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
 @media (max-width: 640px) {
   .share-card {
     width: 100%;
@@ -2226,7 +2283,7 @@ body:has(.shop-toc) .site-footer{
 .lightbox__status {
   position: fixed;
   left: 50%;
-  bottom: 2rem;
+  bottom: 4.25rem;
   transform: translateX(-50%);
   margin: 0;
   border: 1px solid var(--border);
@@ -3074,6 +3131,7 @@ body:has(.map-dialog[open]) {
 }
 
 .menu-item__photo {
+  position: relative;
   display: inline-flex;
   align-items: center;
   align-self: center;
@@ -3081,6 +3139,26 @@ body:has(.map-dialog[open]) {
   color: var(--ember);
   opacity: 0.75;
   transform: translateY(0.05em);
+}
+
+.menu-item__photo-count {
+  position: absolute;
+  top: -0.4rem;
+  right: -0.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.05rem;
+  padding: 0 0.16rem;
+  border-radius: 999px;
+  background: var(--ember);
+  color: var(--ember-foreground);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 0.56rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  pointer-events: none;
 }
 
 .menu-item__trigger:hover .menu-item__name.is-photo,

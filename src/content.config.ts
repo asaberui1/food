@@ -40,6 +40,8 @@ const restaurants = defineCollection({
             menuName: z.string().optional(),
             /** 价格和说明只从菜单条目读取，推荐菜不再单独保存 */
             image: image().optional(),
+            /** 同一道菜的多张照片，按顺序展示，第一张作缩略图；单张图继续用 image */
+            images: z.array(image()).optional(),
           }),
         )
         .max(5, "推荐菜最多 5 道")
@@ -61,6 +63,8 @@ const restaurants = defineCollection({
                 note: z.string().optional(),
                 /** 有图就在菜单里标橙，点一下看大图；不算推荐菜 */
                 image: image().optional(),
+                /** 多张照片：菜单行显示 xN 角标，点开后灯箱可切换 */
+                images: z.array(image()).optional(),
               }),
             ),
           }),

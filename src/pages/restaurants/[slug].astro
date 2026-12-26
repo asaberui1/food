@@ -75,15 +75,23 @@ const resolveDish = (dish: (typeof dishes)[number]) => {
 };
 const resolvedDishes = dishes.map(resolveDish);
 const dishesLarge = await Promise.all(
-  resolvedDishes.map(async (dish) =>
-    dish.image
-      ? {
-          ...dish,
-          full: (await getImage({ src: dish.image, width: 1200, quality: 82, format: "webp" })).src,
-          thumb: (await getImage({ src: dish.image, width: 200, quality: 70, format: "webp" })).src,
-        }
-      : { ...dish, full: undefined, thumb: undefined },
-  ),
+  resolvedDishes.map(async (dish) => {
+    const sources = dish.images?.length ? dish.images : dish.image ? [dish.image] : [];
+    const photos = await Promise.all(
+      sources.map(async (src) => ({
+        full: (await getImage({ src, width: 1200, quality: 82, format: "webp" })).src,
+        thumb: (await getImage({ src, width: 200, quality: 70, format: "webp" })).src,
+      })),
+    );
+    const primary = photos[0];
+    return {
+      ...dish,
+      image: sources[0],
+      full: primary?.full,
+      thumb: primary?.thumb,
+      photos,
+    };
+  }),
 );
 // 菜单里带图的菜：点一下看大图，不算推荐菜。
 // 推荐菜已经有图的，同名菜在菜单里也复用这张图，不再单独存一份。
@@ -125,17 +133,32 @@ const menuLarge = await Promise.all(
     ...group,
     items: await Promise.all(
       group.items.map(async (item) => {
-        if (item.image) {
-          const full = (await getImage({ src: item.image, width: 1400, quality: 82, format: "webp" })).src;
-          const thumb = (await getImage({ src: item.image, width: 200, quality: 70, format: "webp" })).src;
-          return { ...item, full, thumb };
+        const sources = item.images?.length ? item.images : item.image ? [item.image] : [];
+        if (sources.length) {
+          const photos = await Promise.all(
+            sources.map(async (src) => ({
+              full: (await getImage({ src, width: 1400, quality: 82, format: "webp" })).src,
+              thumb: (await getImage({ src, width: 200, quality: 70, format: "webp" })).src,
+            })),
+          );
+          const primary = photos[0];
+          return { ...item, image: sources[0], full: primary.full, thumb: primary.thumb, photos };
         }
         const photo = dishPhotoFor(item.name);
-        return { ...item, ...photo };
+        return { ...item, ...photo, photos: [] as { full: string; thumb: string }[] };
       }),
     ),
   })),
 );
+const galleryJson = (name: string, photos: readonly { full: string; thumb: string }[]) =>
+  photos.length > 1
+    ? JSON.stringify(
+        photos.map((photo, index) => ({
+          ...photo,
+          alt: `${name}（第 ${index + 1} 张，共 ${photos.length} 张）`,
+        })),
+      )
+    : undefined;
 
 const diningLabel =
   dining === "group" ? "多人聚餐" : dining === "single" ? "单人餐" : "聚餐 / 单人餐";
@@ -395,8 +418,9 @@ const structuredData = {
                               data-lightbox
                               data-full={dish.full}
                               data-alt={dish.name}
+                              data-gallery={galleryJson(dish.name, dish.photos)}
                               aria-haspopup="dialog"
-                              aria-label={`查看${dish.name}的大图`}
+                              aria-label={`查看${dish.name}的大图${dish.photos.length > 1 ? `（共 ${dish.photos.length} 张）` : ""}`}
                             >
                               <Picture
                                 formats={["avif", "webp"]}
@@ -539,6 +563,11 @@ const structuredData = {
                         <ul class="menu-items">
                           {group.items.map((item, itemIndex) => {
                             const noteId = `menu-note-${shop.id}-${group.groupIndex}-${itemIndex}`;
+                            const gallery = galleryJson(item.name, item.photos);
+                            const photoLabel =
+                              item.photos.length > 1
+                                ? `查看${item.name}的图片（${item.photos.length} 张）`
+                                : `查看${item.name}的照片`;
                             return item.full ? (
                               item.note ? (
                                 <li class="menu-item has-photo" data-menu-dish={item.name}>
@@ -549,7 +578,8 @@ const structuredData = {
                                     data-full={item.full}
                                     data-thumb={item.thumb}
                                     data-alt={item.name}
-                                    aria-label={`查看${item.name}的照片`}
+                                    data-gallery={gallery}
+                                    aria-label={photoLabel}
                                   >
                                     <span class="menu-item__name is-photo">{item.name}</span>
                                   </button>
@@ -560,10 +590,14 @@ const structuredData = {
                                     data-full={item.full}
                                     data-thumb={item.thumb}
                                     data-alt={item.name}
-                                    aria-label={`查看${item.name}的照片`}
+                                    data-gallery={gallery}
+                                    aria-label={photoLabel}
                                   >
                                     <span class="menu-item__photo" aria-hidden="true">
                                       <Icon name="photo" size={24} />
+                                      {item.photos.length > 1 && (
+                                        <span class="menu-item__photo-count">x{item.photos.length}</span>
+                                      )}
                                     </span>
                                   </button>
                                   <button
@@ -588,10 +622,15 @@ const structuredData = {
                                     data-full={item.full}
                                     data-thumb={item.thumb}
                                     data-alt={item.name}
+                                    data-gallery={gallery}
+                                    aria-label={photoLabel}
                                   >
                                     <span class="menu-item__name is-photo">{item.name}</span>
                                     <span class="menu-item__photo" aria-hidden="true">
                                       <Icon name="photo" size={24} />
+                                      {item.photos.length > 1 && (
+                                        <span class="menu-item__photo-count">x{item.photos.length}</span>
+                                      )}
                                     </span>
                                     <span class="menu-item__leader" aria-hidden="true"></span>
                                     <span class="menu-item__price">{item.price}</span>
