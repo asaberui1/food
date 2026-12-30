@@ -1,8 +1,8 @@
 ---
 name: 成都鱼庄·石锅烤鱼·地道川菜
 added: "2026-11-23"
-updated: "2026-12-26"
-updateNote: "补了六道菜照片、说明和一桌 5 人消费记录。"
+updated: "2026-12-30"
+updateNote: "补了十三道菜照片、说明和一桌 12 人消费记录。"
 cuisine: 川菜、本帮菜
 dining: group
 walkMinutes: 16
@@ -42,6 +42,9 @@ bills:
   - people: 5
     dishes: [崇明羊肉锅仔, 凉拌小木耳, 金牌手撕鸭, 香菜拌豆皮, 火爆双脆, 酸辣鸡杂, 干锅千页豆腐, 炝炒上海青]
     total: 355
+  - people: 12
+    dishes: [椒盐排条, 玉笋手工豆腐, 干锅兔, 葱油莴笋, 蛤蜊炖蛋, 红烧杂鱼（川味）, 上汤娃娃菜, 德国香蹄膀, 水煮肉片, 干锅长豇豆, 玉米烙, 山药木耳, 酱爆腰花, 酸辣蕨根粉, 爽口小木耳, 小鱼花生, 红油手撕鸡, 蛏子炒韭菜, 金牌手撕鸭, 冰川茄子, 烤黑鱼（双椒）, 酒酿圆子]
+    total: 840
 
 order:
   url: https://qrcode.dianping.com/14/27YoWQjkjcz
@@ -62,7 +65,10 @@ menu:
       - { name: 土匪猪肝, price: ¥22 }
       - { name: 酱爆猪肝, price: ¥22 }
       - { name: 麻婆豆腐, price: ¥16 }
-      - { name: 椒盐排条, price: ¥19 }
+      - name: 椒盐排条
+        price: ¥19
+        image: ./jiaoyan-paitiao.webp
+        note: 排条挂糊炸后撒椒盐粉，配洋葱丝和干辣椒，性价比不错。
       - { name: 凤禽锅仔, price: ¥32 }
       - { name: 干锅千页豆腐, price: ¥26 }
       - { name: 酸豆角肉沫, price: ¥18 }
@@ -106,7 +112,10 @@ menu:
         price: ¥18
         image: ./suanla-juegenfen.webp
         note: 蕨根粉滑嫩，蒜末、葱花、红椒圈拌酸辣汁，酸辣开胃。
-      - { name: 葱油莴笋, price: ¥18 }
+      - name: 葱油莴笋
+        price: ¥18
+        image: ./congyou-wosun.webp
+        note: 莴笋切细丝淋葱油，口感清脆。
       - { name: 长生果, price: ¥19 }
       - { name: 川北凉粉, price: ¥16 }
       - { name: 白切羊肉, price: ¥46 }
@@ -161,7 +170,10 @@ menu:
         note: 兔肉块在红汤里煮，汤面铺满青红椒和香菜，兔肉嫩，鲜辣味重。
       - { name: 姜辣凤爪, price: ¥62/85 }
       - { name: 秘制元宝虾, price: ¥62 }
-      - { name: 德国香蹄膀, price: ¥88 }
+      - name: 德国香蹄膀
+        price: ¥88
+        image: ./deguo-xiangtibang.webp
+        note: 猪蹄膀卤过后炸到表皮金黄酥脆，切片装盘，撒葱花，皮脆肉香，咸鲜适口。
       - { name: 荠菜双菇烩虾仁, price: ¥23 }
       - { name: 丰荷香芋煲, price: ¥36 }
       - { name: 响油鳝丝, price: ¥59 }
@@ -183,7 +195,10 @@ menu:
       - { name: 雪菜笋丝小豌豆, price: ¥38 }
       - { name: 荷塘小炒, price: ¥32 }
       - { name: 红烧杂鱼（本帮）, price: ¥58 }
-      - { name: 红烧杂鱼（川味）, price: ¥58 }
+      - name: 红烧杂鱼（川味）
+        price: ¥58
+        image: ./hongshao-zayu-chuanwei.webp
+        note: 几种杂鱼煎过之后再红烧，配红椒、青椒、和葱花，汤汁红亮，鱼肉嫩，麻辣鲜香。
       - { name: 咸蛋黄锅巴, price: ¥22 }
       - { name: 椒盐龙头烤, price: ¥32 }
       - { name: 火爆黄喉, price: ¥68 }
@@ -266,7 +281,10 @@ menu:
       - { name: 小炒鸡杂, price: ¥32 }
       - { name: 虾仁滑蛋, price: ¥49 }
       - { name: 清水炖蛋, price: ¥16 }
-      - { name: 蛤蜊炖蛋, price: ¥18 }
+      - name: 蛤蜊炖蛋
+        price: ¥18
+        image: ./geli-dundan.webp
+        note: 鸡蛋蒸熟后上面插了几只花甲，淋一圈酱油和香油。
       - { name: 京酱肉丝夹饼, price: ¥42 }
       - { name: 酸菜黑鱼, price: ¥56 }
       - { name: 酸菜青鱼, price: ¥50 }
@@ -279,7 +297,10 @@ menu:
         note: 肥牛在金汤里蒸熟，汤底酸辣带黄椒和泡椒香，撒了蒜苗和香菜，配菜有土豆粉和金针菇。
       - { name: 小炒黄牛肉, price: ¥56 }
       - { name: 火爆腰花, price: ¥53 }
-      - { name: 酱爆腰花, price: ¥53 }
+      - name: 酱爆腰花
+        price: ¥53
+        image: ./jiangbao-yaohua.webp
+        note: 猪腰改花刀，和干辣椒、泡椒和青椒等一起大火爆炒，腰花嫩脆，酱香微辣。
       - { name: 生爆肥肠, price: ¥58 }
       - name: 攸县香干
         price: ¥26
@@ -299,25 +320,37 @@ menu:
         price: ¥32
         image: ./suanla-jiza.webp
         note: 鸡杂切小块，和泡豇豆、青红椒、小葱一起爆炒，酸辣开胃，鸡杂脆韧。
-      - { name: 水煮肉片, price: ¥46 }
+      - name: 水煮肉片
+        price: ¥46
+        image: ./shuizhu-roupian.webp
+        note: 肉片滑嫩，泡在红油麻辣汤里，撒芝麻和香菜，麻辣鲜香。
       - { name: 鱼香肉丝, price: ¥35 }
       - { name: 鱼香茄子, price: ¥29 }
   - title: 锅仔铁板
     items:
-      - { name: 干锅兔, price: ¥69 }
+      - name: 干锅兔
+        price: ¥69
+        image: ./ganguo-tu.webp
+        note: 兔肉切块炸过，和大量干辣椒、青红椒、洋葱一起炒，撒芝麻和香菜，干香十足。
       - { name: 干锅土豆, price: ¥32 }
       - { name: 干锅手撕包菜, price: ¥28 }
       - { name: 干锅肥肠, price: ¥38 }
       - { name: 干锅花菜, price: ¥32 }
       - { name: 牛腩锅仔, price: ¥69 }
       - { name: 铁板蒜蓉虾, price: ¥62 }
-      - { name: 干锅长豇豆, price: ¥32 }
+      - name: 干锅长豇豆
+        price: ¥32
+        image: ./ganguo-changjiangdou.webp
+        note: 长豇豆炸到表皮起皱，和五花肉、蒜瓣、青椒、洋葱一起放到干锅里煮，撒白芝麻，干香微辣。
       - { name: 铁板粉丝, price: ¥28 }
       - { name: 干锅牛蛙, price: ¥62 }
   - title: 主食点心
     items:
       - { name: 南瓜饼, price: ¥22 }
-      - { name: 玉米烙, price: ¥26 }
+      - name: 玉米烙
+        price: ¥26
+        image: ./yumilao.webp
+        note: 玉米粒和面糊炸成饼，表面挤了一层白色沙拉酱，趁热吃最脆。
       - name: 酒酿圆子
         price: ¥26
         image: ./jiuniang-yuanzi.webp
@@ -399,16 +432,25 @@ menu:
       - { name: 雪花牛排, price: ¥38 }
       - { name: 干煎臭豆腐, price: ¥25 }
       - { name: 青椒肚片, price: ¥53 }
-      - { name: 山药木耳, price: ¥23 }
+      - name: 山药木耳
+        price: ¥23
+        image: ./shanyao-muer.webp
+        note: 山药切片和黑木耳一起炒，配青红椒，山药脆，木耳爽，芡勾得比较重。
       - { name: 扬州干丝, price: ¥26 }
       - { name: 卤味蚕豆, price: ¥26 }
       - { name: 外婆红烧肉, price: ¥65 }
-      - { name: 玉笋手工豆腐, price: ¥38 }
+      - name: 玉笋手工豆腐
+        price: ¥38
+        image: ./yusun-shougong-doufu.webp
+        note: 老豆腐和笋子、咸肉一起炖，汤色金黄，豆腐吸了汤汁。
       - { name: 海鲜面疙瘩, price: ¥59 }
       - { name: 椒盐小土豆, price: ¥28 }
       - { name: 清炒苦瓜, price: ¥23 }
       - { name: 白灼娃娃菜, price: ¥26 }
-      - { name: 上汤娃娃菜, price: ¥26 }
+      - name: 上汤娃娃菜
+        price: ¥26
+        image: ./shangtang-wawacai.webp
+        note: 娃娃菜掰开煮在高汤里，配香菇丁、火腿丁和皮蛋丁，汤色金黄，菜叶软烂，汤汁鲜甜。
       - { name: 丝瓜毛豆, price: ¥26 }
       - { name: 酸辣土豆丝, price: ¥22 }
       - { name: 清炒土豆丝, price: ¥22 }

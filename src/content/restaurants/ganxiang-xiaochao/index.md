@@ -1,8 +1,8 @@
 ---
 name: 赣湘小炒
 added: "2026-12-13"
-updated: "2026-12-26"
-updateNote: "补了五道菜照片、说明和一桌 6 人消费记录。"
+updated: "2026-12-30"
+updateNote: "补了四道木桶饭照片和说明。"
 cuisine: 湘菜、赣菜
 dining: both
 walkMinutes: 18
@@ -42,16 +42,25 @@ menu:
     items:
       - { name: 随意木桶饭, price: ¥25 }
       - { name: 特配木桶饭, price: ¥23 }
-      - { name: 美味木桶饭, price: ¥20 }
+      - name: 美味木桶饭
+        price: ¥20
+        image: ./meiwei-mutongfan.webp
+        note: 鸡肉块、腊肉和白菜一起炒，酱汁咸鲜，名副其实。
       - { name: 牛肉香肠木桶饭, price: ¥20 }
       - { name: 红烧肥肠木桶饭, price: ¥20 }
       - { name: 腊肉香肠木桶饭, price: ¥18 }
       - { name: 排骨香肠木桶饭, price: ¥18 }
       - { name: 香菇鸡肉木桶饭, price: ¥18 }
       - { name: 叉烧香肠木桶饭, price: ¥18 }
-      - { name: 一碗香木桶饭, price: ¥18 }
+      - name: 一碗香木桶饭
+        price: ¥18
+        image: ./yiwangxiang-mutongfan.webp
+        note: 五花肉、鸡蛋、木耳和青椒一起炒，盖在米饭上。
       - { name: 野山笋腊肉木桶饭, price: ¥18 }
-      - { name: 土豆牛肉木桶饭, price: ¥18 }
+      - name: 土豆牛肉木桶饭
+        price: ¥18
+        image: ./tudou-niurou-mutongfan.webp
+        note: 土豆片、牛肉片和蒜苗一起炒，土豆软糯，牛肉扎实，带一点辣。
       - { name: 毛豆牛肉木桶饭, price: ¥18 }
       - { name: 干豆角腊肉木桶饭, price: ¥18 }
       - { name: 毛豆鸡块木桶饭, price: ¥18 }
@@ -81,7 +90,10 @@ menu:
         image: ./dasuan-huiguorou.webp
         note: 回锅肉和蒜叶一起炒，酱香微辣，下面是木桶蒸的米饭。
       - { name: 回锅肉木桶饭, price: ¥15 }
-      - { name: 外婆菜肉丝木桶饭, price: ¥15 }
+      - name: 外婆菜肉丝木桶饭
+        price: ¥15
+        image: ./waipocai-rousi-mutongfan.webp
+        note: 肉丝和外婆菜、青椒一起炒，咸香下饭，带一点辣。
       - { name: 外婆菜炒蛋木桶饭, price: ¥15 }
       - { name: 腐竹肉丝木桶饭, price: ¥15 }
       - { name: 蒜苔肉丝木桶饭, price: ¥14 }
