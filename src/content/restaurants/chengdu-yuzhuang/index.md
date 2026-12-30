@@ -2,7 +2,7 @@
 name: 成都鱼庄·石锅烤鱼·地道川菜
 added: "2026-11-23"
 updated: "2026-12-30"
-updateNote: "补了十三道菜照片、说明和一桌 12 人消费记录。"
+updateNote: "补了宫爆鸡丁、肝腰合炒、干锅千页豆腐照片说明和一桌 3 人消费记录。"
 cuisine: 川菜、本帮菜
 dining: group
 walkMinutes: 16
@@ -36,6 +36,9 @@ bills:
   - people: 5
     dishes: [张飞牛肉, 红油手撕鸡, 攸县香干, 香辣蛏子, 自贡鲜锅兔, 自贡韭黄干丝肉丝, 炝炒上海青, 酒酿圆子]
     total: 284
+  - people: 3
+    dishes: [宫爆鸡丁, 肝腰合炒, 干锅千页豆腐, 新式小炒肉, 炝炒上海青]
+    total: 180
   - people: 7
     dishes: [南瓜百合, 小鱼花生, 桑拿肥牛, 蛏子炒韭菜, 泡椒猪肝, 红烧带鱼（川味）, 烤黑鱼（双椒）, 自贡韭黄干丝肉丝, 炝炒蓬蒿菜, 冰川茄子]
     total: 390
@@ -70,7 +73,10 @@ menu:
         image: ./jiaoyan-paitiao.webp
         note: 排条挂糊炸后撒椒盐粉，配洋葱丝和干辣椒，性价比不错。
       - { name: 凤禽锅仔, price: ¥32 }
-      - { name: 干锅千页豆腐, price: ¥26 }
+      - name: 干锅千页豆腐
+        price: ¥26
+        image: ./ganguo-qianye-doufu.webp
+        note: 煎过的千页豆腐，和洋葱、青红椒一起放进干锅煮，撒芝麻和香菜，豆腐软韧，咸鲜十足。
       - { name: 酸豆角肉沫, price: ¥18 }
       - { name: 清炒生菜, price: ¥15 }
       - { name: 荠菜肉丝豆腐羹, price: ¥15 }
@@ -203,7 +209,10 @@ menu:
       - { name: 椒盐龙头烤, price: ¥32 }
       - { name: 火爆黄喉, price: ¥68 }
       - { name: 鲜椒黑鱼, price: ¥56 }
-      - { name: 肝腰合炒, price: ¥49 }
+      - name: 肝腰合炒
+        price: ¥49
+        image: ./ganyao-hechao.webp
+        note: 猪肝和猪腰一起大火快炒，配青红椒、洋葱和花椒，肝嫩腰脆。
       - { name: 玉米兔, price: ¥62 }
       - { name: 蒜泥菠菜, price: ¥22 }
       - { name: 清炒菠菜, price: ¥22 }
@@ -314,7 +323,10 @@ menu:
         note: 五花肉片煸到边缘微卷，和蒜苗、青椒一起炒，咸香回甜，是自贡的回锅肉做法。
       - { name: 金牌扇子骨, price: ¥68 }
       - { name: 毛血旺, price: ¥52 }
-      - { name: 宫爆鸡丁, price: ¥35 }
+      - name: 宫爆鸡丁
+        price: ¥35
+        image: ./gongbao-jiding.webp
+        note: 鸡丁滑炒，配花生米、葱段和干辣椒，糊辣为主、小荔枝味。
       - { name: 辣子鸡丁, price: ¥35 }
       - name: 酸辣鸡杂
         price: ¥32

@@ -2,7 +2,7 @@
 name: 赣湘小炒
 added: "2026-12-13"
 updated: "2026-12-30"
-updateNote: "补了四道木桶饭照片和说明。"
+updateNote: "补了八道菜照片、说明和一桌 7 人消费记录。"
 cuisine: 湘菜、赣菜
 dining: both
 walkMinutes: 18
@@ -37,6 +37,9 @@ bills:
   - people: 6
     dishes: [野山笋腊肉, 辣子鸡, 香干肉丝, 酱爆猪肝, 腐竹炒肉, 大蒜回锅肉, 尖椒牛肉, 香菇青菜, 番茄汤]
     total: 215
+  - people: 7
+    dishes: [大蒜回锅肉, 毛豆牛肉, 香腊香肠, 家常豆腐, 回味荷包蛋, 韭菜豆皮, 尖椒牛肉, 香干肉丝, 手撕包菜, 辣子鸡]
+    total: 268
 menu:
   - title: 木桶饭
     items:
@@ -122,7 +125,10 @@ menu:
       - { name: 剁椒鱼头, price: ¥52 }
       - { name: 红烧肥肠, price: ¥48 }
       - { name: 酸菜肥肠, price: ¥45 }
-      - { name: 香腊香肠, price: ¥45 }
+      - name: 香腊香肠
+        price: ¥45
+        image: ./xiangla-xiangchang.webp
+        note: 香肠切片和蒜苗、红椒一起炒，咸甜微辣，价格有点贵。
       - { name: 黄豆鸡爪, price: ¥45 }
       - { name: 香腊猪耳, price: ¥40 }
       - { name: 水煮鱼片, price: ¥38 }
@@ -147,7 +153,10 @@ menu:
         image: ./tudou-niurou.webp
         note: 土豆切片和牛肉片一起炒，土豆软糯，牛肉嫩，酱香带一点辣。
       - { name: 酸辣鸡尖, price: ¥30 }
-      - { name: 毛豆牛肉, price: ¥30 }
+      - name: 毛豆牛肉
+        price: ¥30
+        image: ./maodou-niurou.webp
+        note: 毛豆和牛肉片、青红椒一起炒，毛豆清甜，牛肉嫩，咸鲜微辣。
       - { name: 毛豆鸡肉, price: ¥30 }
       - name: 农家一碗香
         price: ¥30
@@ -155,7 +164,10 @@ menu:
         note: 五花肉、鸡蛋和木耳、青椒一起炒，咸鲜微辣。
       - { name: 红烧鲫鱼, price: ¥28 }
       - { name: 咸肉茄子煲, price: ¥28 }
-      - { name: 大蒜回锅肉, price: ¥25 }
+      - name: 大蒜回锅肉
+        price: ¥25
+        image: ./dasuan-huiguorou-2.webp
+        note: 五花肉片煸出油，和大量蒜苗一起炒，肉片干香，蒜苗脆嫩，酱香微辣。
       - { name: 干豆角回锅肉, price: ¥25 }
       - { name: 野山笋回锅肉, price: ¥25 }
       - { name: 爆炒螺丝, price: ¥25 }
@@ -200,7 +212,10 @@ menu:
         price: ¥23
         image: ./jiangbao-zhugan.webp
         note: 猪肝切片和洋葱、蒜苗、红椒一起大火酱炒，猪肝嫩，酱香浓，带一点锅气。
-      - { name: 家常豆腐, price: ¥23 }
+      - name: 家常豆腐
+        price: ¥23
+        image: ./jiachang-doufu.webp
+        note: 豆腐煎到两面金黄，和肉末、蒜苗和红椒一起烧，豆腐吸汁，咸鲜下饭。
       - { name: 干豆角肉丝, price: ¥23 }
       - name: 韭菜豆皮
         price: ¥18

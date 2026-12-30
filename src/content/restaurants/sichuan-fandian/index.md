@@ -1,8 +1,8 @@
 ---
 name: 四川饭店
 added: "2026-12-14"
-updated: "2026-12-17"
-updateNote: "补了八道菜照片和一桌 8 人消费记录，新增推荐菜小笋尖炒肉丝，并补充老板是西昌人的介绍。"
+updated: "2026-12-30"
+updateNote: "补了爆炒猪耳朵、酸辣土豆丝照片说明和一桌 2 人消费记录。"
 cuisine: 川菜
 dining: both
 walkMinutes: 19
@@ -30,6 +30,9 @@ bills:
   - people: 8
     dishes: [麻椒鸡, 关东木耳, 烤鱼, 折耳根, 小笋尖炒肉丝, 山药炒木耳, 爆炒肥羊, 爆炒牛杂, 烧椒皮蛋, 大蒜苗回锅肉, 川香辣子鸡, 蒜辣空心菜]
     total: 366
+  - people: 2
+    dishes: [爆炒猪耳朵, 酸辣土豆丝, 大蒜苗回锅肉]
+    total: 78
 
 menu:
   - title: 开胃菜
@@ -169,7 +172,10 @@ menu:
       - { name: 湘味鸡杂, price: ¥22 }
       - { name: 茶树菇炒腊肉, price: ¥35 }
       - { name: 湘味猪头肉, price: ¥26 }
-      - { name: 爆炒猪耳朵, price: ¥32 }
+      - name: 爆炒猪耳朵
+        price: ¥32
+        image: ./baochao-zhuerduo.webp
+        note: 猪耳朵切薄片，和青椒、姜蒜一起爆炒，胶质软糯，软骨脆爽，香辣下饭。
       - { name: 湘味手撕鸡, price: ¥30 }
       - { name: 大蒜苗炒麻辣香肠, price: ¥35 }
       - { name: 泡椒炒猪肝, price: ¥22 }
@@ -240,7 +246,10 @@ menu:
       - { name: 辣炒鱿鱼, price: ¥26 }
       - { name: 蒜泥菠菜, price: ¥18 }
       - { name: 酒香草头, price: ¥20 }
-      - { name: 酸辣土豆丝, price: ¥12 }
+      - name: 酸辣土豆丝
+        price: ¥12
+        image: ./suanla-tudousi.webp
+        note: 土豆切细丝，和干辣椒、醋一起大火快炒，土豆丝脆爽，酸辣开胃。
       - { name: 青椒土豆丝, price: ¥12 }
       - { name: 鱼香茄子, price: ¥20 }
       - { name: 蒜泥生菜, price: ¥18 }

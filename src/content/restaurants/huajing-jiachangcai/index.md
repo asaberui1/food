@@ -1,8 +1,8 @@
 ---
 name: 华泾家常菜
 added: "2026-11-17"
-updated: "2026-12-23"
-updateNote: "补了红烧大肠、香菇青菜、锅包肉、酒酿小圆子的照片说明和一桌 4 人消费记录。"
+updated: "2026-12-30"
+updateNote: "补了川味鸡杂饭、宫爆鸡丁饭、川味鸡杂照片说明和一桌 3 人消费记录。"
 cuisine: 本帮菜
 dining: both
 walkMinutes: 18
@@ -47,6 +47,9 @@ bills:
   - people: 4
     dishes: [红烧大肠, 香菇青菜, 锅包肉, 酒酿小圆子, 爆炒猪耳, 爆炒牛肉]
     total: 175
+  - people: 3
+    dishes: [川味鸡杂, 爆炒牛肉, 椒盐排条, 香菇青菜]
+    total: 109
 menu:
   - title: 汤类
     items:
@@ -262,7 +265,10 @@ menu:
         note: 猪耳切薄片，和青椒、红椒、蒜末一起爆炒，胶质部分炒得透亮、软糯。甜辣口，很下饭。
       - { name: 台湾无骨鸡条, price: ¥28 }
       - { name: 豆芽肉丝, price: ¥22 }
-      - { name: 川味鸡杂, price: ¥24 }
+      - name: 川味鸡杂
+        price: ¥24
+        image: ./chuanwei-jiza.webp
+        note: 鸡杂切片和青红椒、泡椒一起爆炒，口感脆韧，鲜香开胃。
       - name: 爆炒牛肉
         price: ¥30
         image: ./baochao-niurou.webp
@@ -390,10 +396,16 @@ menu:
       - { name: 小炒肉饭, price: ¥18 }
       - { name: 辣酱三丁饭, price: ¥18 }
       - { name: 韭黄炒蛋饭, price: ¥16 }
-      - { name: 川味鸡杂饭, price: ¥16 }
+      - name: 川味鸡杂饭
+        price: ¥16
+        image: ./chuanwei-jiza-fan.webp
+        note: 鸡杂和青椒一起炒，脆韧鲜辣，很下饭。
       - { name: 蒜苗肉丝饭, price: ¥16 }
       - { name: 青椒肉丝饭, price: ¥16 }
-      - { name: 宫爆鸡丁饭, price: ¥16 }
+      - name: 宫爆鸡丁饭
+        price: ¥16
+        image: ./gongbao-jiding-fan.webp
+        note: 宫保鸡丁是上海做法，酱汁稠密咸甜。
       - { name: 鱼香肉丝饭, price: ¥16 }
       - { name: 干丝肉丝饭, price: ¥16 }
       - name: 回锅肉饭
